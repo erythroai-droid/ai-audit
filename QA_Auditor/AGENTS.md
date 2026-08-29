@@ -31,8 +31,14 @@
 - **MCP discovery**: `GET /.well-known/mcp` и опционально `/api/mcp` — JSON manifest для AI-агентов.
 - **JSON-LD**: Organization/LocalBusiness и FAQPage на главной; `link[rel="describedby"]` → `/llms.txt`.
 - **Brand Facts**: страница `/about` с контактами и фактами бренда.
-- **Robots AI rules**: Allow для `GPTBot`, `ClaudeBot`, `CCBot`, `Google-Extended`; флаг `severe_block` при `Disallow: /`.
+- **Robots AI rules**: Allow для `GPTBot`, `ChatGPT-User`, `ClaudeBot`, `anthropic-ai`, `CCBot`, `Google-Extended`, `Applebot-Extended`, `PerplexityBot`; флаг `severe_block` при `Disallow: /`.
 - **GA4 readiness**: `dataLayer` + consent stub в head (без требования полной загрузки gtag.js).
+- **Agent Readiness Level 1** (сбор в `ai_visibility.vercel_level1`, **не входит** в 7 критериев `ai_visibility.score`):
+  - `l1_robots_txt` — валидный robots.txt (User-agent + Allow/Disallow, не `Disallow: /` у `*`).
+  - `l1_sitemap` — `Sitemap:` в robots + XML с `<loc>`.
+  - `l1_ai_crawler_rules` — те же боты, `severe_block` + явные Allow-блоки.
+  - `l1_content_signals` — директива `Content-Signal:` (contentsignals.org).
+  - `l1_markdown_negotiation` — `Accept: text/markdown` → `text/markdown` на той же URL, HTML-контроль.
 
 ### 5. Агентный просмотр ключевых страниц
 - **Discovery**: сбор кандидатов из `sitemap.xml` и внутренних ссылок навигации с главной.
@@ -50,20 +56,22 @@
 ## 📋 Полный чеклист параметров тестирования
 
 Официальный перечень сигналов, которые собирает `AuditCollector.java`.  
-**~55–60 уникальных типов проверок**; часть выполняется **на каждой локали**, часть — **один раз на сайт**.
+**~60–65 уникальных типов проверок**; часть выполняется **на каждой локали**, часть — **один раз на сайт**.
 
 | Область | Уникальных параметров | Кратность прогона |
 | :--- | :---: | :--- |
 | Сеть, сервер, безопасность | 13 | 1× на сайт |
 | Индексация и robots | 6 | 1× |
 | AI Visibility (HTTP) | 4 | 1× |
-| AI Visibility (DOM, главная) | 6 | 1× |
+| AI Visibility (DOM, главная) | 7 | 1× |
+| Agent Readiness Level 1 | 5 | 1× |
 | PageSpeed Insights | 10 | 2× (mobile + desktop) |
 | На каждой локали | ~28 | ×N локалей (`en`, `ru`, `he` по умолчанию) |
 | Агентный обход | 9 на страницу | до 5 URL |
 
 **PDF-таблица «МОБИЛЬНЫЙ UX, RTL, ФОРМЫ & БЕЗОПАСНОСТЬ»** — **9 агрегированных строк** (свод, не полный список).  
-**AI Visibility score в JSON** — **7 критериев** для расчёта `ai_visibility.score`.
+**AI Visibility score в JSON** — **7 критериев** для расчёта `ai_visibility.score` (вес scorecard не меняется).  
+**Agent Readiness L1** — отдельный `ai_visibility.vercel_level1.score` (5/5), строки в PDF/MD, без веса в overall.
 
 ### 1. Сеть, сервер и безопасность (1 раз)
 
@@ -91,9 +99,13 @@
 | `idx_sitemap` | `sitemap.xml` — наличие, статус, число URL | HTTP GET |
 | `idx_sitemap_directives` | Директивы `Sitemap:` в robots | Parse robots.txt |
 | `robots_ai_gptbot` | GPTBot — Allow / Disallow: / | Parse robots.txt |
+| `robots_ai_chatgpt_user` | ChatGPT-User — Allow / Disallow: / | Parse robots.txt |
 | `robots_ai_claudebot` | ClaudeBot — Allow / Disallow: / | Parse robots.txt |
+| `robots_ai_anthropic_ai` | anthropic-ai — Allow / Disallow: / | Parse robots.txt |
 | `robots_ai_ccbot` | CCBot — Allow / Disallow: / | Parse robots.txt |
 | `robots_ai_google_extended` | Google-Extended — Allow / Disallow: / | Parse robots.txt |
+| `robots_ai_applebot_extended` | Applebot-Extended — Allow / Disallow: / | Parse robots.txt |
+| `robots_ai_perplexitybot` | PerplexityBot — Allow / Disallow: / | Parse robots.txt |
 | `robots_severe_block` | `severe_block` (root disallow для AI-ботов) | Parse robots.txt |
 | `robots_cloudflare_managed` | Маркер Cloudflare Managed Content | Parse robots.txt |
 
@@ -118,8 +130,20 @@
 | `dom_data_layer` | `window.dataLayer` или inline stub | DOM / scripts |
 | `dom_gtag_consent` | Consent Mode stub (`gtag` + consent) | Inline scripts |
 | `dom_ga4_id` | GA4 ID `G-…` / `googletagmanager.com/gtag/js` | Scripts (info) |
+| `dom_markdown_alternate` | `link[rel=alternate][type=text/markdown]` | DOM (warn, не fail L1-5) |
 
-**7 критериев score:** llms.txt, MCP manifest, /about, robots AI (no severe_block), Organization schema, llms link, dataLayer (+ consent stub).
+**7 критериев score:** llms.txt, MCP manifest, /about, robots AI (no severe_block), Organization schema, llms link, dataLayer (+ consent stub).  
+`vercel_level1.score` (5 checks) **не входит** в эти 7 и не меняет вес `ai_visibility` в overall.
+
+### 4b. Vercel Agent Readiness Level 1 (1 раз, JSON `ai_visibility.vercel_level1`)
+
+| ID | Параметр | Pass criteria |
+| :--- | :--- | :--- |
+| `l1_robots_txt` | Валидный robots.txt | 200, не HTML, есть `User-agent:` и Allow/Disallow, у `*` нет глухого `Disallow: /` |
+| `l1_sitemap` | Sitemap для агентов | `Sitemap: https://…` в robots + 200 XML + ≥1 `<loc>` |
+| `l1_ai_crawler_rules` | Manage AI bots | `severe_block=false` и L1-1 ok; fallback на `Allow: /` у `*` — pass |
+| `l1_content_signals` | `Content-Signal:` | ≥1 валидная директива search / ai-input / ai-train |
+| `l1_markdown_negotiation` | `Accept: text/markdown` | 200 + `text/markdown` + не HTML; HTML-запрос остаётся HTML |
 
 ### 5. PageSpeed Insights (1 раз × mobile + desktop)
 
@@ -240,9 +264,9 @@ Discovery: `sitemap.xml` + внутренние ссылки с главной (
 | `lead_gen_forms` | Формы, антиспам, мгновенный канал, JS-ошибки |
 | `seo_visibility` | Lighthouse SEO, robots/sitemap, OG, canonical, hreflang, favicon, agent broken pages |
 | `security_stability` | HTTPS, security headers, JS-ошибки, failed network, TTFB |
-| `ai_visibility` | 7 критериев блока AI Visibility |
+| `ai_visibility` | 7 критериев блока AI Visibility (**без** L1 markdown/signals/sitemap) |
 
-### 9. Свод в PDF-таблице (9 строк при `en` + `ru` + `he`)
+### 9. Свод в PDF-таблице (11 строк при `en` + `ru` + `he`)
 
 1. Overflow-X 375px  
 2. RTL (иврит)  
@@ -251,15 +275,17 @@ Discovery: `sitemap.xml` + внутренние ссылки с главной (
 5. Brand facts: JSON-LD + /about (агрегат)  
 6. Robots: AI-боты + индексация (агрегат)  
 7. GA4 / dataLayer  
-8. HTTPS + HTTP-заголовки (агрегат)  
-9. Стабильность рантайма (JS + 4xx/5xx)
+8. Content Signals + AI crawler rules  
+9. Markdown negotiation + sitemap для агентов  
+10. HTTPS + HTTP-заголовки (агрегат)  
+11. Стабильность рантайма (JS + 4xx/5xx)
 
-Без локали `he` — **8 строк** (без RTL).
+Без локали `he` — **10 строк** (без RTL).
 
 ---
 
 ## 📊 Генерируемые артефакты
 
-1. **`reports/audit-report.pdf`** — презентабельный A4 PDF-отчет для собственников бизнеса и ЛПР с Executive Scorecard, Топ-3 уязвимостями конверсии и блоком CTA для записи на консультацию.
-2. **`reports/audit-report.md`** — структурированный Markdown-отчет с подробными таблицами и бизнес-рекомендациями.
-3. **`reports/audit_data.json`** — полный массив спарсенных данных, агентного просмотра и результатов PageSpeed Insights.
+1. **`reports/free/`**, **`reports/diagnostic/`**, **`reports/pro/`** — коммерческие пакеты A4-4 (Free / Diagnostic / Pro), HTML+PDF на `ru`, `en`, `he`. Это клиентские отчёты после прогона аудита.
+2. **`reports/audit-report.md`** — структурированный Markdown-отчёт с подробными таблицами.
+3. **`reports/audit_data.json`** — полный массив спарсенных данных, агентного просмотра и PageSpeed Insights.

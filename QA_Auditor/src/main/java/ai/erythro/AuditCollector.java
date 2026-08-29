@@ -54,7 +54,7 @@ public class AuditCollector {
             "Mozilla/5.0 (iPhone; CPU iPhone OS 17_5 like Mac OS X) AppleWebKit/605.1.15 "
             + "(KHTML, like Gecko) Version/17.5 Mobile/15E148 Safari/604.1";
     /** How many pages the agent browses beyond the homepage (homepage always included). */
-    private static final int DEFAULT_AGENT_BROWSE_MAX_PAGES = 5;
+    private static final int DEFAULT_AGENT_BROWSE_MAX_PAGES = A44Tier.PRO.pageCap;
     private static final String GEMINI_MODEL = "gemini-3.6-flash";
 
     /** HTTP header -> human readable name, in the order shown in the report. */
@@ -185,7 +185,8 @@ public class AuditCollector {
         """;
 
     private static final List<String> AI_CRAWLER_BOTS = List.of(
-            "GPTBot", "ClaudeBot", "CCBot", "Google-Extended"
+            "GPTBot", "ChatGPT-User", "ClaudeBot", "anthropic-ai",
+            "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot"
     );
 
     /** JSON-LD, llms link, GA4 consent stub — homepage AI visibility signals. */
@@ -244,6 +245,10 @@ public class AuditCollector {
             const ga4IdPresent = /G-[A-Z0-9]+/.test(allScriptText)
                 || allScriptText.includes('googletagmanager.com/gtag/js');
 
+            const markdownAlternate = !!document.querySelector(
+                'link[rel="alternate"][type="text/markdown"], link[rel="alternate"][type="text/x-markdown"]'
+            );
+
             return {
                 organization_schema: organizationSchema && orgDetails.hasName && orgDetails.hasUrl,
                 organization_details: orgDetails,
@@ -251,7 +256,8 @@ public class AuditCollector {
                 llms_describedby: llmsDescribedby,
                 data_layer_present: dataLayerPresent,
                 gtag_consent_stub: gtagConsentStub,
-                ga4_id_present: ga4IdPresent
+                ga4_id_present: ga4IdPresent,
+                markdown_alternate: markdownAlternate
             };
         }
         """;
@@ -452,6 +458,48 @@ public class AuditCollector {
         return DEFAULT_LOCALES;
     }
 
+    /** Язык PDF/HTML-отчёта: ru (по умолчанию), en, he. Не путать с LOCALES аудита сайта. */
+    private static String getReportLanguage() {
+        String lang = System.getenv("REPORT_LANG");
+        if (lang != null && !lang.isBlank()) {
+            return AuditReportI18n.normalizeLang(lang);
+        }
+        lang = System.getProperty("REPORT_LANG");
+        if (lang != null && !lang.isBlank()) {
+            return AuditReportI18n.normalizeLang(lang);
+        }
+        for (File envFile : List.of(new File(".env"), new File("../.env"))) {
+            if (envFile.exists()) {
+                try {
+                    for (String line : Files.readAllLines(envFile.toPath())) {
+                        if (line.startsWith("REPORT_LANG=")) {
+                            String val = line.substring("REPORT_LANG=".length()).trim();
+                            if (!val.isBlank()) return AuditReportI18n.normalizeLang(val);
+                        }
+                    }
+                } catch (Exception ignored) {}
+            }
+        }
+        return "ru";
+    }
+
+    /** Env REPORT_LANG wins over stored report_lang in JSON (for multi-language PDF export). */
+    private static String resolveReportLang(Map<String, Object> finalReport) {
+        String fromEnv = System.getenv("REPORT_LANG");
+        if (fromEnv != null && !fromEnv.isBlank()) {
+            return AuditReportI18n.normalizeLang(fromEnv);
+        }
+        fromEnv = System.getProperty("REPORT_LANG");
+        if (fromEnv != null && !fromEnv.isBlank()) {
+            return AuditReportI18n.normalizeLang(fromEnv);
+        }
+        Object stored = finalReport.get("report_lang");
+        if (stored != null && !String.valueOf(stored).isBlank()) {
+            return AuditReportI18n.normalizeLang(String.valueOf(stored));
+        }
+        return getReportLanguage();
+    }
+
     private static String getGeminiApiKey() {
         String key = System.getenv("GEMINI_API_KEY");
         if (key != null && !key.isBlank()) {
@@ -525,10 +573,12 @@ public class AuditCollector {
     public static void main(String[] args) throws IOException {
         String targetUrl = getTargetUrl();
         List<String> locales = getLocales();
+        String reportLang = getReportLanguage();
 
         System.out.println("[+] Запуск глубокого аудита сайта на Java...");
         System.out.println("[+] Целевой URL: " + targetUrl);
         System.out.println("[+] Список локалей: " + String.join(", ", locales));
+        System.out.println("[+] Язык отчёта (PDF): " + reportLang);
         
         String apiKey = getGeminiApiKey();
         if (apiKey != null && !apiKey.isBlank()) {
@@ -682,18 +732,19 @@ public class AuditCollector {
                 String htmlLang = (String) page.evaluate("document.documentElement.getAttribute('lang')");
                 if (htmlLang == null || (!htmlLang.startsWith(loc) && !htmlLang.equals(loc))) {
                     System.out.println("  [!] Переключение через LocalStorage не обновило html lang (" + htmlLang + "). Запуск резервного кликера...");
-                    Locator menuBtn = page.locator("button:has-text('MENU')").first();
-                    if (!menuBtn.isVisible()) {
-                        menuBtn = page.locator("button:has-text('МЕНЮ'), button:has-text('ЗАКРЫТЬ'), button:has-text('תפריט'), button:has-text('סגירה')").first();
-                    }
-                    if (menuBtn.isVisible()) {
-                        menuBtn.click();
-                        page.waitForTimeout(500);
-                    }
-                    Locator btn = page.locator(String.format("button:has-text('%s')", loc.toUpperCase())).first();
-                    if (btn.isVisible()) {
-                        btn.click();
-                        page.waitForTimeout(2000);
+                    try {
+                        Locator menuBtn = page.locator("button:text-is('MENU'), button:text-is('МЕНЮ'), button:text-is('תפריט')").first();
+                        if (menuBtn.count() > 0 && menuBtn.isVisible()) {
+                            menuBtn.click(new Locator.ClickOptions().setTimeout(4000).setForce(true));
+                            page.waitForTimeout(500);
+                        }
+                        Locator btn = page.locator(String.format("button:text-is('%s'), a:text-is('%s')", loc.toUpperCase(), loc.toUpperCase())).first();
+                        if (btn.count() > 0 && btn.isVisible()) {
+                            btn.click(new Locator.ClickOptions().setTimeout(4000).setForce(true));
+                            page.waitForTimeout(2000);
+                        }
+                    } catch (Exception e) {
+                        System.out.println("  [!] UI-переключатель локали недоступен, продолжаем с lang=" + htmlLang);
                     }
                 }
 
@@ -899,6 +950,16 @@ public class AuditCollector {
                     leadCapture = probeModalLeadForm(page, leadCapture);
                 }
                 localeResult.put("lead_capture", leadCapture);
+                LocalePresence.annotate(loc, localeResult);
+                if (!Boolean.TRUE.equals(localeResult.get("locale_present"))) {
+                    if (LocalePresence.isRtlLocale(loc)) {
+                        System.out.println("  [!] Локаль " + loc + " не найдена на сайте (html lang="
+                                + htmlLang + ") — RTL-проверки исключены из отчёта.");
+                    } else {
+                        System.out.println("  [!] Переключение на локаль " + loc
+                                + " не подтверждено (html lang=" + htmlLang + ").");
+                    }
+                }
                 System.out.printf("  Лид-захват: форм %s, антиспам %s, мгновенный канал %s%n",
                         leadCapture.get("formsCount"),
                         ((Map<String, Object>) leadCapture.get("antiSpam")).get("isProtected"),
@@ -943,6 +1004,13 @@ public class AuditCollector {
             // 6. Формирование и сохранение итогового JSON
             finalReport.put("target_url", targetUrl);
             finalReport.put("locales", locales);
+            List<String> reportLocales = LocalePresence.forReport(locales, Map.of("audits_by_locale", localeAudits));
+            finalReport.put("locales_audited", reportLocales);
+            if (!reportLocales.equals(locales)) {
+                System.out.println("[!] В отчёт включены только живые локали сайта: "
+                        + String.join(", ", reportLocales)
+                        + " (запрошено: " + String.join(", ", locales) + ")");
+            }
             finalReport.put("timestamp", System.currentTimeMillis());
             finalReport.put("failed_network_requests", new ArrayList<>(failedRequests));
             finalReport.put("console_logs", new ArrayList<>(consoleLogs));
@@ -953,7 +1021,8 @@ public class AuditCollector {
             finalReport.put("mobile_layout_audit", worstMobileLayout(localeAudits));
             finalReport.put("pagespeed_insights", pageSpeedData);
             // Scorecard is computed before the JSON dump so audit_data.json carries the same verdict as the PDF
-            finalReport.put("executive_scorecard", calculateExecutiveScorecard(finalReport, targetUrl, locales));
+            finalReport.put("report_lang", reportLang);
+            finalReport.put("executive_scorecard", calculateExecutiveScorecard(finalReport, targetUrl, reportLocales, reportLang));
             finalReport.put("allowed_exceptions", exceptionsConfig.allowedTextExceptions);
 
             File reportsDir = new File("reports");
@@ -965,13 +1034,13 @@ public class AuditCollector {
             System.out.println("\n[✓] Глубокий аудит завершен. Данные сохранены в `" + OUTPUT_FILE + "`.");
 
             // 7. Генерация Markdown-отчета
-            String markdownReport = generateMarkdownReport(finalReport, targetUrl, locales);
+            String markdownReport = generateMarkdownReport(finalReport, targetUrl, reportLocales);
             Files.writeString(Paths.get(MD_REPORT_FILE), markdownReport);
             System.out.println("[✓] Markdown-отчет сгенерирован в `" + MD_REPORT_FILE + "`.");
 
             // 8. Генерация PDF-отчета через Playwright
             try {
-                String htmlReport = generateHtmlReport(finalReport, targetUrl, locales);
+                String htmlReport = generateHtmlReport(finalReport, targetUrl, reportLocales, false);
                 Files.writeString(Paths.get(HTML_REPORT_FILE), htmlReport);
                 System.out.println("[✓] HTML-отчет сохранен в `" + HTML_REPORT_FILE + "`.");
                 Page pdfPage = context.newPage();
@@ -991,6 +1060,13 @@ public class AuditCollector {
                 pdfPage.close();
             } catch (Exception e) {
                 System.err.println("[-] Ошибка при генерации PDF-отчета: " + e.getMessage());
+            }
+
+            try {
+                System.out.println("\n[+] Пакеты отчётов Free / Diagnostic / Pro (ru, en, he)...");
+                RegenerateA44ReportsFromData.exportAll(finalReport, targetUrl, reportLocales, browser);
+            } catch (Exception e) {
+                System.err.println("[-] Ошибка при генерации пакетов Free/Diagnostic/Pro: " + e.getMessage());
             }
 
             browser.close();
@@ -1104,6 +1180,7 @@ public class AuditCollector {
 
     @SuppressWarnings("unchecked")
     private static String generateMarkdownReport(Map<String, Object> finalReport, String targetUrl, List<String> locales) {
+        locales = LocalePresence.forReport(locales, finalReport);
         StringBuilder sb = new StringBuilder();
         SimpleDateFormat sdf = new SimpleDateFormat("yyyy-MM-dd HH:mm:ss (z)");
         String dateStr = sdf.format(new Date());
@@ -1188,7 +1265,7 @@ public class AuditCollector {
 
         Map<String, Object> localeAudits = (Map<String, Object>) finalReport.getOrDefault("audits_by_locale", Map.of());
 
-        sb.append("## 4. 📱 MOBILE UX & RTL (375x667)\n");
+        sb.append("## 4. 📱 MOBILE UX (375x667)\n");
         sb.append("| Locale | Overflow-X | Document Width | RTL Declared | Offenders |\n");
         sb.append("| :--- | :--- | :--- | :--- | :--- |\n");
         for (String loc : locales) {
@@ -1206,7 +1283,9 @@ public class AuditCollector {
             sb.append("| `").append(loc).append("` | ")
                     .append(layout == null ? "-" : layout.getOrDefault("overflowPx", "-") + " px").append(" | ")
                     .append(layout == null ? "-" : String.valueOf(layout.getOrDefault("documentScrollWidth", "-"))).append(" | ")
-                    .append(rtl == null ? "-" : String.valueOf(rtl.get("isRtlDeclared"))).append(" | ")
+                    .append(!LocalePresence.isRtlLocale(loc) || rtl == null
+                            ? "-"
+                            : String.valueOf(rtl.get("isRtlDeclared"))).append(" | ")
                     .append(offenderNames.isEmpty() ? "-" : cleanMd(offenderNames)).append(" |\n");
         }
         sb.append("\n");
@@ -1258,7 +1337,14 @@ public class AuditCollector {
         } else {
             sb.append("- **AI Visibility score:** ").append(aiVisibility.getOrDefault("score", "-"))
                     .append("/100 (").append(aiVisibility.getOrDefault("checks_passed", 0))
-                    .append("/").append(aiVisibility.getOrDefault("checks_total", 0)).append(" checks)\n\n");
+                    .append("/").append(aiVisibility.getOrDefault("checks_total", 0)).append(" checks, вес scorecard без изменений)\n");
+            Map<String, Object> l1Intro = nestedMap(aiVisibility, "vercel_level1");
+            if (!l1Intro.isEmpty()) {
+                sb.append("- **Agent Readiness L1:** ").append(l1Intro.getOrDefault("checks_passed", 0))
+                        .append("/").append(l1Intro.getOrDefault("checks_total", 5))
+                        .append(" (").append(l1Intro.getOrDefault("score", 0)).append("%) — отчёт, без веса в overall\n");
+            }
+            sb.append("\n");
             sb.append("| Check | Status | Details | Fix hint |\n");
             sb.append("| :--- | :--- | :--- | :--- |\n");
 
@@ -1307,6 +1393,8 @@ public class AuditCollector {
             } else {
                 sb.append("| FAQ schema | ⚠️ | FAQPage не найден | Добавьте FAQPage JSON-LD для AI-сниппетов |\n");
             }
+
+            appendVercelLevel1Markdown(sb, aiVisibility);
             sb.append("\n");
         }
 
@@ -1346,25 +1434,131 @@ public class AuditCollector {
                 if (notBlank(gemini.get("priority_fix"))) {
                     sb.append("- Приоритет: ").append(cleanMd(String.valueOf(gemini.get("priority_fix")))).append("\n");
                 }
+                Map<String, Object> usage = (Map<String, Object>) gemini.get("usage_metadata");
+                if (usage != null && usage.containsKey("total_tokens")) {
+                    sb.append("- Токены Gemini: ").append(usage.get("total_tokens"))
+                            .append(" (prompt: ").append(usage.get("prompt_tokens"))
+                            .append(", response: ").append(usage.get("candidates_tokens")).append(")\n");
+                }
                 sb.append("\n");
             }
         }
 
+        sb.append(ReportScopeOfWork.markdown("ru", locales));
         return sb.toString();
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void appendVercelLevel1Markdown(StringBuilder sb, Map<String, Object> aiVisibility) {
+        Map<String, Object> l1 = aiVisibility.get("vercel_level1") instanceof Map
+                ? (Map<String, Object>) aiVisibility.get("vercel_level1") : null;
+        if (l1 == null || l1.isEmpty()) {
+            return;
+        }
+        sb.append("\n#### Agent Readiness — Level 1\n\n");
+        sb.append("| Check | Status | Details | Fix hint |\n");
+        sb.append("| :--- | :--- | :--- | :--- |\n");
+
+        Map<String, Object> robotsTxt = nestedMap(l1, "robots_txt");
+        boolean robotsOk = Boolean.TRUE.equals(robotsTxt.get("ok"));
+        sb.append("| robots.txt (house rules) | ").append(l1Mark(robotsOk))
+                .append(" | HTTP ").append(robotsTxt.getOrDefault("status", "-"))
+                .append(Boolean.TRUE.equals(robotsTxt.get("cloudflare_managed")) ? "; Cloudflare Managed" : "")
+                .append(Boolean.TRUE.equals(robotsTxt.get("star_blocks_root")) ? "; Disallow: / у *" : "")
+                .append(" | ").append(robotsOk ? "—" : "Опубликуйте валидный /robots.txt с User-agent и Allow/Disallow")
+                .append(" |\n");
+
+        Map<String, Object> sitemap = nestedMap(l1, "sitemap");
+        boolean sitemapOk = Boolean.TRUE.equals(sitemap.get("ok"));
+        sb.append("| Sitemap для агентов | ").append(l1Mark(sitemapOk))
+                .append(" | ").append(Boolean.TRUE.equals(sitemap.get("robots_sitemap_directive"))
+                        ? "Sitemap: " + sitemap.getOrDefault("sitemap_url", "")
+                        : "нет директивы Sitemap:")
+                .append("; loc=").append(sitemap.getOrDefault("loc_count", 0))
+                .append("; lastmod=").append(sitemap.getOrDefault("lastmod_ratio", 0))
+                .append(" | ").append(sitemapOk ? "—" : "Добавьте Sitemap: в robots.txt и XML с <loc>")
+                .append(" |\n");
+
+        Map<String, Object> crawler = nestedMap(l1, "ai_crawler_rules");
+        boolean crawlerOk = Boolean.TRUE.equals(crawler.get("ok"));
+        boolean severe = Boolean.TRUE.equals(crawler.get("severe_block"));
+        sb.append("| AI Crawler Rules | ").append(severe ? "❌" : l1Mark(crawlerOk))
+                .append(" | ").append(severe
+                        ? "Disallow: / для " + crawler.getOrDefault("blocked_bots", List.of())
+                        : "Allow: " + crawler.getOrDefault("allowed_bots", List.of()))
+                .append(" | ").append(crawlerOk ? "—" : "Allow: / для GPTBot/ClaudeBot; выключите Cloudflare Managed robots.txt")
+                .append(" |\n");
+
+        Map<String, Object> signals = nestedMap(l1, "content_signals");
+        boolean signalsOk = Boolean.TRUE.equals(signals.get("ok"));
+        sb.append("| Content Signals | ").append(l1Mark(signalsOk))
+                .append(" | ").append(signalsOk
+                        ? String.valueOf(signals.getOrDefault("signals", Map.of()))
+                        : "нет директивы Content-Signal:")
+                .append(" | ").append(signalsOk ? "—" : "Content-Signal: search=yes, ai-input=yes, ai-train=no (политика сайта)")
+                .append(" |\n");
+
+        Map<String, Object> md = nestedMap(l1, "markdown_negotiation");
+        boolean mdOk = Boolean.TRUE.equals(md.get("ok"));
+        boolean browserBroken = Boolean.TRUE.equals(md.get("browser_broken"));
+        sb.append("| Markdown Negotiation | ").append(browserBroken ? "❌" : l1Mark(mdOk))
+                .append(" | ").append(mdOk
+                        ? md.getOrDefault("content_type", "text/markdown")
+                          + (Boolean.TRUE.equals(md.get("dom_alternate_link")) ? "; rel=alternate" : "")
+                          + (Boolean.TRUE.equals(md.get("vary_accept")) ? "; Vary: Accept" : "; нет Vary: Accept")
+                        : (browserBroken
+                                ? "браузерный Accept: text/html отдаёт markdown"
+                                : "код " + md.getOrDefault("status", "err")
+                                  + "; " + md.getOrDefault("content_type", "n/a")))
+                .append(" | ").append(mdOk ? "—" : "Отдавайте text/markdown по Accept: text/markdown с той же URL")
+                .append(" |\n");
+    }
+
+    @SuppressWarnings("unchecked")
+    private static Map<String, Object> nestedMap(Map<String, Object> parent, String key) {
+        Object raw = parent == null ? null : parent.get(key);
+        return raw instanceof Map ? (Map<String, Object>) raw : Map.of();
+    }
+
+    private static String l1Mark(boolean ok) {
+        return ok ? "✅" : "⚠️";
     }
 
     /** Rebuild HTML from a saved audit_data.json payload (no live crawl). */
     public static String rebuildHtmlFromReport(Map<String, Object> finalReport, String targetUrl, List<String> locales) {
-        return generateHtmlReport(finalReport, targetUrl, locales);
+        return generateHtmlReport(finalReport, targetUrl, locales, false);
+    }
+
+    public static String rebuildMarkdownFromReport(Map<String, Object> finalReport, String targetUrl, List<String> locales) {
+        return generateMarkdownReport(finalReport, targetUrl, locales);
+    }
+
+    /** Commercial proposal: first 3 check rows visible, rest are visual placeholders (no audit text in DOM). */
+    public static String rebuildProposalHtmlFromReport(Map<String, Object> finalReport, String targetUrl, List<String> locales) {
+        return generateHtmlReport(finalReport, targetUrl, locales, true);
+    }
+
+    public static AuditReportView buildReportView(Map<String, Object> finalReport, String targetUrl, List<String> locales) {
+        return buildReportView(finalReport, targetUrl, locales, resolveReportLang(finalReport));
     }
 
     @SuppressWarnings("unchecked")
-    private static String generateHtmlReport(Map<String, Object> finalReport, String targetUrl, List<String> locales) {
+    public static AuditReportView buildReportView(
+            Map<String, Object> finalReport, String targetUrl, List<String> locales, String reportLangOverride) {
         SimpleDateFormat sdf = new SimpleDateFormat("dd.MM.yyyy HH:mm");
         String dateStr = sdf.format(new Date());
+        Object ts = finalReport.get("timestamp");
+        if (ts instanceof Number) {
+            dateStr = sdf.format(new Date(((Number) ts).longValue()));
+        }
 
         // Always recomputed from raw data so regenerating the PDF from audit_data.json cannot show a stale verdict
-        Map<String, Object> scorecard = calculateExecutiveScorecard(finalReport, targetUrl, locales);
+        String reportLang = reportLangOverride != null && !reportLangOverride.isBlank()
+                ? reportLangOverride
+                : resolveReportLang(finalReport);
+        AuditReportI18n i18n = AuditReportI18n.resolve(reportLang);
+        locales = LocalePresence.forReport(locales, finalReport);
+        Map<String, Object> scorecard = calculateExecutiveScorecard(finalReport, targetUrl, locales, reportLang);
         finalReport.put("executive_scorecard", scorecard);
 
         int overallScore = (int) scorecard.get("overall_score");
@@ -1402,7 +1596,7 @@ public class AuditCollector {
                 if (st != null && "SUCCESS".equals(st.get("status"))) {
                     Map<String, Object> sc = (Map<String, Object>) st.get("scores");
                     Map<String, Object> m = (Map<String, Object>) st.get("metrics");
-                    String device = "mobile".equals(strat) ? "MOBILE (iPhone SE)" : "DESKTOP";
+                    String device = "mobile".equals(strat) ? i18n.deviceMobile : i18n.deviceDesktop;
                     lighthouseRows.add(ReportTemplateGenerator.lighthouseRow(
                             device,
                             String.valueOf(((Number) sc.getOrDefault("performance", 0)).intValue()),
@@ -1426,28 +1620,50 @@ public class AuditCollector {
         if (mobileLayout != null) {
             long overflowPx = asLong(mobileLayout.get("overflowPx"), 0);
             List<Map<String, Object>> offenders = (List<Map<String, Object>>) mobileLayout.getOrDefault("offenders", List.of());
-            String offenderHint = offenders.isEmpty() ? "" : " Первый источник: " + offenders.get(0).get("selector") + ".";
+            String offenderHint = offenders.isEmpty() ? "" : ReportFindingsCatalog.tr(i18n.lang,
+                    " Первый источник: " + offenders.get(0).get("selector") + ".",
+                    " First source: " + offenders.get(0).get("selector") + ".",
+                    " מקור ראשון: " + offenders.get(0).get("selector") + ".");
             checkRows.add(ReportTemplateGenerator.checkRow(
-                    "Паразитный боковой скролл (Overflow-X на смартфонах 375px)",
+                    i18n.checkOverflow,
                     hasOverflow
-                            ? "Контент выходит за границы экрана на " + overflowPx + "px." + offenderHint
-                            : "Идеально подогнано под экран смартфона (0px перелива)",
+                            ? ReportFindingsCatalog.tr(i18n.lang,
+                            "Контент выходит за границы экрана на " + overflowPx + "px." + offenderHint,
+                            "Content overflows by " + overflowPx + "px." + offenderHint,
+                            "תוכן חורג ב-" + overflowPx + "px." + offenderHint)
+                            : ReportFindingsCatalog.tr(i18n.lang,
+                            "Идеально подогнано под экран смартфона (0px перелива)",
+                            "Fits smartphone viewport (0px overflow)",
+                            "מותאם למסך סמארטפון (0px חריגה)"),
                     hasOverflow ? "bad" : "good",
-                    hasOverflow ? "Критично" : "Отлично"
+                    hasOverflow ? i18n.statusCritical : i18n.statusExcellent,
+                    "overflow"
             ));
         }
-        if (localeAudits.get("he") instanceof Map) {
-            Map<String, Object> heAudit = (Map<String, Object>) localeAudits.get("he");
-            Map<String, Object> rtl = (Map<String, Object>) heAudit.get("rtl_audit");
+        if (LocalePresence.hebrewActive(finalReport)) {
+            Map<String, Object> heAudit = localeAudits.get("he") instanceof Map
+                    ? (Map<String, Object>) localeAudits.get("he")
+                    : (Map<String, Object>) localeAudits.get("iw");
+            Map<String, Object> rtl = heAudit == null ? null : (Map<String, Object>) heAudit.get("rtl_audit");
             if (rtl != null) {
                 boolean isRtl = Boolean.TRUE.equals(rtl.get("isRtlDeclared"));
                 checkRows.add(ReportTemplateGenerator.checkRow(
-                        "RTL-зеркалирование и верстка для Израиля (Иврит)",
+                        i18n.checkRtl,
                         isRtl
-                                ? "Направление rtl активно, заголовки выровнены справа (text-align: " + rtl.getOrDefault("h1TextAlign", "n/a") + ")"
-                                : "Отсутствует dir=\"rtl\": иврит выводится в левостороннем макете",
+                                ? ReportFindingsCatalog.tr(i18n.lang,
+                                "Направление rtl активно, заголовки выровнены справа (text-align: "
+                                        + rtl.getOrDefault("h1TextAlign", "n/a") + ")",
+                                "RTL active, headings aligned right (text-align: "
+                                        + rtl.getOrDefault("h1TextAlign", "n/a") + ")",
+                                "RTL פעיל, כותרות מימין (text-align: "
+                                        + rtl.getOrDefault("h1TextAlign", "n/a") + ")")
+                                : ReportFindingsCatalog.tr(i18n.lang,
+                                "Отсутствует dir=\"rtl\": иврит выводится в левостороннем макете",
+                                "Missing dir=\"rtl\": Hebrew in LTR layout",
+                                "חסר dir=\"rtl\": עברית בממשק LTR"),
                         isRtl ? "good" : "bad",
-                        isRtl ? "Норма" : "Критично"
+                        isRtl ? i18n.statusNorm : i18n.statusCritical,
+                        "rtl"
                 ));
             }
         }
@@ -1465,76 +1681,113 @@ public class AuditCollector {
 
             StringBuilder leadDetail = new StringBuilder();
             if (formsCount == 0) {
-                leadDetail.append("Формы не найдены");
+                leadDetail.append(ReportFindingsCatalog.tr(i18n.lang, "Формы не найдены", "No forms found", "לא נמצאו טפסים"));
             } else {
-                leadDetail.append("Форм: ").append(formsCount);
+                leadDetail.append(ReportFindingsCatalog.tr(i18n.lang, "Форм: ", "Forms: ", "טפסים: ")).append(formsCount);
                 if (Boolean.TRUE.equals(lead.get("openedFromTrigger"))) {
-                    leadDetail.append(" (по кнопке)");
+                    leadDetail.append(ReportFindingsCatalog.tr(i18n.lang, " (по кнопке)", " (via button)", " (בכפתור)"));
                 }
-                leadDetail.append(". Email: ").append(yesNo(hasEmail))
-                        .append(", телефон: ").append(yesNo(hasPhone))
-                        .append(", submit: ").append(yesNo(hasSubmit));
+                leadDetail.append(ReportFindingsCatalog.tr(i18n.lang, ". Email: ", ". Email: ", ". Email: "))
+                        .append(yesNo(hasEmail, i18n))
+                        .append(ReportFindingsCatalog.tr(i18n.lang, ", телефон: ", ", phone: ", ", טלפון: "))
+                        .append(yesNo(hasPhone, i18n))
+                        .append(ReportFindingsCatalog.tr(i18n.lang, ", submit: ", ", submit: ", ", submit: "))
+                        .append(yesNo(hasSubmit, i18n));
             }
-            leadDetail.append(". Антиспам: ")
-                    .append(isProtected ? String.join(", ", providers) : "не обнаружен");
+            leadDetail.append(ReportFindingsCatalog.tr(i18n.lang, ". Антиспам: ", ". Anti-spam: ", ". אנטי-ספאם: "))
+                    .append(isProtected ? String.join(", ", providers)
+                            : ReportFindingsCatalog.tr(i18n.lang, "не обнаружен", "not detected", "לא זוהה"));
             if (instantChannel) {
                 leadDetail.append(hasChat
-                        ? ". Мгновенный канал: чат " + lead.getOrDefault("chatWidgetSignature", "widget")
-                        : ". Мгновенный канал: WhatsApp/Telegram (" + messengers.size() + ")");
+                        ? ReportFindingsCatalog.tr(i18n.lang,
+                        ". Мгновенный канал: чат " + lead.getOrDefault("chatWidgetSignature", "widget"),
+                        ". Instant channel: chat " + lead.getOrDefault("chatWidgetSignature", "widget"),
+                        ". ערוץ מיידי: צ'אט " + lead.getOrDefault("chatWidgetSignature", "widget"))
+                        : ReportFindingsCatalog.tr(i18n.lang,
+                        ". Мгновенный канал: WhatsApp/Telegram (" + messengers.size() + ")",
+                        ". Instant channel: WhatsApp/Telegram (" + messengers.size() + ")",
+                        ". ערוץ מיידי: WhatsApp/Telegram (" + messengers.size() + ")"));
             } else {
-                leadDetail.append(". Мгновенный канал: нет");
+                leadDetail.append(ReportFindingsCatalog.tr(i18n.lang, ". Мгновенный канал: нет",
+                        ". Instant channel: none", ". ערוץ מיידי: אין"));
             }
 
             String leadStatus = formsOk && isProtected ? "good"
                     : (formsCount == 0 || !isProtected ? "bad" : "warn");
-            String leadLabel = formsOk && isProtected ? "Работает"
-                    : (formsCount == 0 ? "Критично" : (isProtected ? "Требует внимания" : "Критично"));
+            String leadLabel = formsOk && isProtected ? i18n.statusWorks
+                    : (formsCount == 0 ? i18n.statusCritical
+                    : (isProtected ? i18n.statusNeedsAttention : i18n.statusCritical));
             checkRows.add(ReportTemplateGenerator.checkRow(
-                    "Лид-формы, антиспам и мгновенный ответ",
+                    i18n.checkLead,
                     leadDetail.toString(),
                     leadStatus,
-                    leadLabel
+                    leadLabel,
+                    "lead"
             ));
         }
-        appendAiVisibilityCheckRows(checkRows, aiVisibility, infra);
+        appendAiVisibilityCheckRows(checkRows, aiVisibility, infra, i18n);
         if (infra != null) {
             boolean hasHttps = Boolean.TRUE.equals(infra.get("is_https"));
             int headersPresent = (int) asLong(infra.get("security_headers_present"), 0);
             List<String> missingHeaders = (List<String>) infra.getOrDefault("security_headers_missing", List.of());
             String headerStatus = hasHttps && headersPresent >= 5 ? "good"
-                    : (hasHttps && headersPresent >= 3 ? "warn" : "bad");
-            String secDetail = hasHttps ? "HTTPS активен" : "Незащищённое HTTP";
-            secDetail += "; заголовки " + headersPresent + "/" + SECURITY_HEADERS.size();
+                    : (hasHttps ? "warn" : "bad");
+            String secDetail = hasHttps
+                    ? ReportFindingsCatalog.tr(i18n.lang, "HTTPS активен", "HTTPS active", "HTTPS פעיל")
+                    : ReportFindingsCatalog.tr(i18n.lang, "Незащищённое HTTP", "Insecure HTTP", "HTTP לא מאובטח");
+            secDetail += ReportFindingsCatalog.tr(i18n.lang, "; заголовки ", "; headers ", "; כותרות ")
+                    + headersPresent + "/" + SECURITY_HEADERS.size();
             if (!missingHeaders.isEmpty()) {
-                secDetail += " (нет: " + String.join(", ", missingHeaders) + ")";
+                secDetail += ReportFindingsCatalog.tr(i18n.lang, " (нет: ", " (missing: ", " (חסר: ")
+                        + String.join(", ", missingHeaders) + ")";
             }
             checkRows.add(ReportTemplateGenerator.checkRow(
-                    "HTTPS и HTTP-заголовки безопасности",
+                    i18n.checkHttps,
                     secDetail,
                     headerStatus,
-                    headersPresent >= 5 && hasHttps ? "Защищено"
-                            : (hasHttps ? "Требует внимания" : "Опасно")
+                    headersPresent >= 5 && hasHttps ? i18n.statusSecured
+                            : (hasHttps ? i18n.statusNeedsAttention : i18n.statusDanger),
+                    "https"
             ));
         } else if (targetUrl != null && targetUrl.startsWith("https://")) {
             checkRows.add(ReportTemplateGenerator.checkRow(
-                    "HTTPS и HTTP-заголовки безопасности",
-                    "Целевой URL использует HTTPS",
+                    i18n.checkHttps,
+                    ReportFindingsCatalog.tr(i18n.lang,
+                            "Целевой URL использует HTTPS",
+                            "Target URL uses HTTPS",
+                            "כתובת היעד משתמשת ב-HTTPS"),
                     "good",
-                    "Защищено"
+                    i18n.statusSecured,
+                    "https"
             ));
         }
         boolean runtimeClean = uncaughtErrors.isEmpty() && failedNetwork.isEmpty();
         checkRows.add(ReportTemplateGenerator.checkRow(
-                "Стабильность рантайма (JS-ошибки и битые запросы)",
+                i18n.checkRuntime,
                 runtimeClean
-                        ? "Падений JavaScript и ответов 4xx/5xx не зафиксировано"
-                        : "JS-исключений: " + uncaughtErrors.size() + ", ответов 4xx/5xx: " + failedNetwork.size(),
+                        ? ReportFindingsCatalog.tr(i18n.lang,
+                        "Падений JavaScript и ответов 4xx/5xx не зафиксировано",
+                        "No JS crashes or 4xx/5xx responses recorded",
+                        "לא נרשמו קריסות JS או תגובות 4xx/5xx")
+                        : ReportFindingsCatalog.tr(i18n.lang,
+                        "JS-исключений: " + uncaughtErrors.size() + ", ответов 4xx/5xx: " + failedNetwork.size(),
+                        "JS exceptions: " + uncaughtErrors.size() + ", 4xx/5xx: " + failedNetwork.size(),
+                        "שגיאות JS: " + uncaughtErrors.size() + ", 4xx/5xx: " + failedNetwork.size()),
                 runtimeClean ? "good" : (uncaughtErrors.isEmpty() ? "warn" : "bad"),
-                runtimeClean ? "Стабильно" : (uncaughtErrors.isEmpty() ? "Требует внимания" : "Критично")
+                runtimeClean ? i18n.statusStable
+                        : (uncaughtErrors.isEmpty() ? i18n.statusNeedsAttention : i18n.statusCritical),
+                "runtime"
         ));
 
-        return ReportTemplateGenerator.buildAuditHtml(
+        Map<String, Object> agentBrowse = (Map<String, Object>) finalReport.get("agent_browse");
+        int pagesVisited = agentBrowse == null ? 0 : (int) asLong(agentBrowse.get("pages_visited"), 0);
+        int pagesOk = agentBrowse == null ? 0 : (int) asLong(agentBrowse.get("pages_ok"), pagesVisited);
+        int pagesBroken = agentBrowse == null ? 0 : (int) asLong(agentBrowse.get("pages_broken"), 0);
+
+        return new AuditReportView(
+                i18n,
                 targetUrl,
+                ReportTemplateGenerator.displayHost(targetUrl),
                 dateStr,
                 String.join(", ", locales).toUpperCase(),
                 overallScore,
@@ -1544,9 +1797,34 @@ public class AuditCollector {
                 leadScore,
                 secScore,
                 aiVisScore,
+                pagesVisited,
+                pagesOk,
+                pagesBroken,
                 topV,
                 lighthouseRows,
-                checkRows
+                checkRows,
+                ReportFullSignals.expand(checkRows, finalReport, i18n, locales, A44Tier.PRO.pageCap)
+        );
+    }
+
+    private static String generateHtmlReport(Map<String, Object> finalReport, String targetUrl, List<String> locales, boolean commercialProposal) {
+        AuditReportView view = buildReportView(finalReport, targetUrl, locales);
+        return ReportTemplateGenerator.buildAuditHtml(
+                view.targetUrl,
+                view.dateStr,
+                view.localesStr,
+                view.overallScore,
+                view.grade,
+                view.speedScore,
+                view.seoScore,
+                view.leadScore,
+                view.secScore,
+                view.aiVisScore,
+                view.topVulnerabilities,
+                view.lighthouseRows,
+                view.checkRows,
+                view.i18n,
+                commercialProposal
         );
     }
 
@@ -1555,7 +1833,8 @@ public class AuditCollector {
     private static void appendAiVisibilityCheckRows(
             List<Map<String, String>> checkRows,
             Map<String, Object> aiVisibility,
-            Map<String, Object> infra) {
+            Map<String, Object> infra,
+            AuditReportI18n i18n) {
         if (aiVisibility == null) return;
 
         Map<String, Object> llms = aiVisibility.get("llms_txt") instanceof Map
@@ -1573,28 +1852,34 @@ public class AuditCollector {
         boolean mcpOk = Boolean.TRUE.equals(mcp.get("ok"));
         boolean discoveryOk = llmsOk && mcpOk;
         checkRows.add(ReportTemplateGenerator.checkRow(
-                "llms.txt и MCP discovery",
+                i18n.checkLlmsMcp,
                 discoveryOk
                         ? "/llms.txt HTTP " + llms.getOrDefault("status", 200)
                           + "; /.well-known/mcp JSON OK"
                         : "llms: " + (llmsOk ? "OK" : llms.getOrDefault("status", "fail"))
                           + "; MCP: " + (mcpOk ? "OK" : mcp.getOrDefault("status", "fail")),
                 discoveryOk ? "good" : "warn",
-                discoveryOk ? "В норме" : "Требует внимания"
+                discoveryOk ? i18n.statusOk : i18n.statusNeedsAttention,
+                "llms"
         ));
 
         boolean orgOk = Boolean.TRUE.equals(dom.get("organization_schema"));
         boolean aboutOk = Boolean.TRUE.equals(about.get("ok"));
         boolean brandOk = orgOk && aboutOk;
         checkRows.add(ReportTemplateGenerator.checkRow(
-                "Brand facts: JSON-LD и /about",
+                i18n.checkBrand,
                 brandOk
-                        ? "Organization schema на главной; /about HTTP " + about.getOrDefault("status", 200)
-                        : "Отсутствует: " + missingList(
-                                orgOk ? null : "Organization schema",
-                                aboutOk ? null : "/about"),
+                        ? ReportFindingsCatalog.tr(i18n.lang,
+                        "Organization schema на главной; /about HTTP " + about.getOrDefault("status", 200),
+                        "Organization schema on homepage; /about HTTP " + about.getOrDefault("status", 200),
+                        "Organization schema בעמוד הראשי; /about HTTP " + about.getOrDefault("status", 200))
+                        : ReportFindingsCatalog.tr(i18n.lang,
+                        "Отсутствует: " + missingList(orgOk ? null : "Organization schema", aboutOk ? null : "/about"),
+                        "Missing: " + missingList(orgOk ? null : "Organization schema", aboutOk ? null : "/about"),
+                        "חסר: " + missingList(orgOk ? null : "Organization schema", aboutOk ? null : "/about")),
                 brandOk ? "good" : (orgOk || aboutOk ? "warn" : "bad"),
-                brandOk ? "В норме" : (orgOk || aboutOk ? "Частично" : "Критично")
+                brandOk ? i18n.statusOk : (orgOk || aboutOk ? i18n.statusPartial : i18n.statusCritical),
+                "brand"
         ));
 
         boolean severeBlock = Boolean.TRUE.equals(robotsAi.get("severe_block"));
@@ -1612,32 +1897,139 @@ public class AuditCollector {
                     : infra.getOrDefault("sitemap_xml_status", "err"));
         }
         boolean robotsOk = !severeBlock && (infra == null || (hasRobots && hasSitemap));
+        Map<String, Object> vercelL1 = nestedMap(aiVisibility, "vercel_level1");
+        Map<String, Object> l1Signals = nestedMap(vercelL1, "content_signals");
+        if (Boolean.TRUE.equals(l1Signals.get("present")) && l1Signals.get("signals") != null) {
+            robotsDetail += "; Content-Signal: " + l1Signals.get("signals");
+        }
         checkRows.add(ReportTemplateGenerator.checkRow(
-                "Robots.txt: AI-боты и индексация",
+                i18n.checkRobotsAi,
                 robotsDetail,
                 severeBlock ? "bad" : (robotsOk ? "good" : "warn"),
-                severeBlock ? "Критично" : (robotsOk ? "В норме" : "Требует внимания")
+                severeBlock ? i18n.statusCritical : (robotsOk ? i18n.statusOk : i18n.statusNeedsAttention),
+                "robots"
         ));
 
         boolean dataLayer = Boolean.TRUE.equals(dom.get("data_layer_present"));
         boolean consentStub = Boolean.TRUE.equals(dom.get("gtag_consent_stub"));
         boolean gaOk = dataLayer && consentStub;
         checkRows.add(ReportTemplateGenerator.checkRow(
-                "GA4 / dataLayer readiness",
+                i18n.checkGa4,
                 gaOk
-                        ? "dataLayer + consent stub в head (GA4 "
-                          + (Boolean.TRUE.equals(dom.get("ga4_id_present")) ? "G- ID найден" : "stub only") + ")"
+                        ? ReportFindingsCatalog.tr(i18n.lang,
+                        "dataLayer + consent stub в head (GA4 "
+                                + (Boolean.TRUE.equals(dom.get("ga4_id_present")) ? "G- ID найден" : "stub only") + ")",
+                        "dataLayer + consent stub in head (GA4 "
+                                + (Boolean.TRUE.equals(dom.get("ga4_id_present")) ? "G- ID found" : "stub only") + ")",
+                        "dataLayer + consent stub ב-head (GA4 "
+                                + (Boolean.TRUE.equals(dom.get("ga4_id_present")) ? "G- ID נמצא" : "stub only") + ")")
                         : dataLayer
-                                ? "dataLayer есть, consent stub неполный"
-                                : "Нет сигналов dataLayer / gtag consent",
+                                ? ReportFindingsCatalog.tr(i18n.lang,
+                                "dataLayer есть, consent stub неполный",
+                                "dataLayer present, consent stub incomplete",
+                                "dataLayer קיים, consent stub חלקי")
+                                : ReportFindingsCatalog.tr(i18n.lang,
+                                "Нет сигналов dataLayer / gtag consent",
+                                "No dataLayer / gtag consent signals",
+                                "אין אותות dataLayer / gtag consent"),
                 gaOk ? "good" : (dataLayer ? "warn" : "bad"),
-                gaOk ? "В норме" : (dataLayer ? "Частично" : "Критично")
+                gaOk ? i18n.statusOk : (dataLayer ? i18n.statusPartial : i18n.statusCritical),
+                "ga4"
         ));
+
+        if (!vercelL1.isEmpty()) {
+            Map<String, Object> l1Crawler = nestedMap(vercelL1, "ai_crawler_rules");
+            Map<String, Object> l1Markdown = nestedMap(vercelL1, "markdown_negotiation");
+            Map<String, Object> l1Sitemap = nestedMap(vercelL1, "sitemap");
+            boolean crawlerOk = Boolean.TRUE.equals(l1Crawler.get("ok"));
+            boolean signalsOk = Boolean.TRUE.equals(l1Signals.get("ok"));
+            boolean l1Severe = Boolean.TRUE.equals(l1Crawler.get("severe_block"));
+            String signalsStatus = l1Severe ? "bad" : (crawlerOk && signalsOk ? "good" : "warn");
+            String signalsLabel = l1Severe ? i18n.statusCritical
+                    : (crawlerOk && signalsOk ? i18n.statusOk : i18n.statusNeedsAttention);
+            String signalsDetail;
+            if (l1Severe) {
+                signalsDetail = ReportFindingsCatalog.tr(i18n.lang,
+                        "Disallow: / для AI-ботов: " + l1Crawler.getOrDefault("blocked_bots", List.of()),
+                        "Disallow: / for AI bots: " + l1Crawler.getOrDefault("blocked_bots", List.of()),
+                        "Disallow: / לבוטי AI: " + l1Crawler.getOrDefault("blocked_bots", List.of()));
+            } else if (signalsOk) {
+                signalsDetail = ReportFindingsCatalog.tr(i18n.lang,
+                        "Content-Signal: " + l1Signals.getOrDefault("signals", Map.of()) + "; AI-боты: Allow",
+                        "Content-Signal: " + l1Signals.getOrDefault("signals", Map.of()) + "; AI bots: Allow",
+                        "Content-Signal: " + l1Signals.getOrDefault("signals", Map.of()) + "; בוטי AI: Allow");
+            } else {
+                signalsDetail = ReportFindingsCatalog.tr(i18n.lang,
+                        "Нет Content-Signal в robots.txt (агенты не знают, можно ли цитировать / обучать)",
+                        "No Content-Signal in robots.txt (agents cannot tell cite vs train)",
+                        "אין Content-Signal ב-robots.txt (סוכנים לא יודעים אם לצטט או לאמן)");
+            }
+            checkRows.add(ReportTemplateGenerator.checkRow(
+                    ReportFindingsCatalog.tr(i18n.lang,
+                            "Content Signals и правила AI-ботов",
+                            "Content Signals + AI crawler rules",
+                            "Content Signals וכללי בוטי AI"),
+                    signalsDetail,
+                    signalsStatus,
+                    signalsLabel,
+                    "content_signals"
+            ));
+
+            boolean sitemapOk = Boolean.TRUE.equals(l1Sitemap.get("ok"));
+            boolean mdOk = Boolean.TRUE.equals(l1Markdown.get("ok"));
+            boolean browserBroken = Boolean.TRUE.equals(l1Markdown.get("browser_broken"));
+            String mdStatus = (sitemapOk && mdOk) ? "good"
+                    : ((!sitemapOk && !mdOk) || browserBroken ? "bad" : "warn");
+            String mdLabel = "good".equals(mdStatus) ? i18n.statusOk
+                    : ("bad".equals(mdStatus) ? i18n.statusCritical : i18n.statusNeedsAttention);
+            String mdDetail;
+            if (browserBroken) {
+                mdDetail = ReportFindingsCatalog.tr(i18n.lang,
+                        "Критично: Accept: text/html отдаёт markdown — сломан браузерный просмотр",
+                        "Critical: Accept: text/html serves markdown — browsers are broken",
+                        "קריטי: Accept: text/html מחזיר markdown — הדפדפן נשבר");
+            } else if (sitemapOk && mdOk) {
+                mdDetail = ReportFindingsCatalog.tr(i18n.lang,
+                        "text/markdown по Accept + sitemap для агентов ("
+                                + l1Sitemap.getOrDefault("loc_count", 0) + " URL)",
+                        "text/markdown on Accept + agent sitemap ("
+                                + l1Sitemap.getOrDefault("loc_count", 0) + " URLs)",
+                        "text/markdown לפי Accept + sitemap לסוכנים ("
+                                + l1Sitemap.getOrDefault("loc_count", 0) + " URL)");
+            } else {
+                List<String> missing = new ArrayList<>();
+                if (!mdOk) {
+                    missing.add(ReportFindingsCatalog.tr(i18n.lang,
+                            "нет markdown negotiation",
+                            "no markdown negotiation",
+                            "אין markdown negotiation"));
+                }
+                if (!sitemapOk) {
+                    missing.add(ReportFindingsCatalog.tr(i18n.lang,
+                            "нет Sitemap: для агентов",
+                            "no agent Sitemap:",
+                            "אין Sitemap: לסוכנים"));
+                }
+                mdDetail = String.join("; ", missing);
+            }
+            checkRows.add(ReportTemplateGenerator.checkRow(
+                    ReportFindingsCatalog.tr(i18n.lang,
+                            "Markdown negotiation и sitemap для агентов",
+                            "Markdown negotiation + agent sitemap",
+                            "Markdown negotiation ו-sitemap לסוכנים"),
+                    mdDetail,
+                    mdStatus,
+                    mdLabel,
+                    "markdown_neg"
+            ));
+        }
     }
 
     @SuppressWarnings("unchecked")
-    private static Map<String, Object> calculateExecutiveScorecard(Map<String, Object> report, String targetUrl, List<String> locales) {
+    private static Map<String, Object> calculateExecutiveScorecard(
+            Map<String, Object> report, String targetUrl, List<String> locales, String reportLang) {
         Map<String, Object> scorecard = new LinkedHashMap<>();
+        locales = LocalePresence.forReport(locales, report);
 
         Map<String, Object> psData = (Map<String, Object>) report.get("pagespeed_insights");
         Map<String, Object> mobilePs = psData != null ? (Map<String, Object>) psData.get("mobile") : null;
@@ -1753,6 +2145,17 @@ public class AuditCollector {
                 ? (Map<String, Object>) aiVisibility.get("mcp_manifest") : null;
         Map<String, Object> aiRobots = aiVisibility != null && aiVisibility.get("robots_ai") instanceof Map
                 ? (Map<String, Object>) aiVisibility.get("robots_ai") : null;
+        Map<String, Object> aiAbout = aiVisibility != null && aiVisibility.get("about_page") instanceof Map
+                ? (Map<String, Object>) aiVisibility.get("about_page") : null;
+        Map<String, Object> aiVercel = aiVisibility != null && aiVisibility.get("vercel_level1") instanceof Map
+                ? (Map<String, Object>) aiVisibility.get("vercel_level1") : null;
+        boolean aiVercelApplies = aiVercel != null && !aiVercel.isEmpty();
+        Map<String, Object> aiL1Signals = nestedMap(aiVercel, "content_signals");
+        Map<String, Object> aiL1Markdown = nestedMap(aiVercel, "markdown_negotiation");
+        Map<String, Object> aiL1Sitemap = nestedMap(aiVercel, "sitemap");
+        boolean aiContentSignalsOk = !aiVercelApplies || Boolean.TRUE.equals(aiL1Signals.get("ok"));
+        boolean aiMarkdownNegOk = !aiVercelApplies || Boolean.TRUE.equals(aiL1Markdown.get("ok"));
+        boolean aiSitemapAgentOk = !aiVercelApplies || Boolean.TRUE.equals(aiL1Sitemap.get("ok"));
         aiVisScore = clamp(aiVisScore, 10, 100);
 
         Map<String, Object> agentBrowse = report.get("agent_browse") instanceof Map
@@ -1794,214 +2197,86 @@ public class AuditCollector {
         scorecard.put("seo_visibility", seoScore);
         scorecard.put("security_stability", secScore);
         scorecard.put("ai_visibility", aiVisScore);
+        if (aiVercelApplies) {
+            scorecard.put("agent_readiness_l1", (int) asLong(aiVercel.get("score"), 0));
+        }
 
-        List<Finding> findings = new ArrayList<>();
-
-        if (hasForms && !isProtected) {
-            findings.add(new Finding(96,
-                    "Лид-формы открыты для ботов и спам-заявок",
-                    "Найдено форм: " + asLong(lead.get("formsCount"), 0)
-                            + " — ни одна не защищена Cloudflare Turnstile, reCAPTCHA или honeypot-ловушкой.",
-                    "Менеджеры разбирают спам вместо звонков реальным клиентам, а email-рассылки уходят в папку «Спам».",
-                    "Подключение Cloudflare Turnstile и AI-фильтрации заявок Erythro.ai перед попаданием лида в CRM."));
-        }
-        if (!hasForms) {
-            findings.add(new Finding(99,
-                    "На сайте нет формы захвата заявок",
-                    "Аудит не нашел ни одной формы с полем контакта и кнопкой отправки на главной странице.",
-                    "Весь трафик уходит без следа: посетитель не может оставить заявку, даже если готов купить.",
-                    "Внедрение конверсионной лид-формы с мгновенной доставкой заявки в WhatsApp и CRM силами Erythro.ai."));
-        }
-        if (!uncaughtErrors.isEmpty()) {
-            findings.add(new Finding(92,
-                    "JavaScript падает в браузере и блокирует кнопки",
-                    "Зафиксировано необработанных JS-исключений: " + uncaughtErrors.size() + " (PageError в рантайме).",
-                    "Кнопки и отправка форм могут не срабатывать — заявка не доходит до отдела продаж, а клиент уходит к конкуренту.",
-                    "Аудит и исправление фронтенд-ошибок, покрытие критичных сценариев автотестами Playwright от Erythro.ai."));
-        }
-        if (hasOverflow) {
-            findings.add(new Finding(88,
-                    "Паразитный боковой скролл ломает мобильную верстку",
-                    "На экране 375px контент выходит за границы на " + overflowPx + "px"
-                            + (overflowSelector == null ? "" : " (источник: " + overflowSelector + ")") + ".",
-                    "Мобильные посетители видят «сломанный» сайт и уходят с первого экрана, сжигая бюджет Google Ads и Meta Ads.",
-                    "Адаптивная переверстка под 375–430px и регрессионные проверки мобильной сетки от Erythro.ai."));
-        }
-        if (locales.contains("he")) {
+        boolean heRtlDeclared = true;
+        String heComputedDirection = "ltr";
+        boolean hePresent = LocalePresence.hebrewActive(report);
+        if (hePresent) {
             Map<String, Object> heAudit = localeAudits.get("he") instanceof Map
                     ? (Map<String, Object>) localeAudits.get("he") : null;
+            if (heAudit == null && localeAudits.get("iw") instanceof Map) {
+                heAudit = (Map<String, Object>) localeAudits.get("iw");
+            }
             Map<String, Object> rtl = heAudit == null ? null : (Map<String, Object>) heAudit.get("rtl_audit");
-            if (rtl != null && !Boolean.TRUE.equals(rtl.get("isRtlDeclared"))) {
-                findings.add(new Finding(86,
-                        "Иврит выводится в левостороннем макете (нет RTL)",
-                        "В версии he отсутствует dir=\"rtl\": направление документа определено как "
-                                + rtl.getOrDefault("computedDirection", "ltr") + ".",
-                        "Израильская аудитория воспринимает сайт как непрофессиональный перевод и не оставляет заявки.",
-                        "Полноценная RTL-адаптация верстки, меню и слайдеров под израильский рынок от Erythro.ai."));
+            if (rtl != null) {
+                heRtlDeclared = Boolean.TRUE.equals(rtl.get("isRtlDeclared"));
+                heComputedDirection = String.valueOf(rtl.getOrDefault("computedDirection", "ltr"));
+            } else {
+                heRtlDeclared = false;
             }
         }
-        int seriousA11y = countSeriousA11yViolations(localeAudits);
-        if (seriousA11y > 0) {
-            findings.add(new Finding(78,
-                    "Нарушения доступности (WCAG 2.1 AA / IS 5568)",
-                    "axe-core обнаружил критичных и серьезных нарушений: " + seriousA11y + ".",
-                    "В Израиле доступность сайта регулируется стандартом IS 5568 — нарушения несут юридический риск и штрафы.",
-                    "Приведение контрастности, alt-текстов и семантики к WCAG 2.1 AA с протоколом соответствия от Erythro.ai."));
-        }
-        if (ttfbMs > 1500) {
-            findings.add(new Finding(76,
-                    "Сервер отвечает медленно (TTFB " + ttfbMs + " ms)",
-                    "Время до первого байта " + ttfbMs + " ms при целевом значении до 600 ms.",
-                    "Каждая секунда ожидания снижает конверсию рекламного трафика и повышает стоимость лида.",
-                    "Перенос на быстрый хостинг, CDN-кэширование и серверная оптимизация от Erythro.ai."));
-        }
-        if (speedScore < 60) {
-            findings.add(new Finding(74,
-                    "Медленная загрузка на смартфонах сжигает рекламный бюджет",
-                    "Мобильный балл Lighthouse: " + mobilePerformance + "/100"
-                            + (mobileMetrics == null ? "" : ", LCP " + getMetricDisplay(mobileMetrics, "LCP")) + ".",
-                    "25–40% посетителей закрывают страницу до первого экрана, оплаченный клик не превращается в заявку.",
-                    "Оптимизация Core Web Vitals: Next-Gen изображения, критический CSS и предзагрузка LCP-элемента."));
-        }
-        if (!hasInstantChannel) {
-            findings.add(new Finding(64,
-                    "Нет канала мгновенного ответа на заявку",
-                    "На странице не найдено ни чат-виджета, ни прямых ссылок в WhatsApp или Telegram.",
-                    "Горячий лид остывает: без ответа в первые 15 минут вероятность сделки падает в разы, особенно вне рабочих часов.",
-                    "Подключение AI-агентов n8n/CRM Erythro.ai с мгновенным ответом в WhatsApp и Telegram 24/7."));
-        }
-        if (infra != null && (!hasRobots || !hasSitemap)) {
-            findings.add(new Finding(58,
-                    "Отсутствуют служебные файлы индексации",
-                    missingList(hasRobots ? null : "robots.txt", hasSitemap ? null : "sitemap.xml") + " недоступны для поисковых роботов.",
-                    "Google медленнее находит и переобходит страницы — сайт теряет позиции и бесплатный поисковый трафик.",
-                    "Настройка карты сайта, директив индексации и мониторинга Search Console от Erythro.ai."));
-        }
-        if (infra != null && missingHeaders.size() >= 3) {
-            findings.add(new Finding(52,
-                    "Не настроены HTTP-заголовки безопасности",
-                    "Настроено " + headersPresent + " из " + SECURITY_HEADERS.size()
-                            + ", отсутствуют: " + String.join(", ", missingHeaders) + ".",
-                    "Сайт уязвим к встраиванию в чужие фреймы и подмене контента, а браузеры считают его менее надежным.",
-                    "Внедрение HSTS, CSP и X-Frame-Options с проверкой на регресс силами Erythro.ai."));
-        }
-        if (primarySeo != null && !hasOgImage) {
-            findings.add(new Finding(46,
-                    "Ссылка на сайт выглядит непрезентабельно в мессенджерах",
-                    "Не задан og:image — WhatsApp, Telegram и LinkedIn показывают ссылку без превью.",
-                    "Пересылаемые ссылки получают меньше переходов, что снижает эффективность сарафанного и партнерского трафика.",
-                    "Настройка OpenGraph-разметки и брендированных превью для всех локалей от Erythro.ai."));
-        }
-        if (aiLlms != null && !Boolean.TRUE.equals(aiLlms.get("ok"))) {
-            findings.add(new Finding(68,
-                    "Отсутствует llms.txt для AI-ассистентов",
-                    "Файл /llms.txt недоступен или не соответствует спецификации llmstxt.org.",
-                    "ChatGPT, Claude и Perplexity хуже понимают бренд и услуги — AI-трафик и рекомендации уходят конкурентам.",
-                    "Создайте /llms.txt по спецификации llmstxt.org с описанием компании, услуг и контактов."));
-        }
-        if (aiMcp != null && !Boolean.TRUE.equals(aiMcp.get("ok"))) {
-            findings.add(new Finding(66,
-                    "Нет MCP discovery manifest",
-                    "GET /.well-known/mcp не возвращает JSON с mcp_version и endpoints.",
-                    "AI-агенты и IDE-плагины не могут автоматически обнаружить API бренда и ключевые страницы.",
-                    "Добавьте GET /.well-known/mcp (JSON manifest) с версией и списком endpoints."));
-        }
-        if (aiDom != null && !Boolean.TRUE.equals(aiDom.get("organization_schema"))) {
-            findings.add(new Finding(62,
-                    "Нет Organization schema (JSON-LD)",
-                    "На главной не найден JSON-LD Organization/LocalBusiness с name и url.",
-                    "AI-поисковики и Google Knowledge Panel хуже связывают бренд с сайтом и контактами.",
-                    "JSON-LD Organization в layout с name, url, logo, sameAs, contactPoint."));
-        }
-        if (aiRobots != null && Boolean.TRUE.equals(aiRobots.get("severe_block"))) {
-            findings.add(new Finding(80,
-                    "Robots.txt блокирует AI-краулеров на корне",
-                    "Disallow: / для ботов: " + aiRobots.getOrDefault("blocked_bots", List.of()) + ".",
-                    "GPTBot, ClaudeBot и Google-Extended не индексируют сайт — бренд исчезает из AI-ответов.",
-                    "Отключите Cloudflare Managed robots.txt или добавьте Allow: / для AI-ботов."));
-        }
-        if (aiDom != null && !Boolean.TRUE.equals(aiDom.get("data_layer_present"))) {
-            findings.add(new Finding(42,
-                    "Нет GA4 / dataLayer bootstrap",
-                    "window.dataLayer или consent stub не найден в head до cookie banner.",
-                    "Без Consent Mode stub теряются сигналы конверсии и модели атрибуции рекламных кампаний.",
-                    "Добавьте GA4 Consent Mode stub в head до cookie banner."));
-        }
-        if (!failedNetwork.isEmpty()) {
-            findings.add(new Finding(44,
-                    "Битые сетевые запросы на странице",
-                    "Ответов со статусом 4xx/5xx: " + failedNetwork.size() + ".",
-                    "Часть ресурсов не загружается: страница отображается неполно, а аналитика получает искаженные данные.",
-                    "Ревизия сетевых запросов и удаление битых интеграций и ссылок от Erythro.ai."));
-        }
-        if (agentBroken > 0) {
-            findings.add(new Finding(82,
-                    "Агентный просмотр нашел битые или пустые страницы",
-                    "Из " + agentVisited + " открытых страниц недоступны или soft-404: " + agentBroken + ".",
-                    "Посетитель уходит с тупика в меню — рекламный и органический трафик не доходит до заявки.",
-                    "Ремонт битых маршрутов, редиректы и регрессионный агентный обход ключевых страниц от Erythro.ai."));
-        }
-        if (agentVisited > 1 && agentCtaInner == 0 && !hasForms) {
-            findings.add(new Finding(70,
-                    "На внутренних страницах нет пути к заявке",
-                    "Агент обошел " + agentVisited + " страниц: на внутренних нет CTA и форм захвата.",
-                    "Пользователь читает услуги или меню, но не находит, куда оставить контакт — лид теряется в середине воронки.",
-                    "Сквозные CTA и форма/WhatsApp на ключевых посадочных страницах с агентной проверкой пути Erythro.ai."));
-        }
-        if (agentCandidates <= 1 && agentVisited <= 1) {
-            findings.add(new Finding(48,
-                    "Сайт почти одностраничный — узкая воронка",
-                    "Агент нашел всего " + agentCandidates + " внутренних URL для обхода.",
-                    "Нет посадочных под услуги/контакты: сложнее ранжироваться и сложнее закрывать разные сегменты трафика.",
-                    "Структура из ключевых посадочных страниц и карта сайта под коммерческие сценарии от Erythro.ai."));
-        }
 
-        findings.sort(Comparator.comparingInt(Finding::severity).reversed());
-        List<Map<String, String>> topVulnerabilities = new ArrayList<>();
-        for (Finding finding : findings) {
-            if (topVulnerabilities.size() == 3) break;
-            topVulnerabilities.add(Map.of(
-                    "title", finding.title(),
-                    "issue", finding.issue(),
-                    "impact", finding.impact(),
-                    "solution", finding.solution()
-            ));
-        }
-        // Commercial report always shows three plates: pad with growth opportunities when the site is clean
-        Finding[] growthPads = {
-                new Finding(0,
-                        "Ускорение Core Web Vitals и мобильного LCP",
-                        "Даже при хороших средних баллах мобильные LCP и INP можно довести до целевых 1.5 s и 200 ms.",
-                        "Каждые +100 ms задержки снижают конверсию рекламного трафика и увеличивают стоимость лида.",
-                        "Сжатие Next-Gen изображений, критический CSS и CDN-кэширование от Erythro.ai."),
-                new Finding(0,
-                        "AI-квалификация входящих заявок",
-                        "Заявки обрабатываются вручную, без автоматической квалификации и распределения по менеджерам.",
-                        "Время первого ответа растет, а часть заявок теряется между почтой, мессенджерами и CRM.",
-                        "AI-агенты n8n/CRM Erythro.ai: квалификация лида, авторассылка и постановка задач 24/7."),
-                new Finding(0,
-                        "Расширение мультиязычной воронки",
-                        "Локали работают, но нет отдельных сценариев прогрева и посадочных страниц под каждый рынок.",
-                        "Единый оффер для разных рынков конвертирует хуже локализованных сценариев.",
-                        "Кросс-культурная адаптация посадочных страниц и офферов под RU / EN / HE от Erythro.ai.")
-        };
-        int padIdx = 0;
-        while (topVulnerabilities.size() < 3 && padIdx < growthPads.length) {
-            Finding pad = growthPads[padIdx++];
-            topVulnerabilities.add(Map.of(
-                    "title", pad.title(),
-                    "issue", pad.issue(),
-                    "impact", pad.impact(),
-                    "solution", pad.solution()
-            ));
-        }
-        scorecard.put("top_vulnerabilities", topVulnerabilities);
-        scorecard.put("findings_total", findings.size());
+        ReportFindingsCatalog.Context findingCtx = new ReportFindingsCatalog.Context(
+                hasForms,
+                isProtected,
+                asLong(lead != null ? lead.get("formsCount") : null, 0),
+                hasOverflow,
+                overflowPx,
+                overflowSelector,
+                hePresent,
+                heRtlDeclared,
+                heComputedDirection,
+                countSeriousA11yViolations(localeAudits),
+                ttfbMs,
+                speedScore,
+                mobilePerformance,
+                mobileMetrics == null ? null : getMetricDisplay(mobileMetrics, "LCP"),
+                hasInstantChannel,
+                hasRobots,
+                hasSitemap,
+                headersPresent,
+                SECURITY_HEADERS.size(),
+                missingHeaders,
+                hasOgImage,
+                primarySeo != null && !hasOgImage,
+                infra != null,
+                aiLlms != null,
+                aiMcp != null,
+                aiDom != null,
+                aiRobots != null,
+                aiLlms != null && Boolean.TRUE.equals(aiLlms.get("ok")),
+                aiLlms != null ? aiLlms.get("status") : null,
+                aiMcp != null && Boolean.TRUE.equals(aiMcp.get("ok")),
+                aiMcp != null ? aiMcp.get("status") : null,
+                aiDom != null && Boolean.TRUE.equals(aiDom.get("organization_schema")),
+                aiRobots != null && Boolean.TRUE.equals(aiRobots.get("severe_block")),
+                aiRobots != null ? aiRobots.getOrDefault("blocked_bots", List.of()) : List.of(),
+                aiDom != null && Boolean.TRUE.equals(aiDom.get("data_layer_present")),
+                failedNetwork.size(),
+                uncaughtErrors.size(),
+                agentBroken,
+                agentVisited,
+                agentCtaInner,
+                agentCandidates,
+                aiVisScore,
+                aiAbout != null,
+                aiAbout != null && Boolean.TRUE.equals(aiAbout.get("ok")),
+                aiDom != null && Boolean.TRUE.equals(aiDom.get("llms_describedby")),
+                aiVercelApplies,
+                aiContentSignalsOk,
+                aiMarkdownNegOk,
+                aiSitemapAgentOk
+        );
+
+        List<ReportFindingsCatalog.BizFinding> bizFindings = ReportFindingsCatalog.buildAll(findingCtx, reportLang);
+        bizFindings.sort(Comparator.comparingInt(ReportFindingsCatalog.BizFinding::severity).reversed());
+        scorecard.put("top_vulnerabilities", ReportFindingsCatalog.toTopVulnerabilities(bizFindings, reportLang));
+        scorecard.put("findings_total", bizFindings.size());
         return scorecard;
     }
-
-    /** One prioritized business finding; severity drives the Top-3 order. */
-    private record Finding(int severity, String title, String issue, String impact, String solution) {}
 
     @SuppressWarnings("unchecked")
     private static int countSeriousA11yViolations(Map<String, Object> localeAudits) {
@@ -2275,7 +2550,7 @@ public class AuditCollector {
         if (env == null || env.isBlank()) env = System.getProperty("AGENT_BROWSE_MAX_PAGES");
         if (env != null && !env.isBlank()) {
             try {
-                return Math.max(1, Math.min(15, Integer.parseInt(env.trim())));
+                return Math.max(1, Math.min(A44Tier.PRO.pageCap, Integer.parseInt(env.trim())));
             } catch (NumberFormatException ignored) {}
         }
         return DEFAULT_AGENT_BROWSE_MAX_PAGES;
@@ -2333,6 +2608,14 @@ public class AuditCollector {
                 return out;
             }
             JsonNode root = mapper.readTree(response.body());
+            JsonNode usageNode = root.path("usageMetadata");
+            if (!usageNode.isMissingNode()) {
+                Map<String, Object> usage = new LinkedHashMap<>();
+                usage.put("prompt_tokens", usageNode.path("promptTokenCount").asInt(0));
+                usage.put("candidates_tokens", usageNode.path("candidatesTokenCount").asInt(0));
+                usage.put("total_tokens", usageNode.path("totalTokenCount").asInt(0));
+                out.put("usage_metadata", usage);
+            }
             String text = root.path("candidates").path(0).path("content").path("parts").path(0).path("text").asText("");
             out.put("raw_text", text);
             try {
@@ -2350,6 +2633,12 @@ public class AuditCollector {
                 out.put("verdict", text.length() > 220 ? text.substring(0, 220) : text);
             }
             System.out.println("  Gemini-разбор агентного просмотра: " + out.getOrDefault("verdict", ""));
+            if (out.containsKey("usage_metadata")) {
+                Map<String, Object> usage = (Map<String, Object>) out.get("usage_metadata");
+                System.out.println("  Расход токенов Gemini: " + usage.get("total_tokens")
+                        + " (вход: " + usage.get("prompt_tokens")
+                        + ", выход: " + usage.get("candidates_tokens") + ")");
+            }
         } catch (Exception e) {
             out.put("status", "FAILED");
             out.put("error", e.getMessage());
@@ -2534,12 +2823,29 @@ public class AuditCollector {
         Map<String, Object> aboutPage = fetchAboutPage(client, origin);
         aiVis.put("about_page", aboutPage);
 
-        Map<String, Object> robotsAi = fetchRobotsAiRules(client, origin);
+        int robotsStatus = 0;
+        String robotsBody = "";
+        Map<String, Object> robotsAi;
+        try {
+            HttpResponse<String> robotsResp = client.send(
+                    documentRequest(URI.create(origin + "/robots.txt")),
+                    HttpResponse.BodyHandlers.ofString());
+            robotsStatus = robotsResp.statusCode();
+            robotsBody = robotsResp.body() == null ? "" : robotsResp.body();
+            robotsAi = robotsAiFromBody(robotsStatus, robotsBody);
+        } catch (Exception e) {
+            robotsAi = robotsAiError(e.getMessage());
+        }
         aiVis.put("robots_ai", robotsAi);
 
         Map<String, Object> dom = domSignals != null ? new LinkedHashMap<>(domSignals) : new LinkedHashMap<>();
         aiVis.put("dom", dom);
 
+        Map<String, Object> vercelLevel1 = collectVercelLevel1(
+                client, origin, robotsStatus, robotsBody, robotsAi, dom);
+        aiVis.put("vercel_level1", vercelLevel1);
+
+        // Commercial score stays at 7 criteria — L1 markdown/signals/sitemap are reported, not weighted.
         int checksPassed = 0;
         int checksTotal = 7;
         if (Boolean.TRUE.equals(llms.get("ok"))) checksPassed++;
@@ -2565,6 +2871,9 @@ public class AuditCollector {
                 Boolean.TRUE.equals(llms.get("ok")) ? "OK" : "FAIL",
                 Boolean.TRUE.equals(mcpManifest.get("ok")) ? "OK" : "FAIL",
                 robotsAi.get("severe_block"));
+        System.out.printf("  Agent Readiness L1: %s/5 (%s%%) — not weighted in AI Visibility score%n",
+                vercelLevel1.getOrDefault("checks_passed", 0),
+                vercelLevel1.getOrDefault("score", 0));
         return aiVis;
     }
 
@@ -2670,34 +2979,34 @@ public class AuditCollector {
         return result;
     }
 
-    private static Map<String, Object> fetchRobotsAiRules(HttpClient client, String origin) {
+    private static Map<String, Object> robotsAiFromBody(int status, String body) {
         Map<String, Object> result = new LinkedHashMap<>();
-        try {
-            HttpResponse<String> response = client.send(
-                    documentRequest(URI.create(origin + "/robots.txt")),
-                    HttpResponse.BodyHandlers.ofString());
-            String body = response.body() == null ? "" : response.body();
-            result.put("status", response.statusCode());
-            if (response.statusCode() != 200 || body.stripLeading().startsWith("<")) {
-                result.put("severe_block", false);
-                result.put("blocked_bots", List.of());
-                result.put("allowed_bots", List.of());
-                result.put("cloudflare_managed", false);
-                result.put("ok", false);
-                return result;
-            }
-            Map<String, Object> parsed = parseRobotsAiAccess(body);
-            result.putAll(parsed);
-            result.put("ok", !Boolean.TRUE.equals(parsed.get("severe_block")));
-        } catch (Exception e) {
-            result.put("status", "ERROR");
+        result.put("status", status);
+        if (status != 200 || body.stripLeading().startsWith("<")) {
             result.put("severe_block", false);
             result.put("blocked_bots", List.of());
             result.put("allowed_bots", List.of());
+            result.put("explicit_allow_bots", List.of());
             result.put("cloudflare_managed", false);
             result.put("ok", false);
-            result.put("error", e.getMessage());
+            return result;
         }
+        Map<String, Object> parsed = parseRobotsAiAccess(body);
+        result.putAll(parsed);
+        result.put("ok", !Boolean.TRUE.equals(parsed.get("severe_block")));
+        return result;
+    }
+
+    private static Map<String, Object> robotsAiError(String message) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("status", "ERROR");
+        result.put("severe_block", false);
+        result.put("blocked_bots", List.of());
+        result.put("allowed_bots", List.of());
+        result.put("explicit_allow_bots", List.of());
+        result.put("cloudflare_managed", false);
+        result.put("ok", false);
+        result.put("error", message);
         return result;
     }
 
@@ -2705,12 +3014,45 @@ public class AuditCollector {
     private static Map<String, Object> parseRobotsAiAccess(String robotsBody) {
         List<String> blockedBots = new ArrayList<>();
         List<String> allowedBots = new ArrayList<>();
+        List<String> explicitAllowBots = new ArrayList<>();
         boolean severeBlock = false;
         boolean cloudflareManaged = robotsBody.contains("BEGIN Cloudflare Managed");
 
+        Map<String, List<String>> rulesByAgent = indexRobotsAllowDisallow(robotsBody);
+
+        for (String bot : AI_CRAWLER_BOTS) {
+            String botLower = bot.toLowerCase(Locale.ROOT);
+            boolean hasOwnBlock = rulesByAgent.containsKey(botLower);
+            List<String> rules = hasOwnBlock ? rulesByAgent.get(botLower) : rulesByAgent.get("*");
+            if (rules == null) {
+                allowedBots.add(bot);
+                continue;
+            }
+            boolean hasAllowRoot = robotsHasAllowRoot(rules);
+            boolean hasDisallowRoot = robotsHasDisallowRoot(rules);
+            if (hasDisallowRoot && !hasAllowRoot) {
+                severeBlock = true;
+                blockedBots.add(bot);
+            } else {
+                allowedBots.add(bot);
+                if (hasOwnBlock && hasAllowRoot) {
+                    explicitAllowBots.add(bot);
+                }
+            }
+        }
+
+        Map<String, Object> parsed = new LinkedHashMap<>();
+        parsed.put("severe_block", severeBlock);
+        parsed.put("blocked_bots", blockedBots);
+        parsed.put("allowed_bots", allowedBots);
+        parsed.put("explicit_allow_bots", explicitAllowBots);
+        parsed.put("cloudflare_managed", cloudflareManaged);
+        return parsed;
+    }
+
+    private static Map<String, List<String>> indexRobotsAllowDisallow(String robotsBody) {
         Map<String, List<String>> rulesByAgent = new LinkedHashMap<>();
         String currentAgent = "*";
-
         for (String line : robotsBody.split("\\R")) {
             String trimmed = line.trim();
             if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
@@ -2725,39 +3067,294 @@ public class AuditCollector {
                 rulesByAgent.computeIfAbsent(currentAgent, k -> new ArrayList<>()).add(key + ":" + value);
             }
         }
+        return rulesByAgent;
+    }
 
-        for (String bot : AI_CRAWLER_BOTS) {
-            String botLower = bot.toLowerCase(Locale.ROOT);
-            List<String> rules = rulesByAgent.get(botLower);
-            if (rules == null) {
-                rules = rulesByAgent.get("*");
-            }
-            if (rules == null) {
-                allowedBots.add(bot);
-                continue;
-            }
-            boolean hasAllowRoot = rules.stream().anyMatch(r -> {
-                String v = r.substring(r.indexOf(':') + 1).trim();
-                return r.startsWith("allow:") && ("/".equals(v) || v.isEmpty());
-            });
-            boolean hasDisallowRoot = rules.stream().anyMatch(r -> {
-                String v = r.substring(r.indexOf(':') + 1).trim();
-                return r.startsWith("disallow:") && ("/".equals(v) || v.isEmpty());
-            });
-            if (hasDisallowRoot && !hasAllowRoot) {
-                severeBlock = true;
-                blockedBots.add(bot);
-            } else {
-                allowedBots.add(bot);
-            }
+    private static boolean robotsHasAllowRoot(List<String> rules) {
+        return rules.stream().anyMatch(r -> {
+            String v = r.substring(r.indexOf(':') + 1).trim();
+            return r.startsWith("allow:") && ("/".equals(v) || v.isEmpty());
+        });
+    }
+
+    private static boolean robotsHasDisallowRoot(List<String> rules) {
+        return rules.stream().anyMatch(r -> {
+            String v = r.substring(r.indexOf(':') + 1).trim();
+            return r.startsWith("disallow:") && ("/".equals(v) || v.isEmpty());
+        });
+    }
+
+    /**
+     * Vercel Level 1 / contentsignals.org agent-readiness (5 checks).
+     * Nested under ai_visibility.vercel_level1 — does not change the 7-criteria commercial score.
+     */
+    private static Map<String, Object> collectVercelLevel1(
+            HttpClient client,
+            String origin,
+            int robotsStatus,
+            String robotsBody,
+            Map<String, Object> robotsAi,
+            Map<String, Object> dom) {
+        Map<String, Object> l1 = new LinkedHashMap<>();
+
+        Map<String, Object> robotsTxt = evaluateRobotsTxtHouseRules(robotsStatus, robotsBody);
+        l1.put("robots_txt", robotsTxt);
+
+        Map<String, Object> sitemap = evaluateSitemapForAgents(client, origin, robotsBody);
+        l1.put("sitemap", sitemap);
+
+        Map<String, Object> crawler = evaluateAiCrawlerRules(robotsTxt, robotsAi);
+        l1.put("ai_crawler_rules", crawler);
+
+        Map<String, Object> signals = parseContentSignals(robotsBody);
+        l1.put("content_signals", signals);
+
+        boolean markdownAlternate = Boolean.TRUE.equals(dom.get("markdown_alternate"));
+        Map<String, Object> markdown = evaluateMarkdownNegotiation(client, origin, markdownAlternate);
+        l1.put("markdown_negotiation", markdown);
+        if (markdown.get("content_signal_header") != null) {
+            signals.put("http_header", markdown.get("content_signal_header"));
         }
 
-        Map<String, Object> parsed = new LinkedHashMap<>();
-        parsed.put("severe_block", severeBlock);
-        parsed.put("blocked_bots", blockedBots);
-        parsed.put("allowed_bots", allowedBots);
-        parsed.put("cloudflare_managed", cloudflareManaged);
-        return parsed;
+        int passed = 0;
+        if (Boolean.TRUE.equals(robotsTxt.get("ok"))) passed++;
+        if (Boolean.TRUE.equals(sitemap.get("ok"))) passed++;
+        if (Boolean.TRUE.equals(crawler.get("ok"))) passed++;
+        if (Boolean.TRUE.equals(signals.get("ok"))) passed++;
+        if (Boolean.TRUE.equals(markdown.get("ok"))) passed++;
+        l1.put("checks_passed", passed);
+        l1.put("checks_total", 5);
+        l1.put("score", (int) Math.round(passed * 100.0 / 5.0));
+        return l1;
+    }
+
+    private static Map<String, Object> evaluateRobotsTxtHouseRules(int status, String body) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("status", status);
+        boolean notHtml = status == 200 && body != null && !body.stripLeading().startsWith("<");
+        boolean hasUserAgent = false;
+        boolean hasAllowOrDisallow = false;
+        boolean hasHost = false;
+        boolean cloudflareManaged = body != null && body.contains("BEGIN Cloudflare Managed");
+        if (notHtml) {
+            for (String line : body.split("\\R")) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
+                int colon = trimmed.indexOf(':');
+                if (colon < 0) continue;
+                String key = trimmed.substring(0, colon).trim().toLowerCase(Locale.ROOT);
+                if ("user-agent".equals(key)) hasUserAgent = true;
+                if ("allow".equals(key) || "disallow".equals(key)) hasAllowOrDisallow = true;
+                if ("host".equals(key) && !trimmed.substring(colon + 1).trim().isEmpty()) hasHost = true;
+            }
+        }
+        boolean starBlocksRoot = false;
+        if (notHtml) {
+            List<String> starRules = indexRobotsAllowDisallow(body).get("*");
+            if (starRules != null) {
+                starBlocksRoot = robotsHasDisallowRoot(starRules) && !robotsHasAllowRoot(starRules);
+            }
+        }
+        boolean ok = notHtml && hasUserAgent && hasAllowOrDisallow && !starBlocksRoot;
+        result.put("ok", ok);
+        result.put("has_user_agent", hasUserAgent);
+        result.put("has_allow_or_disallow", hasAllowOrDisallow);
+        result.put("star_blocks_root", starBlocksRoot);
+        result.put("cloudflare_managed", cloudflareManaged);
+        result.put("has_host", hasHost);
+        return result;
+    }
+
+    private static Map<String, Object> evaluateAiCrawlerRules(
+            Map<String, Object> robotsTxt, Map<String, Object> robotsAi) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        boolean severe = Boolean.TRUE.equals(robotsAi.get("severe_block"));
+        boolean houseOk = Boolean.TRUE.equals(robotsTxt.get("ok"));
+        result.put("ok", houseOk && !severe);
+        result.put("severe_block", severe);
+        result.put("allowed_bots", robotsAi.getOrDefault("allowed_bots", List.of()));
+        result.put("blocked_bots", robotsAi.getOrDefault("blocked_bots", List.of()));
+        result.put("explicit_allow_bots", robotsAi.getOrDefault("explicit_allow_bots", List.of()));
+        return result;
+    }
+
+    private static Map<String, Object> parseContentSignals(String robotsBody) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        Map<String, String> signals = new LinkedHashMap<>();
+        int validDirectives = 0;
+        if (robotsBody != null && !robotsBody.stripLeading().startsWith("<")) {
+            for (String line : robotsBody.split("\\R")) {
+                String trimmed = line.trim();
+                if (trimmed.isEmpty() || trimmed.startsWith("#")) continue;
+                int colon = trimmed.indexOf(':');
+                if (colon < 0) continue;
+                String key = trimmed.substring(0, colon).trim().toLowerCase(Locale.ROOT);
+                if (!"content-signal".equals(key)) continue;
+                String value = trimmed.substring(colon + 1).trim();
+                Map<String, String> parsed = parseContentSignalValue(value);
+                if (!parsed.isEmpty()) {
+                    validDirectives++;
+                    signals.putAll(parsed);
+                }
+            }
+        }
+        boolean present = validDirectives > 0;
+        boolean hasAllThree = signals.containsKey("search")
+                && signals.containsKey("ai-input")
+                && signals.containsKey("ai-train");
+        result.put("ok", present);
+        result.put("present", present);
+        result.put("signals", signals);
+        result.put("has_all_three_keys", hasAllThree);
+        result.put("directive_count", validDirectives);
+        return result;
+    }
+
+    /** Parses `ai-train=no, search=yes` or `/about ai-train=yes, search=yes`. */
+    private static Map<String, String> parseContentSignalValue(String raw) {
+        Map<String, String> out = new LinkedHashMap<>();
+        if (raw == null || raw.isBlank()) return out;
+        String rest = raw.trim();
+        if (rest.startsWith("/")) {
+            int space = rest.indexOf(' ');
+            if (space < 0) return out;
+            rest = rest.substring(space + 1).trim();
+        }
+        for (String token : rest.split(",")) {
+            String pair = token.trim();
+            int eq = pair.indexOf('=');
+            if (eq <= 0) continue;
+            String k = pair.substring(0, eq).trim().toLowerCase(Locale.ROOT);
+            String v = pair.substring(eq + 1).trim().toLowerCase(Locale.ROOT);
+            if (!("search".equals(k) || "ai-input".equals(k) || "ai-train".equals(k))) continue;
+            if (!("yes".equals(v) || "no".equals(v))) continue;
+            out.put(k, v);
+        }
+        return out;
+    }
+
+    private static Map<String, Object> evaluateSitemapForAgents(
+            HttpClient client, String origin, String robotsBody) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        String directiveUrl = null;
+        if (robotsBody != null) {
+            for (String line : robotsBody.split("\\R")) {
+                String trimmed = line.trim();
+                if (trimmed.toLowerCase(Locale.ROOT).startsWith("sitemap:")) {
+                    String url = trimmed.substring("sitemap:".length()).trim();
+                    if (url.startsWith("http://") || url.startsWith("https://")) {
+                        directiveUrl = url;
+                        break;
+                    }
+                }
+            }
+        }
+        boolean hasDirective = directiveUrl != null;
+        String fetchUrl = hasDirective ? directiveUrl : origin + "/sitemap.xml";
+        result.put("robots_sitemap_directive", hasDirective);
+        result.put("sitemap_url", fetchUrl);
+
+        int status = 0;
+        boolean isXml = false;
+        int locCount = 0;
+        double lastmodRatio = 0;
+        try {
+            HttpResponse<String> response = client.send(
+                    documentRequest(URI.create(fetchUrl)),
+                    HttpResponse.BodyHandlers.ofString());
+            status = response.statusCode();
+            String body = response.body() == null ? "" : response.body();
+            isXml = status == 200 && (body.contains("<urlset") || body.contains("<sitemapindex"));
+            if (isXml) {
+                List<String> locs = extractSitemapLocs(body, 10_000);
+                locCount = 0;
+                for (String loc : locs) {
+                    if (loc.startsWith("http://") || loc.startsWith("https://")) locCount++;
+                }
+                int lastmodCount = countOccurrences(body, "<lastmod>");
+                lastmodRatio = locCount == 0 ? 0 : Math.min(1.0, lastmodCount / (double) locCount);
+            }
+        } catch (Exception e) {
+            result.put("error", e.getMessage());
+            status = 0;
+        }
+        result.put("status", status == 0 ? "ERROR" : status);
+        result.put("is_xml", isXml);
+        result.put("loc_count", locCount);
+        result.put("lastmod_ratio", Math.round(lastmodRatio * 1000.0) / 1000.0);
+        result.put("ok", hasDirective && isXml && locCount >= 1);
+        return result;
+    }
+
+    private static Map<String, Object> evaluateMarkdownNegotiation(
+            HttpClient client, String origin, boolean domAlternateLink) {
+        Map<String, Object> result = new LinkedHashMap<>();
+        URI home = URI.create(origin.endsWith("/") ? origin : origin + "/");
+        result.put("dom_alternate_link", domAlternateLink);
+        try {
+            HttpResponse<String> mdResp = client.send(
+                    acceptRequest(home, "text/markdown"),
+                    HttpResponse.BodyHandlers.ofString());
+            String mdType = mdResp.headers().firstValue("content-type").orElse("");
+            String mdBody = mdResp.body() == null ? "" : mdResp.body();
+            String vary = mdResp.headers().firstValue("vary").orElse("");
+            boolean varyAccept = Arrays.stream(vary.split(","))
+                    .map(String::trim)
+                    .anyMatch(t -> t.equalsIgnoreCase("Accept"));
+            boolean mdTypeOk = isMarkdownContentType(mdType);
+            boolean mdNotHtml = !looksLikeHtml(mdBody);
+            boolean mdLooks = looksLikeMarkdown(mdBody);
+            boolean aPass = mdResp.statusCode() == 200 && mdTypeOk && mdNotHtml && mdLooks;
+
+            result.put("status", mdResp.statusCode());
+            result.put("content_type", mdType);
+            result.put("is_markdown_body", mdLooks && mdNotHtml);
+            result.put("vary_accept", varyAccept);
+            result.put("body_length", mdBody.length());
+            mdResp.headers().firstValue("content-signal").ifPresent(h -> result.put("content_signal_header", h));
+
+            HttpResponse<String> htmlResp = client.send(
+                    acceptRequest(home, "text/html"),
+                    HttpResponse.BodyHandlers.ofString());
+            String htmlType = htmlResp.headers().firstValue("content-type").orElse("");
+            String htmlBody = htmlResp.body() == null ? "" : htmlResp.body();
+            boolean htmlStillHtml = htmlType.toLowerCase(Locale.ROOT).contains("html") || looksLikeHtml(htmlBody);
+            boolean browserBroken = isMarkdownContentType(htmlType)
+                    || (looksLikeMarkdown(htmlBody) && !looksLikeHtml(htmlBody));
+            result.put("html_still_html", htmlStillHtml);
+            result.put("browser_broken", browserBroken);
+            result.put("html_status", htmlResp.statusCode());
+            result.put("ok", aPass && !browserBroken);
+        } catch (Exception e) {
+            result.put("status", "ERROR");
+            result.put("ok", false);
+            result.put("is_markdown_body", false);
+            result.put("vary_accept", false);
+            result.put("html_still_html", false);
+            result.put("browser_broken", false);
+            result.put("error", e.getMessage());
+        }
+        return result;
+    }
+
+    private static boolean isMarkdownContentType(String contentType) {
+        String c = contentType == null ? "" : contentType.toLowerCase(Locale.ROOT);
+        return c.contains("text/markdown") || c.contains("text/x-markdown") || c.contains("text/vnd.markdown");
+    }
+
+    private static boolean looksLikeHtml(String body) {
+        if (body == null || body.isBlank()) return false;
+        String lead = body.stripLeading().toLowerCase(Locale.ROOT);
+        return lead.startsWith("<!doctype") || lead.startsWith("<html") || lead.startsWith("<head");
+    }
+
+    private static boolean looksLikeMarkdown(String body) {
+        if (body == null || body.length() < 80 || looksLikeHtml(body)) return false;
+        String s = body.stripLeading();
+        if (s.startsWith("#")) return true;
+        if (body.contains("##")) return true;
+        if (body.contains("[") && body.contains("](")) return true;
+        return body.contains("\n- ") || s.startsWith("- ");
     }
 
     private static List<String> extractSitemapLocs(String body, int limit) {
@@ -2777,10 +3374,14 @@ public class AuditCollector {
     }
 
     private static HttpRequest documentRequest(URI uri) {
+        return acceptRequest(uri, "*/*");
+    }
+
+    private static HttpRequest acceptRequest(URI uri, String accept) {
         return HttpRequest.newBuilder(uri)
                 .timeout(Duration.ofSeconds(30))
                 .header("User-Agent", "Mozilla/5.0 (compatible; Erythro-auditor/1.0; +https://erythro.ai/)")
-                .header("Accept", "*/*")
+                .header("Accept", accept)
                 .GET()
                 .build();
     }
@@ -2906,6 +3507,10 @@ public class AuditCollector {
 
     private static String yesNo(boolean value) {
         return value ? "да" : "нет";
+    }
+
+    private static String yesNo(boolean value, AuditReportI18n i18n) {
+        return value ? i18n.yes : i18n.no;
     }
 
     /** Joins only the non-null names, used for "missing X, Y" phrasing. */

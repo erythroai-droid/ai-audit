@@ -27,7 +27,8 @@
 
 5. **AI Visibility & Brand Discovery**:
    - `llms.txt`, MCP manifest (`/.well-known/mcp`), JSON-LD Organization/FAQ, `/about`.
-   - Правила robots.txt для AI-ботов (GPTBot, ClaudeBot и др.), GA4 `dataLayer` + consent stub.
+   - Правила robots.txt для AI-ботов (GPTBot, ClaudeBot, ChatGPT-User, PerplexityBot и др.), GA4 `dataLayer` + consent stub.
+   - Agent Readiness Level 1 (отчёт, без веса в scorecard): Content Signals, Markdown Negotiation, sitemap для агентов, AI crawler rules.
 
 6. **Безопасность и Инфраструктура**:
    - HTTPS шифрование, HTTP Security Headers (HSTS, CSP, X-Frame-Options), замер TTFB.
@@ -60,6 +61,11 @@ mvn compile exec:java
 ## 📊 Результаты проверки
 
 После завершения работы скрипта формируются файлы в папке `reports/`:
-- **`reports/audit-report.pdf`** — презентабельный B2B PDF-отчет для клиентов и ЛПР с Executive Scorecard и блоком записи на консультацию.
+- **`reports/free/`**, **`reports/diagnostic/`**, **`reports/pro/`** — пакеты Free / Diagnostic / Pro (HTML+PDF, языки `ru`, `en`, `he`).
 - **`reports/audit-report.md`** — детальный структурированный Markdown-отчет.
 - **`reports/audit_data.json`** — полный машиночитаемый JSON со всеми метриками.
+
+Пересборка пакетов без повторного обхода сайта:
+```bash
+mvn compile exec:java -Dexec.mainClass="ai.erythro.RegenerateA44ReportsFromData"
+```
