@@ -22,7 +22,12 @@ final class A44Recommendations {
             case "a11y" -> a11y(s, lang);
             case "ttfb" -> ttfb(s, lang);
             case "agent" -> agent(s, lang);
-            default -> ReportFindingsCatalog.tr(lang,
+            default -> "good".equals(s)
+                    ? ReportFindingsCatalog.tr(lang,
+                    "Результат в норме. Закрепите проверку в регрессии следующего релиза, чтобы статус не откатился.",
+                    "This result is in good shape. Lock a regression check in the next release so the status does not slip.",
+                    "התוצאה תקינה. נעלו בדיקת רגרסיה בריליס הבא כדי שהסטטוס לא ייסוג.")
+                    : ReportFindingsCatalog.tr(lang,
                     "Сверьте результат с приоритетами Erythro.ai и закрепите регрессию в следующем релизе.",
                     "Match this result to Erythro.ai priorities and lock a regression check in the next release.",
                     "התאימו את התוצאה לסדרי העדיפויות של Erythro.ai ונעלו בדיקת רגרסיה בריליס הבא.");
@@ -156,6 +161,15 @@ final class A44Recommendations {
     }
 
     private static String lead(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "Лид-захват в норме: форма, антиспам и мгновенный канал на месте.\n\n"
+                            + "Не убирайте honeypot, Turnstile/reCAPTCHA и wa.me (или чат) в следующих релизах — без них растёт спам и теряются заявки с мобильных.",
+                    "Lead capture is in place: form, anti-spam and an instant channel.\n\n"
+                            + "Do not drop the honeypot, Turnstile/reCAPTCHA or wa.me (or chat) in the next release — spam rises and mobile leads disappear.",
+                    "לכידת לידים תקינה: טופס, אנטי-ספאם וערוץ מיידי במקום.\n\n"
+                            + "אל תסירו honeypot, Turnstile/reCAPTCHA או wa.me (או צ'אט) בריליס הבא — הספאם עולה ולידים מהמובייל נעלמים.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Подключите Cloudflare Turnstile и AI-фильтрацию заявок Erythro.ai до попадания лида в CRM.\n\n"
                         + "Добавьте honeypot-поле и кнопку wa.me на ключевых страницах воронки, если нет чата или мессенджера.",
@@ -166,6 +180,12 @@ final class A44Recommendations {
     }
 
     private static String llms(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "/llms.txt и MCP discovery проходят. Держите манифест JSON (mcp_version + endpoints) на /.well-known/mcp — не отдавайте HTML на эти URL.",
+                    "/llms.txt and MCP discovery pass. Keep a JSON manifest (mcp_version + endpoints) at /.well-known/mcp — do not serve HTML on those URLs.",
+                    "/llms.txt ו-MCP discovery עוברים. שמרו מניפסט JSON (mcp_version + endpoints) ב-/.well-known/mcp — אל תגישו HTML בכתובות האלה.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "/llms.txt проходит проверку. GET /.well-known/mcp должен возвращать JSON:\n\n"
                         + "{\n"
@@ -191,6 +211,12 @@ final class A44Recommendations {
     }
 
     private static String brand(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "JSON-LD Organization и /about на месте. Сохраните name, url, sameAs и contactPoint при правках шаблона — без них ассистенты путают бренд.",
+                    "JSON-LD Organization and /about are in place. Keep name, url, sameAs and contactPoint when editing the template — assistants confuse the brand without them.",
+                    "JSON-LD Organization ו-/about במקום. שמרו name, url, sameAs ו-contactPoint בעריכת התבנית — בלי זה עוזרים מבלבלים את המותג.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Опубликуйте /about с фактами бренда и контактами.\n\n"
                         + "JSON-LD Organization / LocalBusiness: name, url, sameAs, contactPoint.",
@@ -201,6 +227,15 @@ final class A44Recommendations {
     }
 
     private static String robots(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "AI-боты в Allow, robots.txt и sitemap.xml на 200 OK.\n\n"
+                            + "Не включайте Cloudflare Managed robots.txt с Disallow: / — это severe_block для GPTBot и соседей.",
+                    "AI crawlers are Allow, robots.txt and sitemap.xml return 200.\n\n"
+                            + "Do not turn on Cloudflare Managed robots.txt with Disallow: / — that is a severe_block for GPTBot and peers.",
+                    "בוטי AI ב-Allow, robots.txt ו-sitemap.xml על 200.\n\n"
+                            + "אל תפעילו Cloudflare Managed robots.txt עם Disallow: / — זה severe_block ל-GPTBot ולשאר.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Не закрывайте корень Disallow: / для GPTBot, ClaudeBot, CCBot и Google-Extended — это severe_block для AI Visibility.\n"
                         + "Держите robots.txt и sitemap.xml на 200 OK.",
@@ -211,6 +246,12 @@ final class A44Recommendations {
     }
 
     private static String ga4(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "dataLayer и Consent Mode stub уже в <head>. Не переносите gtag('consent','default') ниже баннера cookies — иначе Google не зафиксирует согласие.",
+                    "dataLayer and the Consent Mode stub are already in <head>. Do not move gtag('consent','default') below the cookie banner — Google will miss consent.",
+                    "dataLayer ו-Consent Mode stub כבר ב-<head>. אל תעבירו gtag('consent','default') מתחת לבאנר העוגיות — Google לא יתפוס הסכמה.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Добавьте Consent Mode stub в <head> до баннера cookies:\n\n"
                         + "window.dataLayer = window.dataLayer || [];\n"
@@ -277,6 +318,12 @@ final class A44Recommendations {
     }
 
     private static String https(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "HTTPS и security headers на месте. Не снимайте HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy и Permissions-Policy при деплое.",
+                    "HTTPS and security headers are in place. Do not drop HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy or Permissions-Policy on deploy.",
+                    "HTTPS וכותרות אבטחה במקום. אל תסירו HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy או Permissions-Policy בפריסה.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Добавьте недостающие заголовки:\n\n"
                         + "Content-Security-Policy: default-src 'self'\n"
@@ -299,11 +346,11 @@ final class A44Recommendations {
         if ("good".equals(status)) {
             return ReportFindingsCatalog.tr(lang,
                     "Рантайм стабилен: нет PageError и ответов 4xx/5xx на просмотренных URL.\n\n"
-                            + "Сохраните мониторинг JS на воронке. Битые маршруты чините редиректом или восстановлением страницы.",
+                            + "Оставьте мониторинг console / PageError на воронке, чтобы регресс не дошёл до рекламного трафика.",
                     "Runtime is stable: no PageError or 4xx/5xx on visited URLs.\n\n"
-                            + "Keep JS monitoring on the funnel. Repair broken routes with a redirect or a restored page.",
+                            + "Keep console / PageError monitoring on the funnel so a regression never hits paid traffic.",
                     "הריצה יציבה: אין PageError או 4xx/5xx ב-URL שנבדקו.\n\n"
-                            + "שמרו ניטור JS במשפך. תקנו נתיבים שבורים ברידירקט או בשחזור עמוד.");
+                            + "השאירו ניטור console / PageError במשפך כדי שרגרסיה לא תגיע לטראפיק ממומן.");
         }
         return ReportFindingsCatalog.tr(lang,
                 "Аудит и исправление фронтенд-ошибок, покрытие критичных сценариев автотестами Playwright от Erythro.ai.",
@@ -312,6 +359,12 @@ final class A44Recommendations {
     }
 
     private static String seo(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "Мета и превью этой проверки в норме. Сохраните уникальные title/description, og:image и html lang при контентных правках.",
+                    "Meta and previews for this check are in place. Keep unique title/description, og:image and html lang when content changes.",
+                    "מטא ותצוגות מקדימות של הבדיקה תקינים. שמרו title/description ייחודיים, og:image ו-html lang בשינויי תוכן.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Закройте превью в WhatsApp/Telegram/LinkedIn: уникальные title и description на каждой локали, og:image 1200×630, canonical и hreflang между языками.\n\n"
                         + "html lang должен совпадать с языком страницы.",
@@ -322,6 +375,12 @@ final class A44Recommendations {
     }
 
     private static String a11y(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "axe-core и разметка проходят WCAG 2.1 AA / IS 5568. Не выкатывайте информативные img без alt и кнопки-иконки без aria-label.",
+                    "axe-core and markup meet WCAG 2.1 AA / IS 5568. Do not ship informative images without alt or icon buttons without aria-label.",
+                    "axe-core והסימון עומדים ב-WCAG 2.1 AA / IS 5568. אל תפרסמו img משמעותי בלי alt או כפתור-אייקון בלי aria-label.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Закройте WCAG 2.1 AA и IS 5568: alt у всех информативных img, aria-label у кнопок-иконок, контраст и фокус.\n\n"
                         + "Повторяйте axe-core на 375px перед релизом.",
@@ -332,6 +391,12 @@ final class A44Recommendations {
     }
 
     private static String ttfb(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "TTFB в целевом диапазоне. Держите CDN и тёплый origin, чтобы первый байт не вырос после релиза.",
+                    "TTFB is in the target range. Keep the CDN and a warm origin so the first byte does not grow after a release.",
+                    "TTFB בטווח היעד. שמרו CDN ו-origin חם כדי שהבייט הראשון לא יעלה אחרי ריליס.");
+        }
         return ReportFindingsCatalog.tr(lang,
                 "Цель TTFB ≤ 800 ms на 4G: CDN, edge-кэш HTML, сжатие и тёплый origin.\n\n"
                         + "Медленный первый байт сжигает рекламный бюджет ещё до LCP.",
@@ -342,12 +407,27 @@ final class A44Recommendations {
     }
 
     private static String agent(String status, String lang) {
+        if ("good".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "Страница воронки живая: HTTP 200, CTA или форма на месте.\n\n"
+                            + "Не убирайте кнопку заявки / WhatsApp в следующих релизах. Меню оставляйте только на существующие URL.",
+                    "This funnel page is live: HTTP 200, CTA or form in place.\n\n"
+                            + "Do not remove the lead / WhatsApp button in the next release. Keep menu links on real URLs only.",
+                    "דף המשפך חי: HTTP 200, CTA או טופס במקום.\n\n"
+                            + "אל תסירו את כפתור הפנייה / WhatsApp בריליס הבא. השאירו קישורי תפריט רק ל-URL קיימים.");
+        }
+        if ("warn".equals(status)) {
+            return ReportFindingsCatalog.tr(lang,
+                    "На этой коммерческой странице нет CTA и формы. Поставьте кнопку заявки, wa.me или форму захвата — иначе пользователь уходит в меню наугад.",
+                    "This commercial page has no CTA and no form. Add a lead button, wa.me or a capture form — otherwise the visitor leaves through the menu.",
+                    "בדף המסחרי הזה אין CTA ואין טופס. שימו כפתור פנייה, wa.me או טופס — אחרת המבקר יוצא דרך התפריט.");
+        }
         return ReportFindingsCatalog.tr(lang,
-                "Почините битые URL воронки (редирект 301 или восстановление страницы) и поставьте CTA/форму на каждую коммерческую страницу.\n\n"
+                "Почините этот URL воронки (редирект 301 или восстановление страницы).\n\n"
                         + "Меню не должно вести в soft-404: это прямая потеря заявки.",
-                "Fix broken funnel URLs (301 or restore the page) and put a CTA/form on every commercial page.\n\n"
+                "Fix this funnel URL (301 or restore the page).\n\n"
                         + "The menu must not land on a soft-404 — that is a lost lead.",
-                "תקנו URL שבורים במשפך (301 או שחזור עמוד) ושימו CTA/טופס בכל דף מסחרי.\n\n"
+                "תקנו את ה-URL הזה במשפך (301 או שחזור עמוד).\n\n"
                         + "התפריט לא יוביל ל-soft-404: זו אובדן ליד ישיר.");
     }
 }

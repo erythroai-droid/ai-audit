@@ -186,6 +186,30 @@ public class ReportTemplateGenerator {
             AuditReportI18n i18n,
             boolean commercialProposal
     ) {
+        return buildAuditHtml(
+                targetUrl, dateStr, localesStr, overallScore, grade,
+                speedScore, seoScore, leadScore, secScore, aiVisScore,
+                topVulnerabilities, lighthouseRows, checkRows, i18n, commercialProposal, null);
+    }
+
+    public static String buildAuditHtml(
+            String targetUrl,
+            String dateStr,
+            String localesStr,
+            int overallScore,
+            String grade,
+            int speedScore,
+            int seoScore,
+            int leadScore,
+            int secScore,
+            int aiVisScore,
+            List<Map<String, String>> topVulnerabilities,
+            List<Map<String, String>> lighthouseRows,
+            List<Map<String, String>> checkRows,
+            AuditReportI18n i18n,
+            boolean commercialProposal,
+            ReportScopeOfWork.Stats scope
+    ) {
         if (i18n == null) {
             i18n = AuditReportI18n.resolve("ru");
         }
@@ -354,6 +378,8 @@ public class ReportTemplateGenerator {
         if (commercialProposal) {
             res = replaceProposalFooter(res, i18n);
             res = stripProposalContentBanner(res);
+        } else if (scope != null) {
+            res = ReportScopeOfWork.inject(res, i18n.lang, scope);
         } else {
             res = ReportScopeOfWork.inject(res, i18n.lang, localesStr);
         }

@@ -745,26 +745,124 @@ html, body {
     .pill-warn { background: #ff7900; border: 1rem solid #f0790e; }
     .pill-bad { background: #e52421; border: 1rem solid #bf0d0a; }
 
+    .section-scope .toc-item {
+        align-items: stretch;
+        min-height: 72rem;
+    }
+    .section-scope .toc-bar {
+        height: auto;
+        min-height: 72rem;
+        margin-top: 0;
+        align-self: stretch;
+    }
+    .section-scope .toc-text {
+        line-height: 24rem;
+    }
     .scope {
         width: 870rem;
         background: #fff;
         border: 1rem solid #e8e8e8;
         border-radius: 10rem;
-        padding: 30rem;
+        padding: 28rem 32rem 32rem;
         box-sizing: border-box;
     }
-    .scope-lead { font-size: 13rem; line-height: 20rem; margin: 0 0 12rem; }
-    .scope-items { margin: 0 0 12rem; padding: 0 0 0 20rem; }
-    .scope-items li { font-size: 13rem; line-height: 22rem; margin: 0 0 4rem; }
-    .scope-items li::marker { color: #e52421; }
+    .scope-lead {
+        font-size: 14rem;
+        line-height: 24rem;
+        color: #1e1e1e;
+        margin: 0 0 20rem;
+    }
+    .scope-lead strong { font-weight: 700; }
+    .scope-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10rem;
+        margin: 0 0 24rem;
+    }
+    .scope-chip {
+        font-size: 11rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 16rem;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #1e1e1e;
+        border-radius: 6rem;
+        padding: 8rem 14rem;
+    }
+    .scope-chip-n { font-weight: 800; letter-spacing: 0; }
+    .scope-items {
+        list-style: none;
+        margin: 0 0 20rem;
+        padding: 0;
+        border-top: 1rem solid #e8e8e8;
+    }
+    .scope-items li {
+        font-size: 13rem;
+        line-height: 24rem;
+        margin: 0;
+        padding: 14rem 0 14rem 16rem;
+        border-bottom: 1rem solid #e8e8e8;
+        position: relative;
+    }
+    .scope-items li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22rem;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        background: #e52421;
+    }
+    .scope-item-k {
+        display: block;
+        font-weight: 700;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #1e1e1e;
+        margin: 0 0 2rem;
+    }
+    .scope-item-v {
+        display: block;
+        font-weight: 400;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #3f3f3f;
+    }
     .scope-note {
-        font-size: 12rem;
-        line-height: 18rem;
+        font-size: 13rem;
+        line-height: 24rem;
         color: #3f3f3f;
         margin: 0;
-        padding: 10rem 12rem;
-        border-left: 2rem solid #e52421;
-        background: #fff;
+        padding: 14rem 16rem;
+        border-left: 3rem solid #e52421;
+        background: #f7f7f7;
+    }
+    .scope-cta {
+        margin: 16rem 0 0;
+        text-align: center;
+    }
+    .scope-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 320rem;
+        max-width: 100%;
+        min-height: 44rem;
+        padding: 10rem 22rem;
+        border-radius: 24rem;
+        background: #e52421;
+        color: #fff;
+        font-size: 12rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        line-height: 1.25;
+        box-shadow: 0 4rem 14rem rgba(229, 36, 33, 0.25);
+        box-sizing: border-box;
     }
 
     .footer {
@@ -830,6 +928,8 @@ html, body {
         direction: ltr;
         unicode-bidi: isolate;
     }
+    html.rtl-report .footer-contact { direction: rtl; }
+    html.rtl-report .footer-contact-label { direction: rtl; unicode-bidi: isolate; }
     .btn {
         display: inline-flex;
         align-items: center;
@@ -886,6 +986,7 @@ html, body {
     .finding-card,
     .check-card,
     .metrics-card,
+    .section-row.section-scope,
     .scope {
         page-break-inside: avoid;
         break-inside: avoid;
@@ -1013,21 +1114,23 @@ html, body {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 360rem;
+        min-width: 480rem;
         max-width: 100%;
         min-height: 44rem;
         height: auto;
-        padding: 10rem 22rem;
+        padding: 10rem 24rem;
         border-radius: 24rem;
         background: #e52421;
         color: #fff;
-        font-size: 12rem;
+        font-size: 11rem;
         font-weight: 700;
         text-transform: uppercase;
         text-decoration: none;
         text-align: center;
-        line-height: 1.25;
+        line-height: 1.3;
         box-shadow: 0 4rem 14rem rgba(229, 36, 33, 0.25);
+        white-space: normal;
+        box-sizing: border-box;
     }
     html.tier-free .check-acc { display: none !important; }
     html.tier-free .section-free-locked {
@@ -1219,9 +1322,13 @@ html, body {
     html.rtl-report .rec-panel,
     html.rtl-report .rec-toolbar,
     html.rtl-report .rec-body,
-    html.rtl-report .scope,
     html.rtl-report .scope-lead,
-    html.rtl-report .scope-note { direction: rtl; text-align: right; }
+    html.rtl-report .scope-note,
+    html.rtl-report .scope-stats,
+    html.rtl-report .scope-chip,
+    html.rtl-report .scope-item-k,
+    html.rtl-report .scope-item-v { direction: rtl; text-align: right; }
+    html.rtl-report .scope-cta { direction: rtl; text-align: center; }
     html.rtl-report .check-result {
         border-radius: 3rem 0 0 3rem;
     }
@@ -1239,10 +1346,15 @@ html, body {
         right: 0;
     }
     html.rtl-report .check-pages { text-align: left; direction: rtl; }
-    html.rtl-report .scope-items { padding: 0 20rem 0 0; }
+    html.rtl-report .scope-items { padding: 0; }
+    html.rtl-report .scope-items li { padding: 14rem 16rem 14rem 0; }
+    html.rtl-report .scope-items li::before {
+        left: auto;
+        right: 0;
+    }
     html.rtl-report .scope-note {
         border-left: none;
-        border-right: 2rem solid #e52421;
+        border-right: 3rem solid #e52421;
     }
     html.rtl-report table.metrics {
         direction: rtl;
@@ -1322,9 +1434,10 @@ html, body {
     html.rtl-report .check-filters { justify-content: flex-start; }
     html.rtl-report .footer .cta-title,
     html.rtl-report .footer .cta-sub,
-    html.rtl-report .footer .copy,
-    html.rtl-report .footer-contact-label { direction: rtl; }
+    html.rtl-report .footer .copy { direction: rtl; }
     html.rtl-report .footer .copy { text-align: center; }
+    html.rtl-report .footer-contact { direction: rtl; }
+    html.rtl-report .footer-contact-label { direction: rtl; unicode-bidi: isolate; }
 
     .footer-actions {
         display: grid;
@@ -1411,6 +1524,117 @@ html, body {
         color: #fff;
     }
     .check-stack { gap: 30rem; }
+    .section-scope .toc-item {
+        align-items: stretch;
+        min-height: 72rem;
+    }
+    .section-scope .toc-bar {
+        height: auto;
+        min-height: 72rem;
+        margin-top: 0;
+        align-self: stretch;
+    }
+    .section-scope .toc-text { line-height: 24rem; }
+    .scope-lead { font-size: 14rem; line-height: 24rem; margin: 0 0 20rem; }
+    .scope-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10rem;
+        margin: 0 0 24rem;
+    }
+    .scope-chip {
+        font-size: 11rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 16rem;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #1e1e1e;
+        border-radius: 6rem;
+        padding: 8rem 14rem;
+    }
+    .scope-chip-n { font-weight: 800; letter-spacing: 0; }
+    .scope-items {
+        list-style: none;
+        margin: 0 0 20rem;
+        padding: 0;
+        border-top: 1rem solid #e8e8e8;
+    }
+    .scope-items li {
+        font-size: 13rem;
+        line-height: 24rem;
+        margin: 0;
+        padding: 14rem 0 14rem 16rem;
+        border-bottom: 1rem solid #e8e8e8;
+        position: relative;
+    }
+    .scope-items li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22rem;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        background: #e52421;
+    }
+    .scope-item-k {
+        display: block;
+        font-weight: 700;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #1e1e1e;
+        margin: 0 0 2rem;
+    }
+    .scope-item-v {
+        display: block;
+        font-weight: 400;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #3f3f3f;
+    }
+    .scope-note {
+        font-size: 13rem;
+        line-height: 24rem;
+        padding: 14rem 16rem;
+        background: #f7f7f7;
+        border-left: 3rem solid #e52421;
+    }
+    .section-row.section-scope {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .section-scope .scope,
+    .section-scope .section-content {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .scope-cta {
+        margin: 16rem 0 0;
+        text-align: center;
+    }
+    .scope-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 320rem;
+        max-width: 100%;
+        min-height: 44rem;
+        padding: 10rem 22rem;
+        border-radius: 24rem;
+        background: #e52421;
+        color: #fff;
+        font-size: 12rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        line-height: 1.25;
+        box-shadow: 0 4rem 14rem rgba(229, 36, 33, 0.25);
+        box-sizing: border-box;
+    }
+    html.rtl-report .scope-cta-btn { direction: rtl; }
     .check-group {
         display: flex;
         flex-direction: column;
@@ -1428,6 +1652,21 @@ html, body {
         html.pdf-export details.check-acc .arrow { display: none !important; }
         html.pdf-export .check-group.is-hidden { display: flex !important; }
         html.pdf-export .check-filter { display: none !important; }
+        /* Keep the protocol block on one page (Chromium ignores avoid on flex). */
+        html.pdf-export .section-row.section-scope {
+            display: table;
+            width: 1230rem;
+            table-layout: fixed;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        html.pdf-export .section-row.section-scope > .section-toc,
+        html.pdf-export .section-row.section-scope > .section-content {
+            display: table-cell;
+            vertical-align: top;
+        }
+        html.pdf-export .section-row.section-scope > .section-toc { width: 285rem; }
+        html.pdf-export .section-row.section-scope > .section-content { width: 945rem; }
         /* Do not stack margin-right on fixed left/right — that opens a white gap
            equal to the sidebar width between title and HE sidebar. */
         html.rtl-report .sheet-title,
@@ -1446,18 +1685,18 @@ html, body {
 <div class="page">
     <aside class="sheet-sidebar">
         <a class="brand" href="https://erythro.ai/" target="_blank" rel="noopener noreferrer" aria-label="Erythro.ai"><img src="../../templates/figma-assets/logo-digital.svg" width="202" height="63" alt="Erythro.ai"></a>
-        <div class="sheet-url">erythro.ai</div>
+        <div class="sheet-url">pizza-na-dom.mk.ua</div>
     </aside>
-    <div class="meta"><span class="meta-k">Date:</span> <strong class="meta-datetime">29.08.2026 03:43</strong> &nbsp;|&nbsp; <span class="meta-k">Locales:</span> <strong class="meta-locales">EN, RU, HE</strong></div>
+    <div class="meta"><span class="meta-k">Date:</span> <strong class="meta-datetime">30.08.2026 02:56</strong> &nbsp;|&nbsp; <span class="meta-k">Locales:</span> <strong class="meta-locales">EN, RU</strong></div>
     <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 140 140" aria-hidden="true">
             <circle cx="70" cy="70" r="70" fill="#E52421"/>
             <circle cx="70" cy="70" r="58" fill="none" stroke="#1E1E1E" stroke-width="5"/>
-            <path d="M 70 12 A 58 58 0 1 1 70 128 A 58 58 0 1 1 70 12" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="butt" stroke-dasharray="94 6"/>
+            <path d="M 70 12 A 58 58 0 1 1 70 128 A 58 58 0 1 1 70 12" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="butt" stroke-dasharray="58 42"/>
         </svg>
         <div class="gauge-hole">
-            <div class="gauge-score">94</div>
-            <div class="gauge-grade">GRADE:<span class="gauge-grade-val">A+</span></div>
+            <div class="gauge-score">58</div>
+            <div class="gauge-grade">GRADE:<span class="gauge-grade-val">D</span></div>
             <div class="gauge-sub">out of 100 points</div>
         </div>
     </div>
@@ -1475,7 +1714,7 @@ html, body {
                 <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
                 <div class="chart-grid-wrap">
                     <div class="chart-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                    <div class="chart-rows"><div class="chart-label">Speed &amp; Mobile UX</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:81%"></div></div><div class="chart-label">SEO &amp; Visibility</div><div class="bar-track"><div class="bar-fill bar-green" style="width:94%"></div></div><div class="chart-label">Lead gen &amp; Forms</div><div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div><div class="chart-label">Security &amp; Stability</div><div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div><div class="chart-label">AI Visibility &amp; Brand Discovery</div><div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div></div>
+                    <div class="chart-rows"><div class="chart-label">Speed &amp; Mobile UX</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:59%"></div></div><div class="chart-label">SEO &amp; Visibility</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:76%"></div></div><div class="chart-label">Lead gen &amp; Forms</div><div class="bar-track"><div class="bar-fill bar-bad" style="width:35%"></div></div><div class="chart-label">Security &amp; Stability</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:79%"></div></div><div class="chart-label">AI Visibility &amp; Brand Discovery</div><div class="bar-track"><div class="bar-fill bar-bad" style="width:29%"></div></div></div>
                 </div>
                 <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
             </div>
@@ -1485,19 +1724,19 @@ html, body {
         <div class="section-row">
             <div class="section-toc"><div class="toc-item"><div class="toc-bar"></div><div class="toc-text">top 3 conversion vulnerabilities &amp; missed revenue</div></div></div>
             <div class="section-content">
-                <div class="findings-grid"><article class="finding-card"><div class="finding-head"><div class="finding-idx">01</div><h3 class="finding-head-title">Conversion vulnerability</h3></div><div class="finding-box problem"><strong>Issue:</strong> Accelerate Core Web Vitals and mobile LCP<span class="issue">Even with good averages, mobile LCP and INP can reach 1.5s and 200ms targets.</span></div><div class="finding-box impact"><strong>Business impact:</strong> Each +100ms delay lowers conversion and raises cost per lead.</div><div class="finding-box solution"><strong>Erythro.ai solution:</strong> Step-by-step fix plan and priorities — in the full Erythro.ai report.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">02</div><h3 class="finding-head-title">Conversion vulnerability</h3></div><div class="finding-box problem"><strong>Issue:</strong> AI qualification of inbound leads<span class="issue">Leads handled manually without auto-qualification and routing.</span></div><div class="finding-box impact"><strong>Business impact:</strong> First response time grows; leads lost between email and CRM.</div><div class="finding-box solution"><strong>Erythro.ai solution:</strong> Step-by-step fix plan and priorities — in the full Erythro.ai report.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">03</div><h3 class="finding-head-title">Conversion vulnerability</h3></div><div class="finding-box problem"><strong>Issue:</strong> Expand multilingual funnel<span class="issue">Locales work but lack per-market nurture flows and landings.</span></div><div class="finding-box impact"><strong>Business impact:</strong> One offer for all markets converts worse than localized journeys.</div><div class="finding-box solution"><strong>Erythro.ai solution:</strong> Step-by-step fix plan and priorities — in the full Erythro.ai report.</div></article></div>
+                <div class="findings-grid"><article class="finding-card"><div class="finding-head"><div class="finding-idx">01</div><h3 class="finding-head-title">Conversion vulnerability</h3></div><div class="finding-box problem"><strong>Issue:</strong> No lead capture form on the site<span class="issue">No form with contact field and submit button found on the homepage.</span></div><div class="finding-box impact"><strong>Business impact:</strong> Traffic leaves without a trace — visitors cannot submit a lead when ready to buy.</div><div class="finding-box solution"><strong>Erythro.ai solution:</strong> Step-by-step fix plan and priorities — in the full Erythro.ai report.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">02</div><h3 class="finding-head-title">Conversion vulnerability</h3></div><div class="finding-box problem"><strong>Issue:</strong> AI assistants cannot find your site<span class="issue">AI Visibility 29/100. ChatGPT, Claude and Gemini miss the brand: /llms.txt, MCP /.well-known/mcp, /about, JSON-LD Organization, link rel=describedby, Content-Signal in robots.txt, Markdown negotiation (Accept: text/markdown), Sitemap for agents.</span></div><div class="finding-box impact"><strong>Business impact:</strong> A buyer asks AI “who does this in my city” — rivals get named. The site never appears in ChatGPT, Claude or Perplexity, so ad spend cannot replace lost AI traffic.</div><div class="finding-box solution"><strong>Erythro.ai solution:</strong> Step-by-step fix plan and priorities — in the full Erythro.ai report.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">03</div><h3 class="finding-head-title">Conversion vulnerability</h3></div><div class="finding-box problem"><strong>Issue:</strong> Accessibility violations (WCAG 2.1 AA / IS 5568)<span class="issue">axe-core found critical/serious violations: 6.</span></div><div class="finding-box impact"><strong>Business impact:</strong> In Israel IS 5568 applies — violations carry legal risk and fines.</div><div class="finding-box solution"><strong>Erythro.ai solution:</strong> Step-by-step fix plan and priorities — in the full Erythro.ai report.</div></article></div>
             </div>
         </div>
         <div class="section-row">
             <div class="section-toc"><div class="toc-item"><div class="toc-bar"></div><div class="toc-text">LOAD SPEED &amp;<br>CORE WEB VITALS<br>(GOOGLE LIGHTHOUSE)</div></div></div>
             <div class="section-content">
-                <div class="metrics-card"><table class="metrics"><colgroup><col class="col-device"><col class="col-perf"><col class="col-a11y"><col class="col-bp"><col class="col-seo"><col class="col-fcp"><col class="col-lcp"><col class="col-cls"><col class="col-agent"></colgroup><thead><tr><th>DEVICE</th><th>PERFORMANCE</th><th>ACCESSIBILITY</th><th>BEST PRACTICES</th><th>SEO</th><th>FCP</th><th>LCP</th><th>CLS</th><th>Funnel<br>pages</th></tr></thead><tbody><tr><td class="device">MOBILE (iPhone SE)</td><td><span class="pill pill-warn">81</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">92</span></td><td><span class="pill pill-good">100</span></td><td>2.0 s</td><td>4.2 s</td><td>0.001</td><td class="agent-browse" rowspan="2"><span class="pill pill-good">5/5</span></td></tr><tr><td class="device">DESKTOP</td><td><span class="pill pill-good">91</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">92</span></td><td><span class="pill pill-good">100</span></td><td>0.6 s</td><td>1.2 s</td><td>0</td></tr></tbody></table><p class="metrics-note">Funnel crawl: 5 key URLs opened by the auditor (HTTP).</p></div>
+                <div class="metrics-card"><table class="metrics"><colgroup><col class="col-device"><col class="col-perf"><col class="col-a11y"><col class="col-bp"><col class="col-seo"><col class="col-fcp"><col class="col-lcp"><col class="col-cls"><col class="col-agent"></colgroup><thead><tr><th>DEVICE</th><th>PERFORMANCE</th><th>ACCESSIBILITY</th><th>BEST PRACTICES</th><th>SEO</th><th>FCP</th><th>LCP</th><th>CLS</th><th>Funnel<br>pages</th></tr></thead><tbody><tr><td class="device">MOBILE (iPhone SE)</td><td><span class="pill pill-warn">59</span></td><td><span class="pill pill-warn">89</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">100</span></td><td>4.7 s</td><td>11.2 s</td><td>0</td><td class="agent-browse" rowspan="2"><span class="pill pill-good">5/5</span></td></tr><tr><td class="device">DESKTOP</td><td><span class="pill pill-warn">88</span></td><td><span class="pill pill-warn">89</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">100</span></td><td>0.9 s</td><td>1.7 s</td><td>0.103</td></tr></tbody></table><p class="metrics-note">Funnel crawl: 5 key URLs opened by the auditor (HTTP).</p></div>
             </div>
         </div>
         <div class="section-row">
             <div class="section-toc"><div class="toc-item"><div class="toc-bar"></div><div class="toc-text">FULL AUDIT CHECKLIST<br>&amp; FUNNEL CRAWL</div></div></div>
             <div class="section-content">
-                <div class="check-toolbar"><p class="check-count">Results (11)</p><div class="check-filters" role="tablist"><button type="button" class="check-filter is-active" data-filter="all">all</button><button type="button" class="check-filter" data-filter="good">Excellent</button><button type="button" class="check-filter" data-filter="warn">Needs attention</button><button type="button" class="check-filter" data-filter="bad">Critical</button></div></div><div class="check-stack"><div class="check-group" data-status="warn"><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">SEO, OpenGraph and messenger preview</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">EN: title yes, description yes, og:image yes, canonical yes. RU: title yes, description yes, og:image yes, canonical yes. HE: title yes, description yes, og:image yes, canonical yes; hreflang missing</p></div><details class="check-acc check-acc-locked" open><summary><img src="../../templates/figma-assets/icon-idea-16.svg" width="16" height="16" alt="">Recommendations to fix issues<img class="arrow" src="../../templates/figma-assets/icon-arrow-down.svg" width="9" height="9" alt=""></summary><div class="rec-panel rec-panel-locked"><div class="rec-locked-blur" role="presentation" aria-hidden="true"><span class="check-lock-fill"></span><span class="check-lock-fill"></span><span class="check-lock-fill"></span><span class="check-lock-fill wide"></span></div><div class="rec-locked-overlay"><a class="checks-unlock-btn" href="https://erythro.ai/audit">Unlock the full list of results and recommendations</a></div></div></details><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">Accessibility WCAG 2.1 AA / IS 5568</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">img without alt: 2; unlabeled buttons: 0; axe-core: 0</p></div><p class="check-pages">Pages checked: 5</p></article></div><div class="check-group" data-status="good"><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">Excellent</span><h3 class="check-name">Horizontal overflow (Overflow-X at 375px mobile)</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Fits smartphone viewport (0px overflow)</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">Normal</span><h3 class="check-name">RTL layout for Israel (Hebrew)</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">RTL active, headings aligned right (text-align: center)</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">Working</span><h3 class="check-name">Lead forms, anti-spam &amp; instant response</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Forms: 1 (via button). Email: yes, phone: yes, submit: yes. Anti-spam: Honeypot. Instant channel: WhatsApp/Telegram (2)</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">OK</span><h3 class="check-name">llms.txt &amp; MCP discovery</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">/llms.txt HTTP 200; /.well-known/mcp JSON OK</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">OK</span><h3 class="check-name">Brand facts: JSON-LD &amp; /about</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Organization schema on homepage; /about HTTP 200</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">OK</span><h3 class="check-name">Robots.txt: AI crawlers &amp; indexing</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Allow для AI-ботов: GPTBot, ChatGPT-User, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, PerplexityBot; robots.txt: 200 OK; sitemap: 200 OK, 19 URL; Content-Signal: {ai-train=no, search=yes, ai-input=yes}</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">OK</span><h3 class="check-name">GA4 / dataLayer readiness</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">dataLayer + consent stub in head (GA4 G- ID found)</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">OK</span><h3 class="check-name">Content Signals + AI crawler rules</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Content-Signal: {ai-train=no, search=yes, ai-input=yes}; AI bots: Allow</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="good"><div class="check-top"><span class="check-badge good">OK</span><h3 class="check-name">Markdown negotiation + agent sitemap</h3></div><div class="check-result good"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">text/markdown on Accept + agent sitemap (19 URLs)</p></div><p class="check-pages">Pages checked: 5</p></article></div></div>
+                <div class="check-toolbar"><p class="check-count">Results (10)</p><div class="check-filters" role="tablist"><button type="button" class="check-filter is-active" data-filter="all">all</button><button type="button" class="check-filter" data-filter="good">Excellent</button><button type="button" class="check-filter" data-filter="warn">Needs attention</button><button type="button" class="check-filter" data-filter="bad">Critical</button></div></div><div class="check-stack"><div class="check-group" data-status="warn"><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">llms.txt &amp; MCP discovery</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">llms: 404; MCP: 200</p></div><details class="check-acc check-acc-locked" open><summary><img src="../../templates/figma-assets/icon-idea-16.svg" width="16" height="16" alt="">Recommendations to fix issues<img class="arrow" src="../../templates/figma-assets/icon-arrow-down.svg" width="9" height="9" alt=""></summary><div class="rec-panel rec-panel-locked"><div class="rec-locked-blur" role="presentation" aria-hidden="true"><span class="check-lock-fill"></span><span class="check-lock-fill"></span><span class="check-lock-fill"></span><span class="check-lock-fill wide"></span></div><div class="rec-locked-overlay"><a class="checks-unlock-btn" href="https://erythro.ai/audit">Unlock the full list of results and recommendations with the PRO pack</a></div></div></details><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">Robots.txt: AI crawlers &amp; indexing</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Allow для AI-ботов; robots.txt: 404; sitemap: 404</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Partial</span><h3 class="check-name">GA4 / dataLayer readiness</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">dataLayer present, consent stub incomplete</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">Content Signals + AI crawler rules</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">No Content-Signal in robots.txt (agents cannot tell cite vs train)</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">HTTPS &amp; security HTTP headers</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">HTTPS active; headers 3/6 (missing: CSP, Referrer-Policy, Permissions-Policy)</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="warn"><div class="check-top"><span class="check-badge warn">Needs attention</span><h3 class="check-name">SEO, OpenGraph and messenger preview</h3></div><div class="check-result warn"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">EN: title yes, description yes, og:image yes, canonical yes. RU: title yes, description yes, og:image yes, canonical yes; hreflang missing</p></div><p class="check-pages">Pages checked: 5</p></article></div><div class="check-group" data-status="bad"><article class="check-card" data-status="bad"><div class="check-top"><span class="check-badge bad">Critical</span><h3 class="check-name">Lead forms, anti-spam &amp; instant response</h3></div><div class="check-result bad"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">No forms found. Anti-spam: not detected. Instant channel: none</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="bad"><div class="check-top"><span class="check-badge bad">Critical</span><h3 class="check-name">Brand facts: JSON-LD &amp; /about</h3></div><div class="check-result bad"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">Missing: Organization schema, /about</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="bad"><div class="check-top"><span class="check-badge bad">Critical</span><h3 class="check-name">Markdown negotiation + agent sitemap</h3></div><div class="check-result bad"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">no markdown negotiation; no agent Sitemap:</p></div><p class="check-pages">Pages checked: 5</p></article><article class="check-card" data-status="bad"><div class="check-top"><span class="check-badge bad">Critical</span><h3 class="check-name">Accessibility WCAG 2.1 AA / IS 5568</h3></div><div class="check-result bad"><p class="check-result-label">CHECK RESULT</p><p class="check-result-text">img without alt: 3; unlabeled buttons: 0; axe-core: 2</p></div><p class="check-pages">Pages checked: 5</p></article></div></div>
             </div>
         </div>
 
@@ -1510,15 +1749,16 @@ html, body {
             </div>
             <div class="section-content">
                 <div class="scope">
-                    <p class="scope-lead">This diagnostic report covers the site in locales <strong>EN, RU, HE</strong> on mobile and desktop. The contours below are in scope. Recommendations and the fix plan are in the full Pro report.</p>
-<ul class="scope-items"><li>Speed and mobile UX — whether the site holds paid traffic on a phone</li><li>Lead capture — forms, anti-spam and an instant-response channel</li><li>SEO and link previews in search and messengers</li><li>Connection security and runtime stability</li><li>Brand visibility for AI assistants and next-generation search</li><li>Hebrew version and RTL layout for the Israel audience</li><li>Key funnel pages — 10 URLs in the lab; this report discloses 5</li></ul>                    <p class="scope-note">The pack includes the executive scorecard, the top-3 conversion gaps, the status table and load metrics. Fix recommendations are in the full report.</p>
+                    <p class="scope-lead">Full lab already ran on <strong>pizza-na-dom.mk.ua</strong> (locales <strong>EN, RU</strong>). This diagnostic pack shows the rollup and 10 status cards; the fix plan is in Pro.</p>
+<div class="scope-stats"><span class="scope-chip"><span class="scope-chip-n">73</span> signal types</span><span class="scope-chip"><span class="scope-chip-n">165</span> observations</span><span class="scope-chip">Lighthouse × 2</span><span class="scope-chip">lab 6 URLs</span><span class="scope-chip">in this PDF 5 URL</span></div><ul class="scope-items"><li><span class="scope-item-k">Diagnostic pack</span><span class="scope-item-v">scorecard, top-3, 10 summary cards and 5 funnel URLs. Not the full 22-row checklist.</span></li><li><span class="scope-item-k">Lab</span><span class="scope-item-v">73 types / 165 observations. The full audit and recommendations are in Pro.</span></li></ul>                    <p class="scope-note">This PDF includes the scorecard, top-3, 10 summary checklist cards (excellent → attention → critical), Lighthouse and 5 funnel URLs. The 22-row checklist and recommendations are in Pro.</p>
+                    <p class="scope-cta"><a class="scope-cta-btn" href="https://erythro.ai/audit">Open the full audit with the Pro pack</a></p>
                 </div>
             </div>
         </div>
     </div>
       </td></tr></tbody>
     </table>
-<footer class="footer"><div class="cta-title">Deploy AI automation and lift site conversion with <img src="../../templates/figma-assets/logo-footer.svg" width="96" height="21" alt="Erythro.ai"></div><p class="cta-sub">Book a free review with the Erythro.ai CTO: Core Web Vitals to 90+, AI agents for leads and errors, uptime protection.</p><div class="footer-actions"><a class="footer-contact" href="mailto:team@erythro.ai"><span class="footer-contact-label">email:</span><span class="footer-contact-value">team@erythro.ai</span></a><a class="btn" href="https://wa.me/972533333333">WhatsApp consultation</a><a class="footer-contact" href="tel:+972505308305"><span class="footer-contact-label">phone:</span><span class="footer-contact-value">+972 50 530 8 305</span></a></div><div class="copy">© 2026 Erythro.ai — Hi-Load Web Development &amp; AI Agents Automation | Commercial Executive Audit</div></footer>
+<footer class="footer"><div class="cta-title">Deploy AI automation and lift site conversion with <img src="../../templates/figma-assets/logo-footer.svg" width="96" height="21" alt="Erythro.ai"></div><p class="cta-sub">Book a free review with the Erythro.ai CTO: Core Web Vitals to 90+, AI agents for leads and errors, uptime protection.</p><div class="footer-actions"><a class="footer-contact" href="mailto:team@erythro.ai"><span class="footer-contact-label">email:</span><span class="footer-contact-value" dir="ltr">team@erythro.ai</span></a><a class="btn" href="https://wa.me/972533333333">WhatsApp consultation</a><a class="footer-contact" href="tel:+972505308305"><span class="footer-contact-label">phone:</span><span class="footer-contact-value" dir="ltr">+972 50 530 8 305</span></a></div><div class="copy">© 2026 Erythro.ai — Hi-Load Web Development &amp; AI Agents Automation | Commercial Executive Audit</div></footer>
 </div>
 <script>
 (function () {

@@ -138,21 +138,23 @@ public final class A44ReportGenerator {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 360px;
+        min-width: 480px;
         max-width: 100%;
         min-height: 44px;
         height: auto;
-        padding: 10px 22px;
+        padding: 10px 24px;
         border-radius: 24px;
         background: #e52421;
         color: #fff;
-        font-size: 12px;
+        font-size: 11px;
         font-weight: 700;
         text-transform: uppercase;
         text-decoration: none;
         text-align: center;
-        line-height: 1.25;
+        line-height: 1.3;
         box-shadow: 0 4px 14px rgba(229, 36, 33, 0.25);
+        white-space: normal;
+        box-sizing: border-box;
     }
     html.tier-free .check-acc { display: none !important; }
     html.tier-free .section-free-locked {
@@ -344,9 +346,13 @@ public final class A44ReportGenerator {
     html.rtl-report .rec-panel,
     html.rtl-report .rec-toolbar,
     html.rtl-report .rec-body,
-    html.rtl-report .scope,
     html.rtl-report .scope-lead,
-    html.rtl-report .scope-note { direction: rtl; text-align: right; }
+    html.rtl-report .scope-note,
+    html.rtl-report .scope-stats,
+    html.rtl-report .scope-chip,
+    html.rtl-report .scope-item-k,
+    html.rtl-report .scope-item-v { direction: rtl; text-align: right; }
+    html.rtl-report .scope-cta { direction: rtl; text-align: center; }
     html.rtl-report .check-result {
         border-radius: 3px 0 0 3px;
     }
@@ -364,10 +370,15 @@ public final class A44ReportGenerator {
         right: 0;
     }
     html.rtl-report .check-pages { text-align: left; direction: rtl; }
-    html.rtl-report .scope-items { padding: 0 20px 0 0; }
+    html.rtl-report .scope-items { padding: 0; }
+    html.rtl-report .scope-items li { padding: 14px 16px 14px 0; }
+    html.rtl-report .scope-items li::before {
+        left: auto;
+        right: 0;
+    }
     html.rtl-report .scope-note {
         border-left: none;
-        border-right: 2px solid #e52421;
+        border-right: 3px solid #e52421;
     }
     html.rtl-report table.metrics {
         direction: rtl;
@@ -447,9 +458,10 @@ public final class A44ReportGenerator {
     html.rtl-report .check-filters { justify-content: flex-start; }
     html.rtl-report .footer .cta-title,
     html.rtl-report .footer .cta-sub,
-    html.rtl-report .footer .copy,
-    html.rtl-report .footer-contact-label { direction: rtl; }
+    html.rtl-report .footer .copy { direction: rtl; }
     html.rtl-report .footer .copy { text-align: center; }
+    html.rtl-report .footer-contact { direction: rtl; }
+    html.rtl-report .footer-contact-label { direction: rtl; unicode-bidi: isolate; }
 
     .footer-actions {
         display: grid;
@@ -536,6 +548,117 @@ public final class A44ReportGenerator {
         color: #fff;
     }
     .check-stack { gap: 30px; }
+    .section-scope .toc-item {
+        align-items: stretch;
+        min-height: 72px;
+    }
+    .section-scope .toc-bar {
+        height: auto;
+        min-height: 72px;
+        margin-top: 0;
+        align-self: stretch;
+    }
+    .section-scope .toc-text { line-height: 24px; }
+    .scope-lead { font-size: 14px; line-height: 24px; margin: 0 0 20px; }
+    .scope-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 24px;
+    }
+    .scope-chip {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 16px;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #1e1e1e;
+        border-radius: 6px;
+        padding: 8px 14px;
+    }
+    .scope-chip-n { font-weight: 800; letter-spacing: 0; }
+    .scope-items {
+        list-style: none;
+        margin: 0 0 20px;
+        padding: 0;
+        border-top: 1px solid #e8e8e8;
+    }
+    .scope-items li {
+        font-size: 13px;
+        line-height: 24px;
+        margin: 0;
+        padding: 14px 0 14px 16px;
+        border-bottom: 1px solid #e8e8e8;
+        position: relative;
+    }
+    .scope-items li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #e52421;
+    }
+    .scope-item-k {
+        display: block;
+        font-weight: 700;
+        font-size: 13px;
+        line-height: 24px;
+        color: #1e1e1e;
+        margin: 0 0 2px;
+    }
+    .scope-item-v {
+        display: block;
+        font-weight: 400;
+        font-size: 13px;
+        line-height: 24px;
+        color: #3f3f3f;
+    }
+    .scope-note {
+        font-size: 13px;
+        line-height: 24px;
+        padding: 14px 16px;
+        background: #f7f7f7;
+        border-left: 3px solid #e52421;
+    }
+    .section-row.section-scope {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .section-scope .scope,
+    .section-scope .section-content {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .scope-cta {
+        margin: 16px 0 0;
+        text-align: center;
+    }
+    .scope-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 320px;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 24px;
+        background: #e52421;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        line-height: 1.25;
+        box-shadow: 0 4px 14px rgba(229, 36, 33, 0.25);
+        box-sizing: border-box;
+    }
+    html.rtl-report .scope-cta-btn { direction: rtl; }
     .check-group {
         display: flex;
         flex-direction: column;
@@ -553,6 +676,21 @@ public final class A44ReportGenerator {
         html.pdf-export details.check-acc .arrow { display: none !important; }
         html.pdf-export .check-group.is-hidden { display: flex !important; }
         html.pdf-export .check-filter { display: none !important; }
+        /* Keep the protocol block on one page (Chromium ignores avoid on flex). */
+        html.pdf-export .section-row.section-scope {
+            display: table;
+            width: 1230px;
+            table-layout: fixed;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        html.pdf-export .section-row.section-scope > .section-toc,
+        html.pdf-export .section-row.section-scope > .section-content {
+            display: table-cell;
+            vertical-align: top;
+        }
+        html.pdf-export .section-row.section-scope > .section-toc { width: 285px; }
+        html.pdf-export .section-row.section-scope > .section-content { width: 945px; }
         /* Do not stack margin-right on fixed left/right — that opens a white gap
            equal to the sidebar width between title and HE sidebar. */
         html.rtl-report .sheet-title,
@@ -624,8 +762,7 @@ public final class A44ReportGenerator {
             body.append(metricsSection(view, copy, i18n, false, assetBase, pagesForTier(view, tier)));
             body.append(freeLockedChecksSection(copy, i18n));
         }
-        body.append(ReportScopeOfWork.sectionRow(
-                i18n.lang, view.localesStr, Math.max(1, view.pagesVisited), pagesForTier(view, tier), tier));
+        body.append(ReportScopeOfWork.sectionRow(view, tier));
         body.append("    </div>\n");
         body.append("      </td></tr></tbody>\n");
         body.append("    </table>\n");
@@ -799,17 +936,18 @@ public final class A44ReportGenerator {
         inner.append("<div class=\"check-stack\">");
         int pages = pagesForTier(view, tier);
         boolean[] firstCard = {true};
-        inner.append(checkGroup("bad", bad, copy, i18n, pages, tier, assetBase, firstCard));
-        inner.append(checkGroup("warn", warn, copy, i18n, pages, tier, assetBase, firstCard));
         inner.append(checkGroup("good", good, copy, i18n, pages, tier, assetBase, firstCard));
+        inner.append(checkGroup("warn", warn, copy, i18n, pages, tier, assetBase, firstCard));
+        inner.append(checkGroup("bad", bad, copy, i18n, pages, tier, assetBase, firstCard));
         inner.append("</div>");
         return section(checksToc(i18n), inner.toString());
     }
 
     /**
-     * Diagnostic keeps the summary-table size (10–11 cards) but leads with
-     * critical / needs-attention: aggregated extras that fail (SEO/OG, a11y, …)
-     * replace the weakest green rows. Per-URL funnel cards stay in Pro.
+     * Diagnostic keeps the summary-table size (10–11 cards). Failing aggregated
+     * extras (SEO/OG, a11y, …) still replace the weakest green rows so problems
+     * are not dropped; per-URL funnel cards stay in Pro. Display order is
+     * excellent → needs-attention → critical (see checksSection).
      */
     private static List<Map<String, String>> diagnosticChecklist(AuditReportView view) {
         List<Map<String, String>> base = view.checkRows == null ? List.of() : view.checkRows;
@@ -1102,16 +1240,18 @@ public final class A44ReportGenerator {
     }
 
     private static String footerActions(String lang, String buttonHtml) {
-        String emailLabel = "he".equals(lang) ? "אימייל" : "email";
-        String phoneLabel = "he".equals(lang) ? "טלפון" : ("en".equals(lang) ? "phone" : "телефон");
+        boolean he = "he".equals(lang);
+        String emailLabel = he ? "אימייל" : "email";
+        String phoneLabel = he ? "טלפון" : ("en".equals(lang) ? "phone" : "телефон");
+        String contactDir = he ? " dir=\"rtl\"" : "";
         return "<div class=\"footer-actions\">"
-                + "<a class=\"footer-contact\" href=\"mailto:team@erythro.ai\">"
+                + "<a class=\"footer-contact\" href=\"mailto:team@erythro.ai\"" + contactDir + ">"
                 + "<span class=\"footer-contact-label\">" + emailLabel + ":</span>"
-                + "<span class=\"footer-contact-value\">team@erythro.ai</span></a>"
+                + "<span class=\"footer-contact-value\" dir=\"ltr\">team@erythro.ai</span></a>"
                 + buttonHtml
-                + "<a class=\"footer-contact\" href=\"tel:+972505308305\">"
+                + "<a class=\"footer-contact\" href=\"tel:+972505308305\"" + contactDir + ">"
                 + "<span class=\"footer-contact-label\">" + phoneLabel + ":</span>"
-                + "<span class=\"footer-contact-value\">+972 50 530 8 305</span></a>"
+                + "<span class=\"footer-contact-value\" dir=\"ltr\">+972 50 530 8 305</span></a>"
                 + "</div>";
     }
 

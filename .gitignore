@@ -17,5 +17,11 @@ QA_Auditor/reports/**/*.locked.pdf
 # Legacy duplicate/timestamped outputs from earlier runs
 QA_Auditor/reports/audit_report.*
 QA_Auditor/reports/audit-report-*.pdf
+QA_Auditor/reports/audit-report-*.html
 QA_Auditor/reports/audit_report-*.pdf
 QA_Auditor/reports/audit_template_white-*.pdf
+QA_Auditor/reports/audit_*/
+# Layout debug screenshots (keep templates/figma-assets/)
+QA_Auditor/templates/*.png
+# Superseded static HTML preview
+audit_report/

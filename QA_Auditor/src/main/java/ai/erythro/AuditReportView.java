@@ -27,6 +27,7 @@ public final class AuditReportView {
     public final List<Map<String, String>> lighthouseRows;
     public final List<Map<String, String>> checkRows;
     public final List<Map<String, String>> fullSignalRows;
+    public final ReportScopeOfWork.Stats scope;
 
     public AuditReportView(
             AuditReportI18n i18n,
@@ -47,7 +48,8 @@ public final class AuditReportView {
             List<Map<String, String>> topVulnerabilities,
             List<Map<String, String>> lighthouseRows,
             List<Map<String, String>> checkRows,
-            List<Map<String, String>> fullSignalRows
+            List<Map<String, String>> fullSignalRows,
+            ReportScopeOfWork.Stats scope
     ) {
         this.i18n = i18n;
         this.targetUrl = targetUrl;
@@ -68,5 +70,6 @@ public final class AuditReportView {
         this.lighthouseRows = lighthouseRows;
         this.checkRows = checkRows;
         this.fullSignalRows = fullSignalRows == null ? List.of() : fullSignalRows;
+        this.scope = scope;
     }
 }

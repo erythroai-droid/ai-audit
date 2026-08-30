@@ -723,26 +723,124 @@
     .pill-warn { background: #ff7900; border: 1px solid #f0790e; }
     .pill-bad { background: #e52421; border: 1px solid #bf0d0a; }
 
+    .section-scope .toc-item {
+        align-items: stretch;
+        min-height: 72px;
+    }
+    .section-scope .toc-bar {
+        height: auto;
+        min-height: 72px;
+        margin-top: 0;
+        align-self: stretch;
+    }
+    .section-scope .toc-text {
+        line-height: 24px;
+    }
     .scope {
         width: 870px;
         background: #fff;
         border: 1px solid #e8e8e8;
         border-radius: 10px;
-        padding: 30px;
+        padding: 28px 32px 32px;
         box-sizing: border-box;
     }
-    .scope-lead { font-size: 13px; line-height: 20px; margin: 0 0 12px; }
-    .scope-items { margin: 0 0 12px; padding: 0 0 0 20px; }
-    .scope-items li { font-size: 13px; line-height: 22px; margin: 0 0 4px; }
-    .scope-items li::marker { color: #e52421; }
+    .scope-lead {
+        font-size: 14px;
+        line-height: 24px;
+        color: #1e1e1e;
+        margin: 0 0 20px;
+    }
+    .scope-lead strong { font-weight: 700; }
+    .scope-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin: 0 0 24px;
+    }
+    .scope-chip {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 16px;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #1e1e1e;
+        border-radius: 6px;
+        padding: 8px 14px;
+    }
+    .scope-chip-n { font-weight: 800; letter-spacing: 0; }
+    .scope-items {
+        list-style: none;
+        margin: 0 0 20px;
+        padding: 0;
+        border-top: 1px solid #e8e8e8;
+    }
+    .scope-items li {
+        font-size: 13px;
+        line-height: 24px;
+        margin: 0;
+        padding: 14px 0 14px 16px;
+        border-bottom: 1px solid #e8e8e8;
+        position: relative;
+    }
+    .scope-items li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22px;
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: #e52421;
+    }
+    .scope-item-k {
+        display: block;
+        font-weight: 700;
+        font-size: 13px;
+        line-height: 24px;
+        color: #1e1e1e;
+        margin: 0 0 2px;
+    }
+    .scope-item-v {
+        display: block;
+        font-weight: 400;
+        font-size: 13px;
+        line-height: 24px;
+        color: #3f3f3f;
+    }
     .scope-note {
-        font-size: 12px;
-        line-height: 18px;
+        font-size: 13px;
+        line-height: 24px;
         color: #3f3f3f;
         margin: 0;
-        padding: 10px 12px;
-        border-left: 2px solid #e52421;
-        background: #fff;
+        padding: 14px 16px;
+        border-left: 3px solid #e52421;
+        background: #f7f7f7;
+    }
+    .scope-cta {
+        margin: 16px 0 0;
+        text-align: center;
+    }
+    .scope-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 320px;
+        max-width: 100%;
+        min-height: 44px;
+        padding: 10px 22px;
+        border-radius: 24px;
+        background: #e52421;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        line-height: 1.25;
+        box-shadow: 0 4px 14px rgba(229, 36, 33, 0.25);
+        box-sizing: border-box;
     }
 
     .footer {
@@ -808,6 +906,8 @@
         direction: ltr;
         unicode-bidi: isolate;
     }
+    html.rtl-report .footer-contact { direction: rtl; }
+    html.rtl-report .footer-contact-label { direction: rtl; unicode-bidi: isolate; }
     .btn {
         display: inline-flex;
         align-items: center;
@@ -864,6 +964,7 @@
     .finding-card,
     .check-card,
     .metrics-card,
+    .section-row.section-scope,
     .scope {
         page-break-inside: avoid;
         break-inside: avoid;
@@ -1441,17 +1542,21 @@ Permissions-Policy: camera=(), microphone=(), geolocation=()</pre>
             </div>
             <div class="section-content">
                 <div class="scope">
-                    <p class="scope-lead">В этом коммерческом отчёте сайт проверен по языковым версиям <strong>EN, HE</strong> на мобильном и десктопе. Ниже — контуры, которые закрыты в работе. Детальный лабораторный протокол остаётся у Erythro.ai; клиенту передаются выводы и приоритеты.</p>
+                    <p class="scope-lead">Лаборатория Erythro.ai проверяет сайт на мобильном (iPhone SE 375×667) и десктопе. Собрано не 5 шкал scorecard, а десятки типов сигналов и сотни наблюдений. Цифры подставляет генератор из audit_data.json.</p>
+                    <div class="scope-stats">
+                        <span class="scope-chip">типы сигналов</span>
+                        <span class="scope-chip">наблюдения</span>
+                        <span class="scope-chip">локали</span>
+                        <span class="scope-chip">Lighthouse × 2</span>
+                        <span class="scope-chip">воронка URL</span>
+                    </div>
                     <ul class="scope-items">
-                        <li>Скорость и мобильный UX — насколько сайт держит рекламный трафик на смартфоне</li>
-                        <li>Лидогенерация — формы, антиспам и канал мгновенного ответа</li>
-                        <li>SEO и превью в поиске и мессенджерах</li>
-                        <li>Безопасность соединения и стабильность работы сайта</li>
-                        <li>Видимость бренда для AI-ассистентов и поисковых систем нового поколения</li>
-                        <li>Версия на иврите и RTL-вёрстка для аудитории Израиля</li>
-                        <li>Ключевые коммерческие страницы воронки, не только главная</li>
+                        <li>Сеть и безопасность, индексация и AI-боты, AI Visibility, Agent Readiness L1</li>
+                        <li>PageSpeed Insights mobile + desktop</li>
+                        <li>Сигналы на каждой локали, RTL, формы, axe-core</li>
+                        <li>Агентный обход воронки (кандидаты из sitemap и навигации)</li>
                     </ul>
-                    <p class="scope-note">В отчёт входят executive scorecard, топ-3 уязвимости конверсии, сводная таблица статусов и метрики загрузки. Сырые технические данные по запросу — не часть публикуемого PDF.</p>
+                    <p class="scope-note">Пакет отчёта раскрывает часть лаборатории: Free — превью, Diagnostic — свод, Pro — полный чеклист и URL воронки.</p>
                 </div>
             </div>
         </div>

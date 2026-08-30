@@ -1444,7 +1444,8 @@ public class AuditCollector {
             }
         }
 
-        sb.append(ReportScopeOfWork.markdown("ru", locales));
+        sb.append(ReportScopeOfWork.markdown("ru", finalReport, locales,
+                ReportTemplateGenerator.displayHost(targetUrl)));
         return sb.toString();
     }
 
@@ -1784,6 +1785,14 @@ public class AuditCollector {
         int pagesOk = agentBrowse == null ? 0 : (int) asLong(agentBrowse.get("pages_ok"), pagesVisited);
         int pagesBroken = agentBrowse == null ? 0 : (int) asLong(agentBrowse.get("pages_broken"), 0);
 
+        List<Map<String, String>> fullSignals = ReportFullSignals.expand(
+                checkRows, finalReport, i18n, locales, A44Tier.PRO.pageCap);
+        ReportScopeOfWork.Stats scope = ReportScopeOfWork.Stats.from(
+                finalReport, locales, ReportTemplateGenerator.displayHost(targetUrl));
+        if (checkRows != null && !checkRows.isEmpty()) {
+            scope = scope.withCounts(checkRows.size(), fullSignals.size());
+        }
+
         return new AuditReportView(
                 i18n,
                 targetUrl,
@@ -1803,7 +1812,8 @@ public class AuditCollector {
                 topV,
                 lighthouseRows,
                 checkRows,
-                ReportFullSignals.expand(checkRows, finalReport, i18n, locales, A44Tier.PRO.pageCap)
+                fullSignals,
+                scope
         );
     }
 
@@ -1824,7 +1834,8 @@ public class AuditCollector {
                 view.lighthouseRows,
                 view.checkRows,
                 view.i18n,
-                commercialProposal
+                commercialProposal,
+                view.scope
         );
     }
 

@@ -1,47 +1,20 @@
-# 📊 QA Audit Report: https://erythro.ai/
-**Дата проверки:** 2026-08-29 03:43:59 (IDT)  
-**Проверяемые локали:** en, ru, he
+# 📊 QA Audit Report: https://pizza-na-dom.mk.ua/
+**Дата проверки:** 2026-08-30 02:56:49 (IDT)  
+**Проверяемые локали:** en, ru
 
 ## EXECUTIVE SUMMARY
 - **Общий статус:** `PASS`
 - **Ошибок сетевых запросов (HTTP 4xx/5xx):** 0
-- **Сообщений Dev Console / JS Ошибок:** 26
+- **Сообщений Dev Console / JS Ошибок:** 0
 
 ## 1. 🖥️ DEV CONSOLE & UNCAUGHT JS ERRORS
-| Error Type | Message / Exception | Source Location | Active Locale |
-| :--- | :--- | :--- | :--- |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | en |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | en |
-| `error` | Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `:8:0` | en |
-| `warning` | The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. | `https://erythro.ai/:0:0` | en |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | ru |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | ru |
-| `error` | Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `:8:0` | ru |
-| `warning` | The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. | `https://erythro.ai/:0:0` | ru |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | he |
-| `error` | Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `:8:0` | he |
-| `warning` | The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. | `https://erythro.ai/:0:0` | he |
-| `warning` | The resource https://erythro.ai/_next/image?url=https%3A%2F%2Fwgw9moyqjdjcaq9l.public.blob.vercel-storage.com%2FHero_Mobile.webp&w=640&q=70 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. | `https://erythro.ai/:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/:0:0` | he |
-| `warning` | The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. | `https://erythro.ai/:0:0` | he |
-| `warning` | The resource https://erythro.ai/_next/image?url=https%3A%2F%2Fwgw9moyqjdjcaq9l.public.blob.vercel-storage.com%2FHero_Mobile.webp&w=640&q=70 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally. | `https://erythro.ai/:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/portfolio:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/contacts:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/services/enterprise-engineering:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/portfolio/next-project:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/order/enterprise-custom:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/services/design-branding:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/services/development:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/services/ai-automation:0:0` | he |
-| `error` | Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.  | `https://erythro.ai/about:0:0` | he |
+Ошибок JS и предупреждений в консоли браузера не обнаружено.
 
 ## 2. ⚡ SPEED TEST & PERFORMANCE METRICS (PAGESPEED INSIGHTS)
 | Strategy | Status | Performance | Accessibility | Best Practices | SEO | FCP | LCP | CLS |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `mobile` | `SUCCESS` | 81 | 100 | 92 | 100 | 2.0 s | 4.2 s | 0.001 |
-| `desktop` | `SUCCESS` | 91 | 100 | 92 | 100 | 0.6 s | 1.2 s | 0 |
+| `mobile` | `SUCCESS` | 59 | 89 | 100 | 100 | 4.7 s | 11.2 s | 0 |
+| `desktop` | `SUCCESS` | 88 | 89 | 100 | 100 | 0.9 s | 1.7 s | 0.103 |
 
 ## 3. 🌐 NETWORK & RESOURCE ERRORS
 Сетевых ошибок HTTP 4xx/5xx не обнаружено.
@@ -51,87 +24,90 @@
 | :--- | :--- | :--- | :--- | :--- |
 | `en` | 0 px | 375 | - | - |
 | `ru` | 0 px | 375 | - | - |
-| `he` | 0 px | 375 | true | - |
 
 ## 5. 🎯 LEAD CAPTURE & ANTI-SPAM
-- **Форм на странице:** 1
-- **Поля контакта:** email — да, телефон — да, имя — да
-- **Кнопка отправки:** да
-- **Защита от спама:** Honeypot
+- **Форм на странице:** 0
+- **Поля контакта:** email — нет, телефон — нет, имя — нет
+- **Кнопка отправки:** нет
+- **Защита от спама:** не обнаружена
 - **Чат-виджет:** нет
-- **Ссылки в мессенджеры:** https://t.me/erythro_ai, https://wa.me/972505308305
+- **Ссылки в мессенджеры:** нет
 
 ## 6. 🔐 INFRASTRUCTURE & SECURITY HEADERS
-- **HTTPS:** true | **HTTP-статус:** 200 | **TTFB:** 480 ms
-- **robots.txt:** 200 | **sitemap.xml:** 200 (URL в карте: 19)
+- **HTTPS:** true | **HTTP-статус:** 200 | **TTFB:** 114 ms
+- **robots.txt:** 404 | **sitemap.xml:** 404 (URL в карте: 0)
 
 | Security Header | Value |
 | :--- | :--- |
-| `HSTS` | max-age=63072000 |
-| `CSP` | default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://*.public.blob.vercel-storage.com; media-src 'self' blob: https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self' |
-| `X-Frame-Options` | SAMEORIGIN |
+| `HSTS` | max-age=31536000 ; includeSubDomains |
+| `CSP` | ❌ отсутствует |
+| `X-Frame-Options` | DENY |
 | `X-Content-Type-Options` | nosniff |
-| `Referrer-Policy` | strict-origin-when-cross-origin |
-| `Permissions-Policy` | camera=(), microphone=(), geolocation=(), interest-cohort=() |
+| `Referrer-Policy` | ❌ отсутствует |
+| `Permissions-Policy` | ❌ отсутствует |
 
 ## 7. 🤖 AI VISIBILITY & BRAND DISCOVERY
-- **AI Visibility score:** 100/100 (7/7 checks, вес scorecard без изменений)
-- **Agent Readiness L1:** 5/5 (100%) — отчёт, без веса в overall
+- **AI Visibility score:** 29/100 (2/7 checks, вес scorecard без изменений)
+- **Agent Readiness L1:** 0/5 (0%) — отчёт, без веса в overall
 
 | Check | Status | Details | Fix hint |
 | :--- | :--- | :--- | :--- |
-| llms.txt | ✅ | HTTP 200, markdown OK | — |
-| MCP manifest | ✅ | JSON mcp_version + endpoints | — |
-| Organization schema | ✅ | JSON-LD Organization на главной | — |
-| Brand Facts /about | ✅ | HTTP 200 | — |
+| llms.txt | ⚠️ | Код 404 | Создайте /llms.txt по спецификации llmstxt.org |
+| MCP manifest | ⚠️ | Код 200 | Добавьте GET /.well-known/mcp (JSON manifest) |
+| Organization schema | ❌ | Schema не найден | JSON-LD Organization в layout с name, url, logo, sameAs, contactPoint |
+| Brand Facts /about | ⚠️ | Страница недоступна | Опубликуйте /about с фактами бренда и контактами |
 | Robots AI bots | ✅ | Allow для AI-ботов | — |
-| GA4 / dataLayer | ✅ | dataLayer + consent stub | — |
-| FAQ schema | ✅ | FAQPage mainEntity найден | — |
+| GA4 / dataLayer | ⚠️ | Неполный bootstrap | Добавьте GA4 Consent Mode stub в head до cookie banner |
+| FAQ schema | ⚠️ | FAQPage не найден | Добавьте FAQPage JSON-LD для AI-сниппетов |
 
 #### Agent Readiness — Level 1
 
 | Check | Status | Details | Fix hint |
 | :--- | :--- | :--- | :--- |
-| robots.txt (house rules) | ✅ | HTTP 200 | — |
-| Sitemap для агентов | ✅ | Sitemap: https://erythro.ai/sitemap.xml; loc=19; lastmod=0.632 | — |
-| AI Crawler Rules | ✅ | Allow: [GPTBot, ChatGPT-User, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, PerplexityBot] | — |
-| Content Signals | ✅ | {ai-train=no, search=yes, ai-input=yes} | — |
-| Markdown Negotiation | ✅ | text/markdown; charset=utf-8; rel=alternate; нет Vary: Accept | — |
+| robots.txt (house rules) | ⚠️ | HTTP 404 | Опубликуйте валидный /robots.txt с User-agent и Allow/Disallow |
+| Sitemap для агентов | ⚠️ | нет директивы Sitemap:; loc=0; lastmod=0.0 | Добавьте Sitemap: в robots.txt и XML с <loc> |
+| AI Crawler Rules | ⚠️ | Allow: [] | Allow: / для GPTBot/ClaudeBot; выключите Cloudflare Managed robots.txt |
+| Content Signals | ⚠️ | нет директивы Content-Signal: | Content-Signal: search=yes, ai-input=yes, ai-train=no (политика сайта) |
+| Markdown Negotiation | ⚠️ | код 406;  | Отдавайте text/markdown по Accept: text/markdown с той же URL |
 
 ## 8. 🧭 AGENT BROWSE (КЛЮЧЕВЫЕ СТРАНИЦЫ)
-- **Просмотрено страниц:** 10 / лимит 10 (кандидатов: 22)
-- **Успешно открыто:** 10 | битых/soft-404: 0
-- **CTA на внутренних:** 9 | форм на внутренних: 1
+- **Просмотрено страниц:** 6 / лимит 10 (кандидатов: 6)
+- **Успешно открыто:** 6 | битых/soft-404: 0
+- **CTA на внутренних:** 5 | форм на внутренних: 1
 
 | URL | HTTP | Title | Forms | CTA | OK |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| https://erythro.ai/ | 200 | Erythro.ai \| סוכנות דיגיטל ואוטומציית AI מתקדמת | 0 | true | true |
-| https://erythro.ai/portfolio | 200 | Portfolio \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/contacts | 200 | יצירת קשר \| Erythro.ai | 1 | true | true |
-| https://erythro.ai/services/enterprise-engineering | 200 | פיתוח אתרים ארגוניים ושירותי Backend בעומס גבוה \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/portfolio/next-project | 200 | הפרויקט הבא \| Portfolio \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/order/enterprise-custom | 200 | פיתוח מערכות Enterprise ואוטומציית AI מותאמת אישית \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/services/design-branding | 200 | שירותי עיצוב אתרים, מיתוג ו-Motion UX/UI פרימיום \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/services/development | 200 | פיתוח פתרונות אינטרנט B2B, Java Spring Boot ו-Next.js \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/services/ai-automation | 200 | שירותי בינה מלאכותית ואוטומציה: סוכני בינה מלאכותית ייעודיים, צ'אטבוטים ובינה מלאכותית קולית \| Erythro.ai | 0 | true | true |
-| https://erythro.ai/about | 200 | אודות Erythro.ai \| Erythro.ai | 0 | true | true |
+| https://pizza-na-dom.mk.ua/ | 200 | Mont Blank | 0 | true | true |
+| https://pizza-na-dom.mk.ua/contacts | 200 | Contacts \| Mont Blank | 0 | true | true |
+| https://pizza-na-dom.mk.ua/sign-in | 200 | Mont Blank | 1 | true | true |
+| https://pizza-na-dom.mk.ua/all-offers | 200 | Mont Blank | 0 | true | true |
+| https://pizza-na-dom.mk.ua/delivery | 200 | Delivery \| Mont Blank | 0 | true | true |
+| https://pizza-na-dom.mk.ua/catalog/farm-gastronomy | 200 | Farm gastronomy \| Mont Blank | 0 | true | true |
 
-**Gemini-вердикт:** Путь к заявке осложнен: лид-форма есть только на странице контактов. На ключевых продуктовых страницах и целевой /order/enterprise-custom формы отсутствуют.
-- Пробелы воронки: Отсутствие форм обратной связи на сервисных страницах; Отсутствие формы конверсии на целевой странице заказа /order/enterprise-custom; Высокий отток из-за необходимости лишнего перехода на страницу контактов
-- Приоритет: Добавить встроенные лид-формы на страницу заказа /order/enterprise-custom и в CTA-блоки сервисных страниц.
-- Токены Gemini: 1939 (prompt: 703, response: 127)
+**Gemini-вердикт:** Путь к заявке усложнен: отсутствуют формы заказа на страницах каталога и контактов, а единственная форма ведет на авторизацию.
+- Пробелы воронки: Отсутствие корзины и формы быстрого заказа в каталоге; Обязательная авторизация (sign-in) для совершения целевого действия; Отсутствие формы обратной связи на странице контактов
+- Приоритет: Внедрить сквозную корзину и форму оформления заказа без обязательной регистрации.
+- Токены Gemini: 1439 (prompt: 387, response: 109)
 
 
 ## 9. Протокол выполненного аудита
 
-В этом коммерческом отчёте сайт проверен по языковым версиям EN, RU, HE на мобильном и десктопе. Ниже — контуры, которые закрыты в работе. Детальный лабораторный протокол остаётся у Erythro.ai; клиенту передаются выводы и приоритеты.
+Лаборатория Erythro.ai проверила pizza-na-dom.mk.ua в локалях EN, RU на мобильном (iPhone SE 375×667) и десктопе. 5 шкал scorecard и 7 баллов AI Visibility — это свод, не объём лаборатории.
 
-- Скорость и мобильный UX — насколько сайт держит рекламный трафик на смартфоне
-- Лидогенерация — формы, антиспам и канал мгновенного ответа
-- SEO и превью в поиске и мессенджерах
-- Безопасность соединения и стабильность работы сайта
-- Видимость бренда для AI-ассистентов и поисковых систем нового поколения
-- Версия на иврите и RTL-вёрстка для аудитории Израиля
-- Ключевые коммерческие страницы воронки — в лаборатории 5 URL; в этом отчёте раскрыто 5
+**73 типов сигналов**  
+**165 наблюдений**  
+**2 локали · 56 проверок**  
+**Lighthouse × 2**  
+**лаборатория 6 URL**  
 
-В отчёт входят executive scorecard, топ-3 уязвимости конверсии, сводная таблица статусов и метрики загрузки. Сырые технические данные по запросу — не часть публикуемого PDF.
+- Сеть и безопасность — 13 параметров: HTTPS, HTTP-статус главной, TTFB, Server, 6 заголовков (HSTS, CSP, X-Frame-Options, X-Content-Type-Options, Referrer-Policy, Permissions-Policy), ответы 4xx/5xx и runtime JS (console / PageError)
+- Индексация — robots.txt, sitemap.xml (0 URL в карте), директива Sitemap:; правила для 8 AI-ботов (GPTBot, ChatGPT-User, ClaudeBot, anthropic-ai, CCBot, Google-Extended, Applebot-Extended, PerplexityBot) и флаг severe_block
+- AI Visibility — GET /llms.txt, /.well-known/mcp, /api/mcp, /about; JSON-LD Organization/FAQ, link rel=describedby, dataLayer и consent stub. 7 критериев входят в балл scorecard; это не весь объём блока
+- Agent Readiness Level 1 — 5 отдельных проверок (валидный robots, sitemap для агентов, правила ботов, Content-Signal, markdown negotiation). Балл L1 не входит в 7 критериев AI Visibility
+- Google PageSpeed Insights — 10 метрик × 2 устройств (Performance, Accessibility, Best Practices, SEO, FCP, LCP, CLS, TBT, Speed Index, TTI)
+- На каждой локали — 28 сигналов × 2 = 56: title, description, OpenGraph, canonical, hreflang, favicon, заголовки, overflow-x на 375px, формы и антиспам, axe-core WCAG 2.1 AA / IS 5568
+- Орфография — LanguageTool на локалях EN и RU (с словарём исключений Erythro.ai)
+- Агентный обход воронки — 6 кандидатов из sitemap и навигации; открыто 6 URL (успешно 6). На каждую страницу 9 сигналов: HTTP, title, h1, формы, CTA, soft-404, lang, dir, объём текста. В этом отчёте раскрыто 6
+- Пакет Pro — 22 строк чеклиста, 6 URL воронки, scorecard и топ-3
+
+В этот PDF входят executive scorecard (5 шкал), топ-3 уязвимости конверсии, чеклист из 22 строк, Lighthouse mobile+desktop и 6 страниц воронки. Сырой JSON — по запросу, не часть публикуемого файла.

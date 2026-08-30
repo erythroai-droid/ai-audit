@@ -77,7 +77,7 @@ final class A44Copy {
                 "Безопасность и Стабильность",
                 "AI Visibility & Brand Discovery",
                 "Полный чеклист 60+ проверок, обход воронки и план исправления — в полном отчёте",
-                "Разблокировать полный список результатов и рекомендаций"
+                "Разблокировать полный список результатов и рекомендаций с пакетом PRO"
         );
     }
 
@@ -98,7 +98,7 @@ final class A44Copy {
                 "Security & Stability",
                 "AI Visibility & Brand Discovery",
                 "Full 60+ check checklist, funnel crawl and the fix plan — in the full report",
-                "Unlock the full list of results and recommendations"
+                "Unlock the full list of results and recommendations with the PRO pack"
         );
     }
 
@@ -119,7 +119,7 @@ final class A44Copy {
                 "אבטחה ויציבות",
                 "נראות AI וגילוי מותג",
                 "רשימת 60+ בדיקות מלאה, סריקת משפך ותוכנית תיקון — בדוח המלא",
-                "שחררו את הרשימה המלאה של תוצאות והמלצות"
+                "שחררו את הרשימה המלאה של תוצאות והמלצות עם חבילת PRO"
         );
     }
 }

@@ -1,336 +1,130 @@
 {
   "uncaught_page_errors" : [ ],
-  "console_logs" : [ {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "en"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "en"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : ":8:0",
-    "locale" : "en"
-  }, {
-    "type" : "warning",
-    "text" : "The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "en"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "ru"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "ru"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : ":8:0",
-    "locale" : "ru"
-  }, {
-    "type" : "warning",
-    "text" : "The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "ru"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : ":8:0",
-    "locale" : "he"
-  }, {
-    "type" : "warning",
-    "text" : "The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "warning",
-    "text" : "The resource https://erythro.ai/_next/image?url=https%3A%2F%2Fwgw9moyqjdjcaq9l.public.blob.vercel-storage.com%2FHero_Mobile.webp&w=640&q=70 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "warning",
-    "text" : "The resource https://erythro.ai/_next/static/media/e4af272ccee01ff0-s.p.woff2?dpl=dpl_BTC9YNTSnXNtErYL542wn3VUoKGo was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "warning",
-    "text" : "The resource https://erythro.ai/_next/image?url=https%3A%2F%2Fwgw9moyqjdjcaq9l.public.blob.vercel-storage.com%2FHero_Mobile.webp&w=640&q=70 was preloaded using link preload but not used within a few seconds from the window's load event. Please make sure it has an appropriate `as` value and it is preloaded intentionally.",
-    "location" : "https://erythro.ai/:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/portfolio:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/contacts:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/services/enterprise-engineering:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/portfolio/next-project:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/order/enterprise-custom:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/services/design-branding:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/services/development:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/services/ai-automation:0:0",
-    "locale" : "he"
-  }, {
-    "type" : "error",
-    "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-    "location" : "https://erythro.ai/about:0:0",
-    "locale" : "he"
-  } ],
+  "console_logs" : [ ],
   "agent_browse" : {
     "max_pages" : 10,
-    "nav_links_discovered" : 14,
-    "candidates_total" : 22,
+    "nav_links_discovered" : 6,
+    "candidates_total" : 6,
     "selected" : [ {
-      "text" : "homepage",
-      "url" : "https://erythro.ai/",
+      "source" : "homepage",
       "score" : 1000,
-      "source" : "homepage"
+      "url" : "https://pizza-na-dom.mk.ua/",
+      "text" : "homepage"
     }, {
-      "text" : "תיק\nצפו בעבודות נבחרות",
-      "url" : "https://erythro.ai/portfolio",
+      "source" : "nav",
       "score" : 91,
-      "source" : "sitemap+nav"
+      "url" : "https://pizza-na-dom.mk.ua/contacts",
+      "text" : "CONTACTS"
     }, {
-      "text" : "אנשי קשר\nצרו קשר ומצאו אותנו",
-      "url" : "https://erythro.ai/contacts",
-      "score" : 91,
-      "source" : "sitemap+nav"
+      "source" : "nav",
+      "score" : 11,
+      "url" : "https://pizza-na-dom.mk.ua/sign-in",
+      "text" : "sign_in"
     }, {
-      "text" : "הנדסת ארגונים",
-      "url" : "https://erythro.ai/services/enterprise-engineering",
-      "score" : 81,
-      "source" : "sitemap+nav"
+      "source" : "nav",
+      "score" : 11,
+      "url" : "https://pizza-na-dom.mk.ua/all-offers",
+      "text" : "ALLOFFERS"
     }, {
-      "text" : "",
-      "url" : "https://erythro.ai/portfolio/next-project",
-      "score" : 81,
-      "source" : "sitemap"
+      "source" : "nav",
+      "score" : 11,
+      "url" : "https://pizza-na-dom.mk.ua/delivery",
+      "text" : "DELIVERY"
     }, {
-      "text" : "תעריף תאגידי",
-      "url" : "https://erythro.ai/order/enterprise-custom",
-      "score" : 81,
-      "source" : "sitemap+nav"
-    }, {
-      "text" : "עיצוב ומיתוג",
-      "url" : "https://erythro.ai/services/design-branding",
-      "score" : 81,
-      "source" : "nav"
-    }, {
-      "text" : "פיתוח",
-      "url" : "https://erythro.ai/services/development",
-      "score" : 81,
-      "source" : "nav"
-    }, {
-      "text" : "בינה מלאכותית ואוטומציה",
-      "url" : "https://erythro.ai/services/ai-automation",
-      "score" : 81,
-      "source" : "nav"
-    }, {
-      "text" : "",
-      "url" : "https://erythro.ai/about",
-      "score" : 51,
-      "source" : "sitemap"
+      "source" : "nav",
+      "score" : 1,
+      "url" : "https://pizza-na-dom.mk.ua/catalog/farm-gastronomy",
+      "text" : "CATALOG"
     } ],
-    "pages_visited" : 10,
-    "pages_ok" : 10,
+    "pages_visited" : 6,
+    "pages_ok" : 6,
     "pages_broken" : 0,
     "broken_urls" : [ ],
-    "inner_pages_with_cta" : 9,
+    "inner_pages_with_cta" : 5,
     "inner_pages_forms_total" : 1,
     "pages" : [ {
-      "url" : "https://erythro.ai/",
+      "url" : "https://pizza-na-dom.mk.ua/",
       "source" : "homepage",
       "score" : 1000,
       "http_status" : 200,
-      "title" : "Erythro.ai | סוכנות דיגיטל ואוטומציית AI מתקדמת",
+      "title" : "Mont Blank",
       "h1" : [ ],
       "formsCount" : 0,
-      "wordCount" : 761,
+      "wordCount" : 121,
       "hasCta" : true,
       "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
+      "htmlLang" : "en",
+      "dir" : "ltr",
       "ok" : true
     }, {
-      "url" : "https://erythro.ai/portfolio",
-      "source" : "sitemap+nav",
+      "url" : "https://pizza-na-dom.mk.ua/contacts",
+      "source" : "nav",
       "score" : 91,
       "http_status" : 200,
-      "title" : "Portfolio | Erythro.ai",
-      "h1" : [ "PORTFOLIO" ],
+      "title" : "Contacts | Mont Blank",
+      "h1" : [ ],
       "formsCount" : 0,
-      "wordCount" : 211,
+      "wordCount" : 151,
       "hasCta" : true,
       "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
+      "htmlLang" : "en",
+      "dir" : "ltr",
       "ok" : true
     }, {
-      "url" : "https://erythro.ai/contacts",
-      "source" : "sitemap+nav",
-      "score" : 91,
+      "url" : "https://pizza-na-dom.mk.ua/sign-in",
+      "source" : "nav",
+      "score" : 11,
       "http_status" : 200,
-      "title" : "יצירת קשר | Erythro.ai",
-      "h1" : [ "יצירת קשר" ],
+      "title" : "Mont Blank",
+      "h1" : [ ],
       "formsCount" : 1,
-      "wordCount" : 248,
+      "wordCount" : 64,
       "hasCta" : true,
       "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
+      "htmlLang" : "en",
+      "dir" : "ltr",
       "ok" : true
     }, {
-      "url" : "https://erythro.ai/services/enterprise-engineering",
-      "source" : "sitemap+nav",
-      "score" : 81,
-      "http_status" : 200,
-      "title" : "פיתוח אתרים ארגוניים ושירותי Backend בעומס גבוה | Erythro.ai",
-      "h1" : [ "הנדסת ארגונים" ],
-      "formsCount" : 0,
-      "wordCount" : 1107,
-      "hasCta" : true,
-      "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
-      "ok" : true
-    }, {
-      "url" : "https://erythro.ai/portfolio/next-project",
-      "source" : "sitemap",
-      "score" : 81,
-      "http_status" : 200,
-      "title" : "הפרויקט הבא | Portfolio | Erythro.ai",
-      "h1" : [ "הפרויקט הבא" ],
-      "formsCount" : 0,
-      "wordCount" : 190,
-      "hasCta" : true,
-      "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
-      "ok" : true
-    }, {
-      "url" : "https://erythro.ai/order/enterprise-custom",
-      "source" : "sitemap+nav",
-      "score" : 81,
-      "http_status" : 200,
-      "title" : "פיתוח מערכות Enterprise ואוטומציית AI מותאמת אישית | Erythro.ai",
-      "h1" : [ "תעריף תאגידי" ],
-      "formsCount" : 0,
-      "wordCount" : 768,
-      "hasCta" : true,
-      "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
-      "ok" : true
-    }, {
-      "url" : "https://erythro.ai/services/design-branding",
+      "url" : "https://pizza-na-dom.mk.ua/all-offers",
       "source" : "nav",
-      "score" : 81,
+      "score" : 11,
       "http_status" : 200,
-      "title" : "שירותי עיצוב אתרים, מיתוג ו-Motion UX/UI פרימיום | Erythro.ai",
-      "h1" : [ "עיצוב ומיתוג" ],
+      "title" : "Mont Blank",
+      "h1" : [ ],
       "formsCount" : 0,
-      "wordCount" : 420,
+      "wordCount" : 61,
       "hasCta" : true,
       "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
+      "htmlLang" : "en",
+      "dir" : "ltr",
       "ok" : true
     }, {
-      "url" : "https://erythro.ai/services/development",
+      "url" : "https://pizza-na-dom.mk.ua/delivery",
       "source" : "nav",
-      "score" : 81,
+      "score" : 11,
       "http_status" : 200,
-      "title" : "פיתוח פתרונות אינטרנט B2B, Java Spring Boot ו-Next.js | Erythro.ai",
-      "h1" : [ "פיתוח" ],
+      "title" : "Delivery | Mont Blank",
+      "h1" : [ ],
       "formsCount" : 0,
-      "wordCount" : 469,
+      "wordCount" : 151,
       "hasCta" : true,
       "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
+      "htmlLang" : "en",
+      "dir" : "ltr",
       "ok" : true
     }, {
-      "url" : "https://erythro.ai/services/ai-automation",
+      "url" : "https://pizza-na-dom.mk.ua/catalog/farm-gastronomy",
       "source" : "nav",
-      "score" : 81,
+      "score" : 1,
       "http_status" : 200,
-      "title" : "שירותי בינה מלאכותית ואוטומציה: סוכני בינה מלאכותית ייעודיים, צ'אטבוטים ובינה מלאכותית קולית | Erythro.ai",
-      "h1" : [ "בינה מלאכותית ואוטומציה" ],
+      "title" : "Farm gastronomy | Mont Blank",
+      "h1" : [ ],
       "formsCount" : 0,
-      "wordCount" : 394,
+      "wordCount" : 73,
       "hasCta" : true,
       "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
-      "ok" : true
-    }, {
-      "url" : "https://erythro.ai/about",
-      "source" : "sitemap",
-      "score" : 51,
-      "http_status" : 200,
-      "title" : "אודות Erythro.ai | Erythro.ai",
-      "h1" : [ "אודות ERYTHRO.AI" ],
-      "formsCount" : 0,
-      "wordCount" : 273,
-      "hasCta" : true,
-      "soft404" : false,
-      "htmlLang" : "he",
-      "dir" : "rtl",
+      "htmlLang" : "en",
+      "dir" : "ltr",
       "ok" : true
     } ],
     "shallow_site" : false,
@@ -338,225 +132,273 @@
     "gemini_review" : {
       "http_status" : 200,
       "usage_metadata" : {
-        "prompt_tokens" : 703,
-        "candidates_tokens" : 127,
-        "total_tokens" : 1939
+        "prompt_tokens" : 387,
+        "candidates_tokens" : 109,
+        "total_tokens" : 1439
       },
-      "raw_text" : "{\"verdict\":\"Путь к заявке осложнен: лид-форма есть только на странице контактов. На ключевых продуктовых страницах и целевой /order/enterprise-custom формы отсутствуют.\",\"gaps\":[\"Отсутствие форм обратной связи на сервисных страницах\",\"Отсутствие формы конверсии на целевой странице заказа /order/enterprise-custom\",\"Высокий отток из-за необходимости лишнего перехода на страницу контактов\"],\"priority_fix\":\"Добавить встроенные лид-формы на страницу заказа /order/enterprise-custom и в CTA-блоки сервисных страниц.\"}",
+      "raw_text" : "{\"verdict\":\"Путь к заявке усложнен: отсутствуют формы заказа на страницах каталога и контактов, а единственная форма ведет на авторизацию.\",\"gaps\":[\"Отсутствие корзины и формы быстрого заказа в каталоге\",\"Обязательная авторизация (sign-in) для совершения целевого действия\",\"Отсутствие формы обратной связи на странице контактов\"],\"priority_fix\":\"Внедрить сквозную корзину и форму оформления заказа без обязательной регистрации.\"}",
       "status" : "SUCCESS",
-      "verdict" : "Путь к заявке осложнен: лид-форма есть только на странице контактов. На ключевых продуктовых страницах и целевой /order/enterprise-custom формы отсутствуют.",
-      "gaps" : [ "Отсутствие форм обратной связи на сервисных страницах", "Отсутствие формы конверсии на целевой странице заказа /order/enterprise-custom", "Высокий отток из-за необходимости лишнего перехода на страницу контактов" ],
-      "priority_fix" : "Добавить встроенные лид-формы на страницу заказа /order/enterprise-custom и в CTA-блоки сервисных страниц."
+      "verdict" : "Путь к заявке усложнен: отсутствуют формы заказа на страницах каталога и контактов, а единственная форма ведет на авторизацию.",
+      "gaps" : [ "Отсутствие корзины и формы быстрого заказа в каталоге", "Обязательная авторизация (sign-in) для совершения целевого действия", "Отсутствие формы обратной связи на странице контактов" ],
+      "priority_fix" : "Внедрить сквозную корзину и форму оформления заказа без обязательной регистрации."
     }
   },
-  "target_url" : "https://erythro.ai/",
+  "target_url" : "https://pizza-na-dom.mk.ua/",
   "pagespeed_insights" : {
     "mobile" : {
       "scores" : {
-        "performance" : 81,
-        "accessibility" : 100,
-        "best_practices" : 92,
+        "performance" : 59,
+        "accessibility" : 89,
+        "best_practices" : 100,
         "seo" : 100
       },
       "metrics" : {
         "FCP" : {
-          "displayValue" : "2.0 s",
-          "numericValue" : 1981.0,
-          "score" : 0.85
+          "displayValue" : "4.7 s",
+          "numericValue" : 4659.882111713889,
+          "score" : 0.13
         },
         "LCP" : {
-          "displayValue" : "4.2 s",
-          "numericValue" : 4222.0,
-          "score" : 0.44
+          "displayValue" : "11.2 s",
+          "numericValue" : 11246.939019066667,
+          "score" : 0.0
         },
         "CLS" : {
-          "displayValue" : "0.001",
-          "numericValue" : 7.178396203809518E-4,
-          "score" : 1.0
-        },
-        "TBT" : {
-          "displayValue" : "0 ms",
+          "displayValue" : "0",
           "numericValue" : 0.0,
           "score" : 1.0
         },
+        "TBT" : {
+          "displayValue" : "10 ms",
+          "numericValue" : 8.0,
+          "score" : 1.0
+        },
         "Speed Index" : {
-          "displayValue" : "4.7 s",
-          "numericValue" : 4671.832559080202,
-          "score" : 0.69
+          "displayValue" : "7.5 s",
+          "numericValue" : 7491.098404500102,
+          "score" : 0.27
         },
         "TTI" : {
-          "displayValue" : "4.2 s",
-          "numericValue" : 4237.0,
-          "score" : 0.85
+          "displayValue" : "11.3 s",
+          "numericValue" : 11262.186851037593,
+          "score" : 0.19
         }
       },
       "status" : "SUCCESS"
     },
     "desktop" : {
       "scores" : {
-        "performance" : 91,
-        "accessibility" : 100,
-        "best_practices" : 92,
+        "performance" : 88,
+        "accessibility" : 89,
+        "best_practices" : 100,
         "seo" : 100
       },
       "metrics" : {
         "FCP" : {
-          "displayValue" : "0.6 s",
-          "numericValue" : 561.0,
-          "score" : 0.99
+          "displayValue" : "0.9 s",
+          "numericValue" : 927.2367076780915,
+          "score" : 0.9
         },
         "LCP" : {
-          "displayValue" : "1.2 s",
-          "numericValue" : 1150.0,
-          "score" : 0.91
+          "displayValue" : "1.7 s",
+          "numericValue" : 1722.3233046071193,
+          "score" : 0.73
         },
         "CLS" : {
-          "displayValue" : "0",
-          "numericValue" : 2.55873682981642E-5,
-          "score" : 1.0
+          "displayValue" : "0.103",
+          "numericValue" : 0.10330159328801884,
+          "score" : 0.89
         },
         "TBT" : {
-          "displayValue" : "170 ms",
-          "numericValue" : 172.0,
-          "score" : 0.85
+          "displayValue" : "50 ms",
+          "numericValue" : 53.0,
+          "score" : 1.0
         },
         "Speed Index" : {
-          "displayValue" : "1.5 s",
-          "numericValue" : 1523.8332741572754,
-          "score" : 0.82
+          "displayValue" : "1.4 s",
+          "numericValue" : 1406.4808994557168,
+          "score" : 0.86
         },
         "TTI" : {
-          "displayValue" : "1.3 s",
-          "numericValue" : 1295.9,
-          "score" : 1.0
+          "displayValue" : "1.7 s",
+          "numericValue" : 1742.2894749827906,
+          "score" : 0.98
         }
       },
       "status" : "SUCCESS"
     }
   },
   "infrastructure_and_security" : {
-    "origin" : "https://erythro.ai",
+    "origin" : "https://pizza-na-dom.mk.ua",
     "is_https" : true,
     "http_status" : 200,
-    "ttfb_ms" : 480,
-    "server" : "cloudflare",
+    "ttfb_ms" : 114,
+    "server" : "nginx/1.18.0 (Ubuntu)",
     "security_headers" : {
-      "strict-transport-security" : "max-age=63072000",
-      "content-security-policy" : "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; font-src 'self' data:; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com https://vitals.vercel-insights.com https://*.public.blob.vercel-storage.com; media-src 'self' blob: https:; frame-ancestors 'self'; base-uri 'self'; form-action 'self'",
-      "x-frame-options" : "SAMEORIGIN",
+      "strict-transport-security" : "max-age=31536000 ; includeSubDomains",
+      "content-security-policy" : null,
+      "x-frame-options" : "DENY",
       "x-content-type-options" : "nosniff",
-      "referrer-policy" : "strict-origin-when-cross-origin",
-      "permissions-policy" : "camera=(), microphone=(), geolocation=(), interest-cohort=()"
+      "referrer-policy" : null,
+      "permissions-policy" : null
     },
-    "security_headers_missing" : [ ],
-    "security_headers_present" : 6,
-    "robots_txt_status" : 200,
-    "has_robots_txt" : true,
-    "robots_sitemap_directives" : [ "https://erythro.ai/sitemap.xml" ],
-    "has_sitemap_xml" : true,
-    "sitemap_xml_status" : 200,
-    "sitemap_url" : "https://erythro.ai/sitemap.xml",
-    "sitemap_urls_count" : 19,
-    "sitemap_locs" : [ "https://erythro.ai", "https://erythro.ai/portfolio", "https://erythro.ai/contacts", "https://erythro.ai/audit", "https://erythro.ai/about", "https://erythro.ai/services/enterprise-engineering", "https://erythro.ai/portfolio/next-project", "https://erythro.ai/portfolio/pro-interior", "https://erythro.ai/portfolio/montblanc", "https://erythro.ai/order/free-start", "https://erythro.ai/order/ai-business-card", "https://erythro.ai/order/business-automation", "https://erythro.ai/order/enterprise-custom", "https://erythro.ai/order/audit-free", "https://erythro.ai/order/audit-diagnostic", "https://erythro.ai/order/audit-pro", "https://erythro.ai/privacy", "https://erythro.ai/terms", "https://erythro.ai/accessibility" ]
+    "security_headers_missing" : [ "CSP", "Referrer-Policy", "Permissions-Policy" ],
+    "security_headers_present" : 3,
+    "robots_txt_status" : 404,
+    "has_robots_txt" : false,
+    "robots_sitemap_directives" : [ ],
+    "has_sitemap_xml" : false,
+    "sitemap_xml_status" : 404,
+    "sitemap_url" : null,
+    "sitemap_urls_count" : 0,
+    "sitemap_locs" : [ ]
   },
   "audits_by_locale" : {
     "en" : {
       "seo" : {
-        "title" : "Erythro.ai | Digital Agency, Web Design & AI Automation",
-        "description" : "Erythro.ai is a premier digital agency building high-performance websites, custom brand identities, and smart AI automations. Scale your business today.",
-        "ogTitle" : "Erythro.ai | Digital Agency, Web Design & AI Automation",
-        "ogDescription" : "Erythro.ai is a premier digital agency building high-performance websites, custom brand identities, and smart AI automations. Scale your business today.",
-        "ogImage" : "https://wgw9moyqjdjcaq9l.public.blob.vercel-storage.com/Og.jpg",
-        "canonical" : "https://erythro.ai",
+        "title" : "Mont Blank",
+        "description" : "E-shop of italian quality products",
+        "ogTitle" : "Mont Blank",
+        "ogDescription" : "E-shop of italian quality products",
+        "ogImage" : "https://pizza-na-dom.mk.ua/assets/apple-touch-icon-43SZtjb2.png",
+        "canonical" : "https://pizza-na-dom.mk.ua/",
         "htmlLang" : "en",
-        "dir" : "ltr",
+        "dir" : null,
         "h1_count" : 0,
         "h1_list" : [ ],
-        "h2_count" : 7,
-        "h3_count" : 4
+        "h2_count" : 4,
+        "h3_count" : 3
       },
       "heading_hierarchy_issues" : [ "Отсутствует тег <h1> на странице" ],
-      "dom_a11y_issues" : [ "Обнаружено 2 изображений без атрибута alt" ],
-      "axe_wcag_violations" : [ ],
-      "extracted_texts" : [ "Skip to main content", "digital agency", "Precision AI Engineering", "ENGINEERING FUTURE", "Automating business processes with advanced AI-systems.", "FIND OUT MORE", "Menu", "Main Page", "Meet the agency", "Portfolio", "View our selected works", "SERVICES", "What we can build for you", "Design & Branding", "Development", "Enterprise Engineering", "Ai & Automation", "SOLUTION", "Ready-made packages", "Free Start", "AI-Business Card", "business automation", "Enterprise: Custom", "CONTACTS", "Get in touch and find us", "☀️ Light", "Accessibility", "CASE STUDY", "We are building digital identities", "From strategy to launch", "Brand Identity / Presentations", "Business card design", "Flyer design", "Web design", "Motion design", "more", "Custom front-end", "Responsive Layout", "Motion & UI Animation", "SEO Setup", "Easy Publishing", "SEO optimization", "Custom back-end & Admin Panels", "DNS setup and security", "API Integrations", "CMS", "AI agents", "Automation process", "Chatbot", "Voice assistance", "Your business works more efficiently when processes run automatically", "We implement AI agents and automation based on", "n8n", "LET'S TALK...", "SOLUTIONS", "Clear pricing models for different types of collaboration", "Hosting:", "Stack:", "HTML5 / CSS3 / JavaScript (ES6+)", "Subscription:", "199₪/mo.", "Get a start", "* mandatory 12-month subscription", "WordPress, Elementor Pro", "AI:", "Integration of a ready-made chatbot for recording and answering FAQs", "350₪/mo.", "Next.js, Payload, PostgreSQL", "Automation:", "n8n (integration with your CRM system, WhatsApp, and newsletters)", "Training:", "Personal workshop for the team (2-3 hours)", "650₪/mo.", "* Available in 12 installments", "from", "React, Java Spring Boot, Cloudflare, custom AI agents", "Security & Infrastructure:", "Cloudflare WAF, DDoS protection, Zero Trust access", "Support:", "24/7 monitoring, DevOps, big data work", "2500₪/mo.", "FAQ", "Quick answers to the questions we get most often before a project starts.", "What is Erythro.ai?", "Erythro.ai is an international B2B digital agency specializing in premium web design, custom software development, branding, and end-to-end AI-powered business process automation. We combine the aesthetics of \"quiet luxury\" with engineering precision and a robust server architecture.", "How long does it take to launch a project?", "Timeline depends on scope: a landing page usually takes a few weeks, while a CMS site with integrations and motion needs more time. After the brief, we provide a clear roadmap and milestones.", "Do you only handle design, or can you deliver everything end-to-end?", "We can cover the full cycle: strategy, design, development, CMS, baseline SEO, motion, and launch. When needed, we also add branding, AI automation, and ongoing support.", "Will we be able to edit the content ourselves later?", "Yes. We build editor-friendly structure and admin tooling, so your team can update copy, imagery, case studies, services, and SEO fields without a developer.", "Do you take AI and automation projects too?", "Yes. In addition to websites, we build AI agents, n8n automations, CRM-connected flows, chat, and voice experiences when they create real business value.", "How does a chatbot manage a website?", "Using n8n scripts and the Payload CMS open REST API, your administrator or manager can publish news, update services, and edit content directly from Telegram or Slack by sending natural language commands to the bot.", "Do your solutions comply with IL and EU legal standards?", "Yes. All Erythro.ai web products, database architecture, and AI solutions are designed in strict compliance with Israeli and European Union regulatory requirements:", "Accessibility (Israel):", "Full compliance with the national standard IS 5568 (WCAG 2.1 AA), protecting your business from legal risks and fines.", "Artificial Intelligence (EU):", "Strict compliance with the EU AI Act when implementing AI agents. We ensure algorithm transparency, risk classification, ethical data processing, and personal data protection (GDPR compliance) for clients operating internationally.", "Database Security and Privacy (Israel):", "Architecture design taking into account Amendment No. 13 to the Privacy Protection Act and the Data Security Regulations.", "We eliminate the need for standard B2B businesses to register databases, while fully addressing legal requirements:", "We implement cryptographic protection and end-to-end encryption of backups (BACKUP_ENCRYPTION_KEY).", "We prepare the necessary legal documents for the website (Privacy Policy, Terms of Use) and an internal Database Definition Document (DBD), which describes the rules for access and data storage.", "You have a project idea?", "Let's talk about it!", "Company", "case studies", "services", "solutions", "Contact Info", "email:", "team@erythro.ai", "phone:", "Location:", "Eilat, Israel", "Copyright © 2026. All rights reserved", "Privacy", "Terms & conditions", "Cookie Settings", "Top", "Scroll", "Accessibility Controls", "Bigger Text", "Dyslexia Friendly", "High Contrast", "Monochrome", "Highlight Links", "Pause Animations", "Text Spacing", "Big Cursor", "Keyboard Navigation", "Screen Reader", "Accessibility Statement", "Reset Settings", "Powered by Erythro.ai", "We use essential cookies for language and site preferences. If you accept, we also load Google Analytics and Vercel Web Analytics to measure site usage.", "Privacy Policy", "Decline", "Accept" ],
+      "dom_a11y_issues" : [ "Обнаружено 3 изображений без атрибута alt" ],
+      "axe_wcag_violations" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "description" : "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "helpUrl" : "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+        "nodesCount" : 3,
+        "elements" : [ "<a class=\"header__button button\" href=\"/sign-in\" data-discover=\"true\">Sign in</a>", "<p>cart</p>", "<h2>Special Offers</h2>" ]
+      }, {
+        "id" : "list",
+        "impact" : "serious",
+        "description" : "Ensure that lists are structured correctly",
+        "helpUrl" : "https://dequeuniversity.com/rules/axe/4.10/list?application=axeAPI",
+        "nodesCount" : 1,
+        "elements" : [ "<ul class=\"nav__menu\">" ]
+      } ],
+      "extracted_texts" : [ "Demo website version 2.0", "Sign in", "support", "Store Open", "daily from", "8.00 to 21.00", "cart", "catalog", "all offers", "delivery", "contacts", "Sicilian cheeses", "from", "₪ / kg", "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.", "Italian Prosciutto", "Italian Pasta", "Loading...", "Traditional Spices", "20% discount", "Italian Cheeses", "at competitive prices", "delivery and payment", "daily from 06:00 TO 12:00", "Choose any convenient 2-hour interval. Healthy food delivery in Moscow is carried out by our drivers, who pick up your order from the kitchen in the morning and deliver it at the time and place you specify.", "24/7 and 7 days a week", "If you have any questions or difficulties with the receipt, delivery or quality of the goods, our support service will help you solve your problem at any time. We work 24 hours a day and 7 days a week.", "payment", "by any convenient method", "We do everything so that you can pay for the goods in the most convenient way. Currently, you can pay in the following ways: payment by cards, cash to the courier upon receipt of the goods and through an online wallet.", "Phone:", "e-mail:", "info@montblank.com", "support@montblank.com", "For buyers", "Brand", "Recipes", "How to order", "Return of goods", "Loyalty program", "Information", "Delivery and payment", "Contacts and details", "Privacy policy", "Consent to data processing", "We accept payment" ],
       "spelling_issues" : [ {
-        "text_snippet" : "business automation",
+        "text_snippet" : "daily from",
         "message" : "This sentence does not start with an uppercase letter.",
-        "matched_string" : "business",
-        "replacements" : [ "Business" ]
+        "matched_string" : "daily",
+        "replacements" : [ "Daily" ]
       }, {
-        "text_snippet" : "case studies",
+        "text_snippet" : "all offers",
         "message" : "This sentence does not start with an uppercase letter.",
-        "matched_string" : "case",
-        "replacements" : [ "Case" ]
+        "matched_string" : "all",
+        "replacements" : [ "All" ]
       }, {
-        "text_snippet" : "email:",
-        "message" : "This sentence does not start with an uppercase letter.",
-        "matched_string" : "email",
-        "replacements" : [ "Email" ]
-      }, {
-        "text_snippet" : "phone:",
-        "message" : "This sentence does not start with an uppercase letter.",
-        "matched_string" : "phone",
-        "replacements" : [ "Phone" ]
-      }, {
-        "text_snippet" : "We use essential cookies for language and site preferences. If you accept, we also load Google Analytics and Vercel Web Analytics to measure site usage.",
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
         "message" : "Possible spelling mistake found.",
-        "matched_string" : "Vercel",
-        "replacements" : [ "Verse", "Vessel", "Kernel" ]
-      } ],
-      "console_logs" : [ {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : "https://erythro.ai/:0:0",
-        "locale" : "en"
+        "matched_string" : "Lorem",
+        "replacements" : [ "Lore", "Loren", "Orem" ]
       }, {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : "https://erythro.ai/:0:0",
-        "locale" : "en"
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "Pellentesque",
+        "replacements" : [ ]
       }, {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : ":8:0",
-        "locale" : "en"
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "morbi",
+        "replacements" : [ "morbid" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "tristique",
+        "replacements" : [ "critique" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "senectus",
+        "replacements" : [ "selects", "Senecas" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "netus",
+        "replacements" : [ "nets", "nexus", "nevus" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "malesuada",
+        "replacements" : [ "Masada", "saleslady", "Matsuda" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "fames ac",
+        "replacements" : [ "fame sac", "games ac", "names ac" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "turpis",
+        "replacements" : [ "Turpin", "turps" ]
+      }, {
+        "text_snippet" : "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.",
+        "message" : "Possible spelling mistake found.",
+        "matched_string" : "egestas",
+        "replacements" : [ "fiestas", "siestas", "celestas" ]
+      }, {
+        "text_snippet" : "at competitive prices",
+        "message" : "This sentence does not start with an uppercase letter.",
+        "matched_string" : "at",
+        "replacements" : [ "At" ]
+      }, {
+        "text_snippet" : "delivery and payment",
+        "message" : "This sentence does not start with an uppercase letter.",
+        "matched_string" : "delivery",
+        "replacements" : [ "Delivery" ]
+      }, {
+        "text_snippet" : "daily from 06:00 TO 12:00",
+        "message" : "This sentence does not start with an uppercase letter.",
+        "matched_string" : "daily",
+        "replacements" : [ "Daily" ]
+      }, {
+        "text_snippet" : "by any convenient method",
+        "message" : "This sentence does not start with an uppercase letter.",
+        "matched_string" : "by",
+        "replacements" : [ "By" ]
+      }, {
+        "text_snippet" : "e-mail:",
+        "message" : "This sentence does not start with an uppercase letter.",
+        "matched_string" : "e-mail",
+        "replacements" : [ "E-mail" ]
       } ],
+      "console_logs" : [ ],
       "uncaught_page_errors" : [ ],
       "rtl_audit" : {
-        "htmlDir" : "ltr",
+        "htmlDir" : null,
         "bodyDir" : null,
         "computedDirection" : "ltr",
         "isRtlDeclared" : false,
-        "h1TextAlign" : "center"
+        "h1TextAlign" : null
       },
       "seo_assets" : {
-        "favicon" : "/images/favicon/favicon.ico",
-        "appleTouchIcon" : "/images/favicon/apple-touch-icon.png",
+        "favicon" : "/assets/favicon-32x32-DNdD41nV.png",
+        "appleTouchIcon" : "/assets/apple-touch-icon-43SZtjb2.png",
         "hreflangs" : [ ],
-        "viewportMeta" : "width=device-width, initial-scale=1"
+        "viewportMeta" : "width=device-width, initial-scale=1.0"
       },
       "lead_capture" : {
-        "formsCount" : 1,
-        "forms" : [ {
-          "action" : null,
-          "method" : "get",
-          "fieldsCount" : 6,
-          "hasEmailField" : true,
-          "hasPhoneField" : true,
-          "hasNameField" : true,
-          "hasSubmitButton" : true,
-          "hasHiddenTrap" : true
-        } ],
+        "formsCount" : 0,
+        "forms" : [ ],
         "antiSpam" : {
-          "isProtected" : true,
-          "providers" : [ "Honeypot" ]
+          "isProtected" : false,
+          "providers" : [ ]
         },
         "hasChatWidget" : false,
         "chatWidgetSignature" : null,
-        "messengerLinks" : [ "https://t.me/erythro_ai", "https://wa.me/972505308305" ],
-        "hasInstantContactChannel" : true,
-        "openedFromTrigger" : true,
-        "triggerLabel" : "open contact form"
+        "messengerLinks" : [ ],
+        "hasInstantContactChannel" : false
       },
       "locale_present" : true,
       "mobile_layout_audit" : {
@@ -566,122 +408,110 @@
         "documentScrollWidth" : 375,
         "overflowPx" : 0,
         "hasHorizontalOverflow" : false,
-        "clippedOffscreenElements" : 172,
+        "clippedOffscreenElements" : 14,
         "offenders" : [ ]
       }
     },
     "ru" : {
       "seo" : {
-        "title" : "Erythro.ai | Digital-агентство и внедрение AI-автоматизации",
-        "description" : "Erythro.ai — digital-агентство: создание высокоскоростных сайтов, айдентики бренда и внедрение AI-автоматизации. Реализуем ваш проект от идеи до запуска.",
-        "ogTitle" : "Erythro.ai | Digital-агентство и внедрение AI-автоматизации",
-        "ogDescription" : "Erythro.ai — digital-агентство: создание высокоскоростных сайтов, айдентики бренда и внедрение AI-автоматизации. Реализуем ваш проект от идеи до запуска.",
-        "ogImage" : "https://wgw9moyqjdjcaq9l.public.blob.vercel-storage.com/Og.jpg",
-        "canonical" : "https://erythro.ai",
-        "htmlLang" : "ru",
-        "dir" : "ltr",
+        "title" : "Mont Blank",
+        "description" : "E-shop of italian quality products",
+        "ogTitle" : "Mont Blank",
+        "ogDescription" : "E-shop of italian quality products",
+        "ogImage" : "https://pizza-na-dom.mk.ua/assets/apple-touch-icon-43SZtjb2.png",
+        "canonical" : "https://pizza-na-dom.mk.ua/",
+        "htmlLang" : "en",
+        "dir" : null,
         "h1_count" : 0,
         "h1_list" : [ ],
-        "h2_count" : 7,
-        "h3_count" : 4
+        "h2_count" : 4,
+        "h3_count" : 3
       },
       "heading_hierarchy_issues" : [ "Отсутствует тег <h1> на странице" ],
-      "dom_a11y_issues" : [ "Обнаружено 2 изображений без атрибута alt" ],
-      "axe_wcag_violations" : [ ],
-      "extracted_texts" : [ "Перейти к основному содержимому", "digital agency", "ИНЖЕНЕРНОЕ AI-ПРОЕКТИРОВАНИЕ", "ПРОЕКТИРУЕМ БУДУЩЕЕ", "Автоматизируем бизнес-процессы с помощью передовых ИИ-систем.", "ПОДРОБНЕЕ", "Меню", "Главная", "Знакомство с агентством", "Наши Работы", "Смотреть избранные работы", "УСЛУГИ", "Что мы можем сделать для вас", "Дизайн и брендинг", "Разработка", "Инжиниринг", "ИИ и автоматизация", "РЕШЕНИЯ", "Готовые пакеты решений", "Бесплатный старт", "AI-визитка", "бизнес-автоматизация", "Корпоративный тариф", "КОНТАКТЫ", "Связаться с нами", "☀️ Light", "Доступность", "Мы создаем цифровые идентичности", "От стратегии до запуска", "Бренд-айдентика / Презентации", "Визитки", "Флаеры", "Веб-дизайн", "Моушн-дизайн", "подробнее", "Индивидуальный фронтенд", "Адаптивная верстка", "Моушн и анимация интерфейса", "Настройка SEO", "Легкая публикация", "SEO-оптимизация", "Кастомный бэкенд и админ-панели", "Настройка DNS и безопасность", "Интеграция API", "CMS", "ИИ-агенты", "Автоматизация процессов", "Чат-боты", "Голосовые ассистенты", "Ваш бизнес работает эффективнее, когда процессы выполняются автоматически", "Мы внедряем ИИ-агентов и автоматизацию на базе", "n8n", "ОБСУДИТЬ...", "Прозрачные модели ценообразования для разных форматов сотрудничества", "Хостинг:", "Стек:", "HTML5 / CSS3 / JavaScript (ES6+)", "Подписка:", "199₪/мес", "Начать сейчас", "* при условии подписки на 12 месяцев", "WordPress, Elementor Pro", "AI:", "Интеграция готового чат-бота для записи и ответов на FAQ", "350₪/мес", "Next.js, Payload, PostgreSQL", "Автоматизация:", "n8n (интеграция с вашей CRM-системой, WhatsApp и рассылками)", "Обучение:", "Индивидуальный семинар для команды (2-3 часа)", "650₪/мес", "* возможна оплата в 12 платежей", "React, Spring Boot, Cloudflare,  ИИ-агенты.", "Безопасность:", "Cloudflare WAF,  DDoS защита, Zero Trust access", "Поддержка:", "24/7 мониторинг, DevOps, работа с big data.", "2500₪/мес", "ВОПРОСЫ И ОТВЕТЫ", "Коротко отвечаем на частые вопросы перед стартом проекта.", "Что представляет собой агентство Erythro.ai?", "Erythro.ai — это международное цифровое B2B-агентство, специализирующееся на проектировании премиальных веб-решений, разработке кастомного ПО, брендинге и сквозной ИИ-автоматизации бизнес-процессов. Мы объединяем эстетику «тихой роскоши» с инженерной точностью и отказоустойчивой серверной архитектурой.", "Сколько времени занимает запуск проекта?", "Срок зависит от задачи: лендинг обычно занимает несколько недель, а сайт с CMS, интеграциями и анимацией требует больше времени. После брифа мы даем понятный план и этапы.", "Работаете ли вы только с дизайном, или можете сделать все под ключ?", "Мы можем закрыть весь цикл: стратегия, дизайн, разработка, CMS, базовое SEO, анимации и запуск. При необходимости подключаем брендинг, AI-автоматизацию и дальнейшую поддержку.", "Можно ли потом самостоятельно редактировать контент?", "Да. Мы закладываем editor-friendly структуру и админку, чтобы вы могли менять тексты, изображения, кейсы, услуги и SEO-поля без разработчика.", "Берете ли вы проекты с AI и автоматизацией?", "Да. Мы делаем не только сайты, но и AI-агентов, n8n-автоматизацию, формы, CRM-связки, чат- и voice-сценарии, если это полезно для бизнеса.", "Как происходит управление сайтом с помощью чат-бота?", "С помощью сценариев n8n и открытого REST API Payload CMS ваш администратор или менеджер может публиковать новости, обновлять услуги и редактировать контент прямо из Telegram или Slack, отправляя боту команды на естественном языке.", "Соответствуют ли ваши решения законодательным стандартам Израиля и Евросоюза (EU)?", "Да. Все веб-продукты, архитектура баз данных и ИИ-решения Erythro.ai проектируются в строгом соответствии с нормативными требованиями Израиля и Европейского союза:", "Доступность (Израиль): Полное соблюдение государственного стандарта IS 5568 (WCAG 2.1 AA), защищающее ваш бизнес от юридических рисков и штрафов.", "Искусственный интеллект (Евросоюз): Строгое соответствие Закону об искусственном интеллекте (EU AI Act) при внедрении AI-агентов. Мы обеспечиваем прозрачность алгоритмов, классификацию уровней риска, этичность обработки информации и защиту персональных данных (GDPR compliance) для клиентов, работающих на международном рынке.", "Безопасность баз данных и Privacy (Израиль): Проектирование архитектуры с учетом Поправки №13 к Закону о защите конфиденциальности и Регламента безопасности данных (Data Security Regulations).", "Мы избавляем стандартный B2B-бизнес от необходимости лишней регистрации БД, при этом полностью закрываем юридические требования:", "Внедряем криптографическую защиту и сквозное шифрование резервных копий (BACKUP_ENCRYPTION_KEY).", "Готовим необходимые юридические документы для сайта (Privacy Policy, Terms of Use) и внутренний Документ определения базы данных (מסמך הגדרת המאגר), описывающий регламенты доступа и хранения данных.", "Есть идея для проекта?", "Давайте обсудим!", "Компания", "наши работы", "услуги", "решения", "Контакты", "email:", "team@erythro.ai", "телефон:", "Адрес:", "Эйлат, Израиль", "Copyright © 2026. Все права защищены", "Конфиденциальность", "Условия использования", "Настройки Cookie", "Наверх", "Вниз", "Настройки доступности", "Крупный шрифт", "Для дислексиков", "Высокий контраст", "Монохромный режим", "Подсветка ссылок", "Отключить анимации", "Интервал текста", "Крупный курсор", "Навигация с клавиатуры", "Экранный диктор", "Заявление о доступности", "Сбросить настройки", "Создано на Erythro.ai", "Мы используем необходимые cookie для языка и настроек сайта. Если вы согласитесь, мы также подключим Google Analytics и Vercel Web Analytics для измерения использования сайта.", "Отклонить", "Принять" ],
+      "dom_a11y_issues" : [ "Обнаружено 3 изображений без атрибута alt" ],
+      "axe_wcag_violations" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "description" : "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "helpUrl" : "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+        "nodesCount" : 2,
+        "elements" : [ "<a class=\"header__button button\" href=\"/sign-in\" data-discover=\"true\">Авторизация</a>", "<p>корзина</p>" ]
+      }, {
+        "id" : "list",
+        "impact" : "serious",
+        "description" : "Ensure that lists are structured correctly",
+        "helpUrl" : "https://dequeuniversity.com/rules/axe/4.10/list?application=axeAPI",
+        "nodesCount" : 1,
+        "elements" : [ "<ul class=\"nav__menu\">" ]
+      } ],
+      "extracted_texts" : [ "Demo website version 2.0", "Авторизация", "поддержка", "Магазин Открыт", "каждый день с", "8.00 to 21.00", "корзина", "каталог", "все акции", "доставка", "контакты", "Sicilian cheeses", "from", "₪ / kg", "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.", "Italian Prosciutto", "Italian Pasta", "Loading...", "Традиционные специи", "20% скидка", "Итальянские Сыры", "по рыночным ценам", "доставка и оплата", "каждый день с 06:00 до 12:00", "Выбирайте любой удобный двухчасовой интервал. Доставка здоровой еды по Москве осуществляется нашими водителями, которые забирают ваш заказ с кухни утром и доставляют его в указанное вами время и место.", "24/7 и 7 дней в неделю", "Если у вас возникли вопросы или трудности с получением, доставкой или качеством товара, наша служба поддержки поможет вам решить вашу проблему в любое время. Мы работаем круглосуточно и без выходных.", "оплата", "любым удобным способом", "Мы делаем всё, чтобы вы могли оплатить товар максимально удобно. В настоящее время доступны следующие способы оплаты: оплата картой, наличными курьеру при получении товара и через онлайн-кошелёк.", "Телефон:", "e-mail:", "info@montblank.com", "support@montblank.com", "Для покупателей", "Brand", "Recipes", "How to order", "Return of goods", "Loyalty program", "Информация", "Delivery and payment", "Contacts and details", "Privacy policy", "Consent to data processing", "Мы принимаем оплату" ],
       "spelling_issues" : [ {
-        "text_snippet" : "бизнес-автоматизация",
+        "text_snippet" : "каждый день с",
+        "message" : "Это предложение не начинается с заглавной буквы.",
+        "matched_string" : "каждый",
+        "replacements" : [ "Каждый" ]
+      }, {
+        "text_snippet" : "все акции",
+        "message" : "Это предложение не начинается с заглавной буквы.",
+        "matched_string" : "все",
+        "replacements" : [ "Все" ]
+      }, {
+        "text_snippet" : "по рыночным ценам",
+        "message" : "Это предложение не начинается с заглавной буквы.",
+        "matched_string" : "по",
+        "replacements" : [ "По" ]
+      }, {
+        "text_snippet" : "доставка и оплата",
+        "message" : "Это предложение не начинается с заглавной буквы.",
+        "matched_string" : "доставка",
+        "replacements" : [ "Доставка" ]
+      }, {
+        "text_snippet" : "каждый день с 06:00 до 12:00",
+        "message" : "Это предложение не начинается с заглавной буквы.",
+        "matched_string" : "каждый",
+        "replacements" : [ "Каждый" ]
+      }, {
+        "text_snippet" : "любым удобным способом",
+        "message" : "Это предложение не начинается с заглавной буквы.",
+        "matched_string" : "любым",
+        "replacements" : [ "Любым" ]
+      }, {
+        "text_snippet" : "Мы делаем всё, чтобы вы могли оплатить товар максимально удобно. В настоящее время доступны следующие способы оплаты: оплата картой, наличными курьеру при получении товара и через онлайн-кошелёк.",
         "message" : "Возможно найдена орфографическая ошибка.",
-        "matched_string" : "бизнес-автоматизация",
+        "matched_string" : "онлайн-кошелёк",
         "replacements" : [ ]
       }, {
-        "text_snippet" : "React, Spring Boot, Cloudflare,  ИИ-агенты.",
-        "message" : "Повтор пробела",
-        "matched_string" : "  ",
-        "replacements" : [ " " ]
-      }, {
-        "text_snippet" : "Cloudflare WAF,  DDoS защита, Zero Trust access",
-        "message" : "Повтор пробела",
-        "matched_string" : "  ",
-        "replacements" : [ " " ]
-      }, {
-        "text_snippet" : "Да. Мы делаем не только сайты, но и AI-агентов, n8n-автоматизацию, формы, CRM-связки, чат- и voice-сценарии, если это полезно для бизнеса.",
-        "message" : "Возможно найдена орфографическая ошибка.",
-        "matched_string" : "чат-",
-        "replacements" : [ "чуть", "чутье", "чат" ]
-      }, {
-        "text_snippet" : "наши работы",
+        "text_snippet" : "e-mail:",
         "message" : "Это предложение не начинается с заглавной буквы.",
-        "matched_string" : "наши",
-        "replacements" : [ "Наши" ]
-      }, {
-        "text_snippet" : "email:",
-        "message" : "Это предложение не начинается с заглавной буквы.",
-        "matched_string" : "email",
-        "replacements" : [ "Email" ]
-      }, {
-        "text_snippet" : "телефон:",
-        "message" : "Это предложение не начинается с заглавной буквы.",
-        "matched_string" : "телефон",
-        "replacements" : [ "Телефон" ]
-      }, {
-        "text_snippet" : "Для дислексиков",
-        "message" : "Возможно найдена орфографическая ошибка.",
-        "matched_string" : "дислексиков",
-        "replacements" : [ "диалектиков", "дислексика", "дислексики" ]
+        "matched_string" : "e-mail",
+        "replacements" : [ "E-mail" ]
       } ],
-      "console_logs" : [ {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : "https://erythro.ai/:0:0",
-        "locale" : "ru"
-      }, {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : "https://erythro.ai/:0:0",
-        "locale" : "ru"
-      }, {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : ":8:0",
-        "locale" : "ru"
-      } ],
+      "console_logs" : [ ],
       "uncaught_page_errors" : [ ],
       "rtl_audit" : {
-        "htmlDir" : "ltr",
+        "htmlDir" : null,
         "bodyDir" : null,
         "computedDirection" : "ltr",
         "isRtlDeclared" : false,
-        "h1TextAlign" : "center"
+        "h1TextAlign" : null
       },
       "seo_assets" : {
-        "favicon" : "/images/favicon/favicon.ico",
-        "appleTouchIcon" : "/images/favicon/apple-touch-icon.png",
+        "favicon" : "/assets/favicon-32x32-DNdD41nV.png",
+        "appleTouchIcon" : "/assets/apple-touch-icon-43SZtjb2.png",
         "hreflangs" : [ ],
-        "viewportMeta" : "width=device-width, initial-scale=1"
+        "viewportMeta" : "width=device-width, initial-scale=1.0"
       },
       "lead_capture" : {
-        "formsCount" : 1,
-        "forms" : [ {
-          "action" : null,
-          "method" : "get",
-          "fieldsCount" : 6,
-          "hasEmailField" : true,
-          "hasPhoneField" : true,
-          "hasNameField" : true,
-          "hasSubmitButton" : true,
-          "hasHiddenTrap" : true
-        } ],
+        "formsCount" : 0,
+        "forms" : [ ],
         "antiSpam" : {
-          "isProtected" : true,
-          "providers" : [ "Honeypot" ]
+          "isProtected" : false,
+          "providers" : [ ]
         },
         "hasChatWidget" : false,
         "chatWidgetSignature" : null,
-        "messengerLinks" : [ "https://t.me/erythro_ai", "https://wa.me/972505308305" ],
-        "hasInstantContactChannel" : true,
-        "openedFromTrigger" : true,
-        "triggerLabel" : "обсудить..."
+        "messengerLinks" : [ ],
+        "hasInstantContactChannel" : false
       },
       "locale_present" : true,
       "mobile_layout_audit" : {
@@ -691,92 +521,80 @@
         "documentScrollWidth" : 375,
         "overflowPx" : 0,
         "hasHorizontalOverflow" : false,
-        "clippedOffscreenElements" : 172,
+        "clippedOffscreenElements" : 14,
         "offenders" : [ ]
       }
     },
     "he" : {
       "seo" : {
-        "title" : "Erythro.ai | סוכנות דיגיטל ואוטומציית AI מתקדמת",
-        "description" : "Erythro.ai היא סוכנות דיגיטל מובילה לפיתוח אתרים מהירים, מיתוג עסקי והטמעת אוטומציות AI. שדרגו את העסק שלכם עם פתרונות טכנולוגיים מתקדמים.",
-        "ogTitle" : "Erythro.ai | סוכנות דיגיטל ואוטומציית AI מתקדמת",
-        "ogDescription" : "Erythro.ai היא סוכנות דיגיטל מובילה לפיתוח אתרים מהירים, מיתוג עסקי והטמעת אוטומציות AI. שדרגו את העסק שלכם עם פתרונות טכנולוגיים מתקדמים.",
-        "ogImage" : "https://wgw9moyqjdjcaq9l.public.blob.vercel-storage.com/Og.jpg",
-        "canonical" : "https://erythro.ai",
-        "htmlLang" : "he",
-        "dir" : "rtl",
+        "title" : "Mont Blank",
+        "description" : "E-shop of italian quality products",
+        "ogTitle" : "Mont Blank",
+        "ogDescription" : "E-shop of italian quality products",
+        "ogImage" : "https://pizza-na-dom.mk.ua/assets/apple-touch-icon-43SZtjb2.png",
+        "canonical" : "https://pizza-na-dom.mk.ua/",
+        "htmlLang" : "en",
+        "dir" : null,
         "h1_count" : 0,
         "h1_list" : [ ],
-        "h2_count" : 7,
-        "h3_count" : 4
+        "h2_count" : 4,
+        "h3_count" : 3
       },
       "heading_hierarchy_issues" : [ "Отсутствует тег <h1> на странице" ],
-      "dom_a11y_issues" : [ "Обнаружено 1 изображений без атрибута alt" ],
-      "axe_wcag_violations" : [ ],
-      "extracted_texts" : [ "דלג לתוכן המרכזי", "digital agency", "הנדסת בינה מלאכותית מדויקת", "אוטומציה של בינה מלאכותית", "מאוטמטים תהליכים עסקיים באמצעות מערכות AI מתקדמות", "למידע נוסף", "תפריט", "עמוד ראשי", "הכירו את הסוכנות", "תיק", "צפו בעבודות נבחרות", "שירותים", "מה נוכל לבנות בשבילכם", "עיצוב ומיתוג", "פיתוח", "הנדסת ארגונים", "בינה מלאכותית ואוטומציה", "פתרונות", "חבילות מוכנות", "התחלה חינם", "כרטיס ביקור AI", "אוטומציה עסקית", "תעריף תאגידי", "אנשי קשר", "צרו קשר ומצאו אותנו", "☀️ Light", "נגישות", "מקרי מבחן", "אנחנו בונים זהויות דיגיטליות", "מאסטרטגיה להשקה", "סוכני AI", "תהליכי אוטומציה", "צ'אט בוט", "סיוע קולי", "עוד", "אופטימיזציית SEO", "ממשק ניהול וצד אחורי מותאם אישית", "הגדרת DNS ואבטחה", "אינטגרציית API", "מערכות ניהול תוכן CMS", "פרונטאנד בהתאמה אישית", "פריסה רספונסיבית", "אנימציה וממשק משתמש", "הגדרת SEO", "פרסום קל", "מיתוג ואסטרטגיה / מצגות", "כרטיס ביקור", "פליירים", "עיצוב אתרים", "עיצוב בתנועה", "העסק שלך עובד בצורה יעילה יותר כאשר תהליכים רצים אוטומטית", "אנו מטמיעים סוכני AI ואוטומציה המבוססים על", "n8n", "בואו נדבר...", "מודלים ברורים לתמחור לסוגים שונים של שיתוף פעולה", "אירוח:", "סטאק:", "HTML+CSS+JS (סטטי)", "מנוי:", "199 ₪ לחודש", "להתחיל עכשיו", "*בכפוף למנוי ל-12 חודשים", "WordPress, Elementor Pro", "AI:", "שילוב צ'אטבוט מוכן להקלטה ומענה על שאלות נפוצות", "350 ₪ לחודש", "Next.js, Payload, PostgreSQL", "אוטומציה:", "n8n (אינטגרציה עם מערכת ה-CRM שלכם, WhatsApp וניוזלטרים)", "הדרכה:", "סדנה אישית לצוות (2-3 שעות)", "650 ₪ לחודש", "* אפשרות לתשלום ב-12 תשלומים", "React, Java Spring Boot, Cloudflare, סוכני בינה מלאכותית מותאמים אישית", "אבטחה ותשתיות:", "Cloudflare WAF, הגנה מפני DDoS, גישה ללא אמון", "תמיכה:", "ניטור 24/7, DevOps, עבודה עם ביג דאטה", "2500 ₪ לחודש", "שאלות נפוצות", "תשובות קצרות לשאלות הנפוצות לפני תחילת פרויקט.", "מהי סוכנות Erythro.ai?", "Erythro.ai היא סוכנות דיגיטלית בינלאומית B2B המתמחה בעיצוב פתרונות אינטרנט מובחרים, פיתוח תוכנה בהתאמה אישית, מיתוג ואוטומציה של תהליכים עסקיים של AI מקצה לקצה. אנו משלבים את האסתטיקה של \"יוקרה שקטה\" עם דיוק הנדסי וארכיטקטורת שרתים עמידה בפני תקלות.", "כמה זמן לוקח להשיק פרויקט?", "משך העבודה תלוי בהיקף: דף נחיתה לוקח בדרך כלל כמה שבועות, ואתר עם CMS, אינטגרציות ואנימציות דורש יותר זמן. אחרי הבריף אנחנו נותנים תוכנית עבודה ברורה ושלבים מסודרים.", "אתם עובדים רק על עיצוב או גם על ביצוע מלא?", "אנחנו יכולים ללוות את כל התהליך: אסטרטגיה, עיצוב, פיתוח, CMS, SEO בסיסי, אנימציות והשקה. לפי הצורך נוסיף גם מיתוג, אוטומציה מבוססת AI ותמיכה בהמשך.", "אפשר לערוך את התוכן לבד אחר כך?", "כן. אנחנו בונים מבנה אדיטורי נוח וממשק ניהול שמאפשר לעדכן טקסטים, תמונות, עבודות, שירותים ושדות SEO בלי לפנות למפתח.", "אתם עושים גם פרויקטים עם AI ואוטומציה?", "כן. מעבר לאתרים, אנחנו בונים סוכני AI, אוטומציות n8n, חיבורים ל-CRM, תהליכי צ׳אט ו-voice כאשר זה תורם ישירות לעסק.", "איך צ'אטבוט מנהל אתר אינטרנט?", "באמצעות סקריפטים של n8n ו-REST API פתוח של Payload CMS, מנהל המערכת או המנהל שלך יכולים לפרסם חדשות, לעדכן שירותים ולערוך תוכן ישירות מטלגרם או סלאק על ידי שליחת פקודות בשפה טבעית לבוט.", "האם הפתרונות שלכם עומדים בתקנים החוקיים של ישראל והאיחוד האירופי?", "כן. כל מוצרי האינטרנט של Erythro.ai, ארכיטקטורת מסדי הנתונים ופתרונות הבינה המלאכותית מתוכננים בהתאמה קפדנית לדרישות הרגולטוריות של ישראל והאיחוד האירופי:", "נגישות (ישראל): עמידה מלאה בתקן הלאומי IS 5568 (WCAG 2.1 AA), המגן על העסק שלך מפני סיכונים משפטיים וקנסות.", "בינה מלאכותית (EU): ציות קפדני לחוק ה-AI של האיחוד האירופי בעת יישום סוכני AI. אנו מבטיחים שקיפות אלגוריתם, סיווג סיכונים, עיבוד נתונים אתי והגנה על נתונים אישיים (תאימות GDPR) עבור לקוחות הפועלים בעולם.", "אבטחה ופרטיות מאגרי מידע (ישראל): תכנון אדריכלות תוך התחשבות בתיקון מס' 13 לחוק הגנת הפרטיות ולתקנות אבטחת המידע.", "אנו מבטלים את הצורך לעסקים B2B סטנדרטיים לרשום מאגרי מידע, תוך התייחסות מלאה לדרישות החוק:", "אנו מיישמים הגנה קריפטוגרפית והצפנה מקצה לקצה של גיבויים (BACKUP_ENCRYPTION_KEY).", "אנו מכינים את המסמכים המשפטיים הדרושים לאתר (מדיניות פרטיות, תנאי שימוש) ומסמך פנימי להגדרת מסד נתונים (DBD), המתאר את כללי הגישה ואחסון הנתונים.", "יש לך רעיון לפרויקט?", "בואו נדבר על זה!", "חברה", "פרטי קשר", "אימייל:", "team@erythro.ai", "טלפון:", "מיקום:", "אילת, ישראל", "Copyright © 2026. כל הזכויות שמורות", "פרטיות", "תנאים והגבלות", "הגדרות Cookie", "למעלה", "למטה", "הגדרות נגישות", "גופן גדול", "מותאם לדיסלקציה", "ניגודיות גבוהה", "מונוכרום", "הדגשת קישורים", "חסימת אנימציות", "מרווח טקסט", "סמן גדול", "ניווט במקלדת", "קורא מסך", "הצהרת נגישות", "איפוס הגדרות", "מופעל על ידי Erythro.ai" ],
-      "spelling_issues" : [ ],
-      "console_logs" : [ {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : "https://erythro.ai/:0:0",
-        "locale" : "he"
+      "dom_a11y_issues" : [ "Обнаружено 3 изображений без атрибута alt" ],
+      "axe_wcag_violations" : [ {
+        "id" : "color-contrast",
+        "impact" : "serious",
+        "description" : "Ensure the contrast between foreground and background colors meets WCAG 2 AA minimum contrast ratio thresholds",
+        "helpUrl" : "https://dequeuniversity.com/rules/axe/4.10/color-contrast?application=axeAPI",
+        "nodesCount" : 2,
+        "elements" : [ "<a class=\"header__button button\" href=\"/sign-in\" data-discover=\"true\">sign_in</a>", "<p>cart</p>" ]
       }, {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://static.cloudflareinsights.com/beacon.min.js/v3d52b47920f24c319d37e2661827c42b1787588026925' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : "https://erythro.ai/:0:0",
-        "locale" : "he"
-      }, {
-        "type" : "error",
-        "text" : "Refused to load the script 'https://cdnjs.cloudflare.com/ajax/libs/axe-core/4.10.2/axe.min.js' because it violates the following Content Security Policy directive: \"script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://www.google-analytics.com https://va.vercel-scripts.com\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback.\n",
-        "location" : ":8:0",
-        "locale" : "he"
+        "id" : "list",
+        "impact" : "serious",
+        "description" : "Ensure that lists are structured correctly",
+        "helpUrl" : "https://dequeuniversity.com/rules/axe/4.10/list?application=axeAPI",
+        "nodesCount" : 1,
+        "elements" : [ "<ul class=\"nav__menu\">" ]
       } ],
+      "extracted_texts" : [ "Demo website version 2.0", "sign_in", "support", "store_open", "daily_from", "8.00 to 21.00", "cart", "catalog", "allOffers", "delivery", "contacts", "Sicilian cheeses", "from", "₪ / kg", "Lorem Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac turpis egestas.", "Italian Prosciutto", "Italian Pasta", "Loading...", "traditionalSpices", "discount", "italianCheeses", "competitivePrices", "deliveryAndPayment", "dailyFrom", "deliveryText", "allDays", "supportText", "payment", "convenient", "paymentText", "phone", "e-mail:", "info@montblank.com", "support@montblank.com", "buyers", "Brand", "Recipes", "How to order", "Return of goods", "Loyalty program", "information", "Delivery and payment", "Contacts and details", "Privacy policy", "Consent to data processing", "acceptPayment" ],
+      "spelling_issues" : [ ],
+      "console_logs" : [ ],
       "uncaught_page_errors" : [ ],
       "rtl_audit" : {
-        "htmlDir" : "rtl",
+        "htmlDir" : null,
         "bodyDir" : null,
-        "computedDirection" : "rtl",
-        "isRtlDeclared" : true,
-        "h1TextAlign" : "center"
+        "computedDirection" : "ltr",
+        "isRtlDeclared" : false,
+        "h1TextAlign" : null
       },
       "seo_assets" : {
-        "favicon" : "/images/favicon/favicon.ico",
-        "appleTouchIcon" : "/images/favicon/apple-touch-icon.png",
+        "favicon" : "/assets/favicon-32x32-DNdD41nV.png",
+        "appleTouchIcon" : "/assets/apple-touch-icon-43SZtjb2.png",
         "hreflangs" : [ ],
-        "viewportMeta" : "width=device-width, initial-scale=1"
+        "viewportMeta" : "width=device-width, initial-scale=1.0"
       },
       "lead_capture" : {
-        "formsCount" : 1,
-        "forms" : [ {
-          "action" : null,
-          "method" : "get",
-          "fieldsCount" : 6,
-          "hasEmailField" : true,
-          "hasPhoneField" : true,
-          "hasNameField" : true,
-          "hasSubmitButton" : true,
-          "hasHiddenTrap" : true
-        } ],
+        "formsCount" : 0,
+        "forms" : [ ],
         "antiSpam" : {
-          "isProtected" : true,
-          "providers" : [ "Honeypot" ]
+          "isProtected" : false,
+          "providers" : [ ]
         },
         "hasChatWidget" : false,
         "chatWidgetSignature" : null,
-        "messengerLinks" : [ "https://t.me/erythro_ai", "https://wa.me/972505308305" ],
-        "hasInstantContactChannel" : true,
-        "openedFromTrigger" : true,
-        "triggerLabel" : "בואו נדבר..."
+        "messengerLinks" : [ ],
+        "hasInstantContactChannel" : false
       },
-      "locale_present" : true,
+      "locale_present" : false,
       "mobile_layout_audit" : {
         "device" : "iPhone SE (375x667, mobile user agent)",
         "viewport" : "375x667",
-        "direction" : "rtl",
+        "direction" : "ltr",
         "documentScrollWidth" : 375,
         "overflowPx" : 0,
         "hasHorizontalOverflow" : false,
-        "clippedOffscreenElements" : 131,
+        "clippedOffscreenElements" : 14,
         "offenders" : [ ]
       }
     }
@@ -798,147 +616,138 @@
     "documentScrollWidth" : 375,
     "overflowPx" : 0,
     "hasHorizontalOverflow" : false,
-    "clippedOffscreenElements" : 172,
+    "clippedOffscreenElements" : 14,
     "offenders" : [ ]
   },
-  "locales_audited" : [ "en", "ru", "he" ],
+  "locales_audited" : [ "en", "ru" ],
   "executive_scorecard" : {
-    "overall_score" : 94,
-    "grade" : "A+",
-    "speed_mobile_ux" : 81,
-    "lead_gen_forms" : 100,
-    "seo_visibility" : 94,
-    "security_stability" : 100,
-    "ai_visibility" : 100,
-    "agent_readiness_l1" : 100,
+    "overall_score" : 58,
+    "grade" : "D",
+    "speed_mobile_ux" : 59,
+    "lead_gen_forms" : 35,
+    "seo_visibility" : 76,
+    "security_stability" : 79,
+    "ai_visibility" : 29,
+    "agent_readiness_l1" : 0,
     "top_vulnerabilities" : [ {
-      "impact" : "Каждые +100 ms задержки снижают конверсию и увеличивают стоимость лида.",
-      "title" : "Ускорение Core Web Vitals и мобильного LCP",
-      "issue" : "Даже при хороших средних баллах мобильные LCP и INP можно довести до целевых 1.5 s и 200 ms.",
-      "solution" : "Сжатие Next-Gen изображений, критический CSS и CDN-кэширование от Erythro.ai."
+      "solution" : "Внедрение конверсионной лид-формы с мгновенной доставкой заявки в WhatsApp и CRM силами Erythro.ai.",
+      "issue" : "Аудит не нашел ни одной формы с полем контакта и кнопкой отправки на главной странице.",
+      "title" : "На сайте нет формы захвата заявок",
+      "impact" : "Весь трафик уходит без следа: посетитель не может оставить заявку, даже если готов купить."
     }, {
-      "impact" : "Время первого ответа растет, заявки теряются между почтой и CRM.",
-      "title" : "AI-квалификация входящих заявок",
-      "issue" : "Заявки обрабатываются вручную, без автоматической квалификации и распределения.",
-      "solution" : "AI-агенты n8n/CRM Erythro.ai: квалификация, авторассылка и задачи 24/7."
+      "solution" : "Erythro.ai закрывает контур AI Visibility: /llms.txt, MCP, /about, JSON-LD, Allow для AI-ботов, Content-Signal и markdown negotiation.",
+      "issue" : "AI Visibility 29/100. ChatGPT, Claude и Gemini не видят бренд: /llms.txt, MCP /.well-known/mcp, /about, JSON-LD Organization, link rel=describedby, Content-Signal в robots.txt, Markdown negotiation (Accept: text/markdown), Sitemap для агентов.",
+      "title" : "ИИ-ассистенты не находят ваш сайт",
+      "impact" : "Клиент спрашивает ИИ «кто делает это в моём городе» — в ответе конкуренты. Сайт не попадает в рекомендации ChatGPT, Claude и Perplexity, рекламный бюджет не компенсирует потерянный AI-трафик."
     }, {
-      "impact" : "Единый оффер для разных рынков конвертирует хуже локализованных сценариев.",
-      "title" : "Расширение мультиязычной воронки",
-      "issue" : "Локали работают, но нет отдельных сценариев прогрева под каждый рынок.",
-      "solution" : "Кросс-культурная адаптация посадочных и офферов под RU / EN / HE от Erythro.ai."
+      "solution" : "Приведение контрастности, alt-текстов и семантики к WCAG 2.1 AA с протоколом от Erythro.ai.",
+      "issue" : "axe-core обнаружил критичных и серьезных нарушений: 6.",
+      "title" : "Нарушения доступности (WCAG 2.1 AA / IS 5568)",
+      "impact" : "В Израиле доступность регулируется IS 5568 — нарушения несут юридический риск и штрафы."
     } ],
-    "findings_total" : 0
+    "findings_total" : 13
   },
   "ai_visibility" : {
     "llms_txt" : {
-      "status" : 200,
-      "ok" : true,
-      "has_h1" : true,
-      "has_brand" : true,
-      "has_structure" : true
+      "status" : 404,
+      "ok" : false,
+      "has_h1" : false,
+      "has_brand" : false,
+      "has_structure" : false
     },
     "mcp_manifest" : {
       "status" : 200,
-      "content_type" : "application/json",
-      "has_mcp_version" : true,
-      "has_endpoints" : true,
-      "ok" : true
+      "content_type" : "text/html;charset=ISO-8859-1",
+      "has_mcp_version" : false,
+      "has_endpoints" : false,
+      "ok" : false
     },
     "mcp_brand_api" : {
-      "status" : 200,
-      "has_name" : true,
-      "has_url" : true,
-      "has_canonical_pages" : true,
-      "ok" : true,
-      "warn_missing_canonical" : false
+      "status" : "ERROR",
+      "ok" : false,
+      "error" : "Unexpected character ('<' (code 60)): expected a valid value (JSON String, Number, Array, Object or token 'null', 'true' or 'false')\n at [Source: REDACTED (`StreamReadFeature.INCLUDE_SOURCE_IN_LOCATION` disabled); line: 1, column: 1]"
     },
     "about_page" : {
       "status" : 200,
-      "has_brand_markers" : true,
-      "ok" : true
+      "has_brand_markers" : false,
+      "ok" : false
     },
     "robots_ai" : {
-      "status" : 200,
+      "status" : 404,
       "severe_block" : false,
       "blocked_bots" : [ ],
-      "allowed_bots" : [ "GPTBot", "ChatGPT-User", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot" ],
-      "explicit_allow_bots" : [ "GPTBot", "ChatGPT-User", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot" ],
+      "allowed_bots" : [ ],
+      "explicit_allow_bots" : [ ],
       "cloudflare_managed" : false,
-      "ok" : true
+      "ok" : false
     },
     "dom" : {
-      "organization_schema" : true,
+      "organization_schema" : false,
       "organization_details" : {
-        "hasName" : true,
-        "hasUrl" : true,
-        "hasSameAs" : true,
-        "hasContactPoint" : true
+        "hasName" : false,
+        "hasUrl" : false,
+        "hasSameAs" : false,
+        "hasContactPoint" : false
       },
-      "faq_schema" : true,
-      "llms_describedby" : true,
+      "faq_schema" : false,
+      "llms_describedby" : false,
       "data_layer_present" : true,
-      "gtag_consent_stub" : true,
+      "gtag_consent_stub" : false,
       "ga4_id_present" : true,
-      "markdown_alternate" : true
+      "markdown_alternate" : false
     },
     "vercel_level1" : {
       "robots_txt" : {
-        "status" : 200,
-        "ok" : true,
-        "has_user_agent" : true,
-        "has_allow_or_disallow" : true,
+        "status" : 404,
+        "ok" : false,
+        "has_user_agent" : false,
+        "has_allow_or_disallow" : false,
         "star_blocks_root" : false,
         "cloudflare_managed" : false,
-        "has_host" : true
+        "has_host" : false
       },
       "sitemap" : {
-        "robots_sitemap_directive" : true,
-        "sitemap_url" : "https://erythro.ai/sitemap.xml",
-        "status" : 200,
-        "is_xml" : true,
-        "loc_count" : 19,
-        "lastmod_ratio" : 0.632,
-        "ok" : true
+        "robots_sitemap_directive" : false,
+        "sitemap_url" : "https://pizza-na-dom.mk.ua/sitemap.xml",
+        "status" : 404,
+        "is_xml" : false,
+        "loc_count" : 0,
+        "lastmod_ratio" : 0.0,
+        "ok" : false
       },
       "ai_crawler_rules" : {
-        "ok" : true,
+        "ok" : false,
         "severe_block" : false,
-        "allowed_bots" : [ "GPTBot", "ChatGPT-User", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot" ],
+        "allowed_bots" : [ ],
         "blocked_bots" : [ ],
-        "explicit_allow_bots" : [ "GPTBot", "ChatGPT-User", "ClaudeBot", "anthropic-ai", "CCBot", "Google-Extended", "Applebot-Extended", "PerplexityBot" ]
+        "explicit_allow_bots" : [ ]
       },
       "content_signals" : {
-        "ok" : true,
-        "present" : true,
-        "signals" : {
-          "ai-train" : "no",
-          "search" : "yes",
-          "ai-input" : "yes"
-        },
-        "has_all_three_keys" : true,
-        "directive_count" : 9,
-        "http_header" : "ai-train=yes, search=yes"
+        "ok" : false,
+        "present" : false,
+        "signals" : { },
+        "has_all_three_keys" : false,
+        "directive_count" : 0
       },
       "markdown_negotiation" : {
-        "dom_alternate_link" : true,
-        "status" : 200,
-        "content_type" : "text/markdown; charset=utf-8",
-        "is_markdown_body" : true,
+        "dom_alternate_link" : false,
+        "status" : 406,
+        "content_type" : "",
+        "is_markdown_body" : false,
         "vary_accept" : false,
-        "body_length" : 5434,
-        "content_signal_header" : "ai-train=yes, search=yes",
+        "body_length" : 0,
         "html_still_html" : true,
         "browser_broken" : false,
         "html_status" : 200,
-        "ok" : true
+        "ok" : false
       },
-      "checks_passed" : 5,
+      "checks_passed" : 0,
       "checks_total" : 5,
-      "score" : 100
+      "score" : 0
     },
-    "checks_passed" : 7,
+    "checks_passed" : 2,
     "checks_total" : 7,
-    "score" : 100
+    "score" : 29
   },
-  "timestamp" : 1787964239451
+  "timestamp" : 1788047809104
 }

@@ -745,26 +745,124 @@ html, body {
     .pill-warn { background: #ff7900; border: 1rem solid #f0790e; }
     .pill-bad { background: #e52421; border: 1rem solid #bf0d0a; }
 
+    .section-scope .toc-item {
+        align-items: stretch;
+        min-height: 72rem;
+    }
+    .section-scope .toc-bar {
+        height: auto;
+        min-height: 72rem;
+        margin-top: 0;
+        align-self: stretch;
+    }
+    .section-scope .toc-text {
+        line-height: 24rem;
+    }
     .scope {
         width: 870rem;
         background: #fff;
         border: 1rem solid #e8e8e8;
         border-radius: 10rem;
-        padding: 30rem;
+        padding: 28rem 32rem 32rem;
         box-sizing: border-box;
     }
-    .scope-lead { font-size: 13rem; line-height: 20rem; margin: 0 0 12rem; }
-    .scope-items { margin: 0 0 12rem; padding: 0 0 0 20rem; }
-    .scope-items li { font-size: 13rem; line-height: 22rem; margin: 0 0 4rem; }
-    .scope-items li::marker { color: #e52421; }
+    .scope-lead {
+        font-size: 14rem;
+        line-height: 24rem;
+        color: #1e1e1e;
+        margin: 0 0 20rem;
+    }
+    .scope-lead strong { font-weight: 700; }
+    .scope-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10rem;
+        margin: 0 0 24rem;
+    }
+    .scope-chip {
+        font-size: 11rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 16rem;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #1e1e1e;
+        border-radius: 6rem;
+        padding: 8rem 14rem;
+    }
+    .scope-chip-n { font-weight: 800; letter-spacing: 0; }
+    .scope-items {
+        list-style: none;
+        margin: 0 0 20rem;
+        padding: 0;
+        border-top: 1rem solid #e8e8e8;
+    }
+    .scope-items li {
+        font-size: 13rem;
+        line-height: 24rem;
+        margin: 0;
+        padding: 14rem 0 14rem 16rem;
+        border-bottom: 1rem solid #e8e8e8;
+        position: relative;
+    }
+    .scope-items li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22rem;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        background: #e52421;
+    }
+    .scope-item-k {
+        display: block;
+        font-weight: 700;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #1e1e1e;
+        margin: 0 0 2rem;
+    }
+    .scope-item-v {
+        display: block;
+        font-weight: 400;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #3f3f3f;
+    }
     .scope-note {
-        font-size: 12rem;
-        line-height: 18rem;
+        font-size: 13rem;
+        line-height: 24rem;
         color: #3f3f3f;
         margin: 0;
-        padding: 10rem 12rem;
-        border-left: 2rem solid #e52421;
-        background: #fff;
+        padding: 14rem 16rem;
+        border-left: 3rem solid #e52421;
+        background: #f7f7f7;
+    }
+    .scope-cta {
+        margin: 16rem 0 0;
+        text-align: center;
+    }
+    .scope-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 320rem;
+        max-width: 100%;
+        min-height: 44rem;
+        padding: 10rem 22rem;
+        border-radius: 24rem;
+        background: #e52421;
+        color: #fff;
+        font-size: 12rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        line-height: 1.25;
+        box-shadow: 0 4rem 14rem rgba(229, 36, 33, 0.25);
+        box-sizing: border-box;
     }
 
     .footer {
@@ -830,6 +928,8 @@ html, body {
         direction: ltr;
         unicode-bidi: isolate;
     }
+    html.rtl-report .footer-contact { direction: rtl; }
+    html.rtl-report .footer-contact-label { direction: rtl; unicode-bidi: isolate; }
     .btn {
         display: inline-flex;
         align-items: center;
@@ -886,6 +986,7 @@ html, body {
     .finding-card,
     .check-card,
     .metrics-card,
+    .section-row.section-scope,
     .scope {
         page-break-inside: avoid;
         break-inside: avoid;
@@ -1013,21 +1114,23 @@ html, body {
         display: inline-flex;
         align-items: center;
         justify-content: center;
-        min-width: 360rem;
+        min-width: 480rem;
         max-width: 100%;
         min-height: 44rem;
         height: auto;
-        padding: 10rem 22rem;
+        padding: 10rem 24rem;
         border-radius: 24rem;
         background: #e52421;
         color: #fff;
-        font-size: 12rem;
+        font-size: 11rem;
         font-weight: 700;
         text-transform: uppercase;
         text-decoration: none;
         text-align: center;
-        line-height: 1.25;
+        line-height: 1.3;
         box-shadow: 0 4rem 14rem rgba(229, 36, 33, 0.25);
+        white-space: normal;
+        box-sizing: border-box;
     }
     html.tier-free .check-acc { display: none !important; }
     html.tier-free .section-free-locked {
@@ -1219,9 +1322,13 @@ html, body {
     html.rtl-report .rec-panel,
     html.rtl-report .rec-toolbar,
     html.rtl-report .rec-body,
-    html.rtl-report .scope,
     html.rtl-report .scope-lead,
-    html.rtl-report .scope-note { direction: rtl; text-align: right; }
+    html.rtl-report .scope-note,
+    html.rtl-report .scope-stats,
+    html.rtl-report .scope-chip,
+    html.rtl-report .scope-item-k,
+    html.rtl-report .scope-item-v { direction: rtl; text-align: right; }
+    html.rtl-report .scope-cta { direction: rtl; text-align: center; }
     html.rtl-report .check-result {
         border-radius: 3rem 0 0 3rem;
     }
@@ -1239,10 +1346,15 @@ html, body {
         right: 0;
     }
     html.rtl-report .check-pages { text-align: left; direction: rtl; }
-    html.rtl-report .scope-items { padding: 0 20rem 0 0; }
+    html.rtl-report .scope-items { padding: 0; }
+    html.rtl-report .scope-items li { padding: 14rem 16rem 14rem 0; }
+    html.rtl-report .scope-items li::before {
+        left: auto;
+        right: 0;
+    }
     html.rtl-report .scope-note {
         border-left: none;
-        border-right: 2rem solid #e52421;
+        border-right: 3rem solid #e52421;
     }
     html.rtl-report table.metrics {
         direction: rtl;
@@ -1322,9 +1434,10 @@ html, body {
     html.rtl-report .check-filters { justify-content: flex-start; }
     html.rtl-report .footer .cta-title,
     html.rtl-report .footer .cta-sub,
-    html.rtl-report .footer .copy,
-    html.rtl-report .footer-contact-label { direction: rtl; }
+    html.rtl-report .footer .copy { direction: rtl; }
     html.rtl-report .footer .copy { text-align: center; }
+    html.rtl-report .footer-contact { direction: rtl; }
+    html.rtl-report .footer-contact-label { direction: rtl; unicode-bidi: isolate; }
 
     .footer-actions {
         display: grid;
@@ -1411,6 +1524,117 @@ html, body {
         color: #fff;
     }
     .check-stack { gap: 30rem; }
+    .section-scope .toc-item {
+        align-items: stretch;
+        min-height: 72rem;
+    }
+    .section-scope .toc-bar {
+        height: auto;
+        min-height: 72rem;
+        margin-top: 0;
+        align-self: stretch;
+    }
+    .section-scope .toc-text { line-height: 24rem; }
+    .scope-lead { font-size: 14rem; line-height: 24rem; margin: 0 0 20rem; }
+    .scope-stats {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10rem;
+        margin: 0 0 24rem;
+    }
+    .scope-chip {
+        font-size: 11rem;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        line-height: 16rem;
+        text-transform: uppercase;
+        color: #ffffff;
+        background: #1e1e1e;
+        border-radius: 6rem;
+        padding: 8rem 14rem;
+    }
+    .scope-chip-n { font-weight: 800; letter-spacing: 0; }
+    .scope-items {
+        list-style: none;
+        margin: 0 0 20rem;
+        padding: 0;
+        border-top: 1rem solid #e8e8e8;
+    }
+    .scope-items li {
+        font-size: 13rem;
+        line-height: 24rem;
+        margin: 0;
+        padding: 14rem 0 14rem 16rem;
+        border-bottom: 1rem solid #e8e8e8;
+        position: relative;
+    }
+    .scope-items li::before {
+        content: "";
+        position: absolute;
+        left: 0;
+        top: 22rem;
+        width: 6rem;
+        height: 6rem;
+        border-radius: 50%;
+        background: #e52421;
+    }
+    .scope-item-k {
+        display: block;
+        font-weight: 700;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #1e1e1e;
+        margin: 0 0 2rem;
+    }
+    .scope-item-v {
+        display: block;
+        font-weight: 400;
+        font-size: 13rem;
+        line-height: 24rem;
+        color: #3f3f3f;
+    }
+    .scope-note {
+        font-size: 13rem;
+        line-height: 24rem;
+        padding: 14rem 16rem;
+        background: #f7f7f7;
+        border-left: 3rem solid #e52421;
+    }
+    .section-row.section-scope {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .section-scope .scope,
+    .section-scope .section-content {
+        page-break-inside: avoid;
+        break-inside: avoid;
+    }
+    .scope-cta {
+        margin: 16rem 0 0;
+        text-align: center;
+    }
+    .scope-cta-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 320rem;
+        max-width: 100%;
+        min-height: 44rem;
+        padding: 10rem 22rem;
+        border-radius: 24rem;
+        background: #e52421;
+        color: #fff;
+        font-size: 12rem;
+        font-weight: 700;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        text-decoration: none;
+        text-align: center;
+        line-height: 1.25;
+        box-shadow: 0 4rem 14rem rgba(229, 36, 33, 0.25);
+        box-sizing: border-box;
+    }
+    html.rtl-report .scope-cta-btn { direction: rtl; }
     .check-group {
         display: flex;
         flex-direction: column;
@@ -1428,6 +1652,21 @@ html, body {
         html.pdf-export details.check-acc .arrow { display: none !important; }
         html.pdf-export .check-group.is-hidden { display: flex !important; }
         html.pdf-export .check-filter { display: none !important; }
+        /* Keep the protocol block on one page (Chromium ignores avoid on flex). */
+        html.pdf-export .section-row.section-scope {
+            display: table;
+            width: 1230rem;
+            table-layout: fixed;
+            page-break-inside: avoid;
+            break-inside: avoid;
+        }
+        html.pdf-export .section-row.section-scope > .section-toc,
+        html.pdf-export .section-row.section-scope > .section-content {
+            display: table-cell;
+            vertical-align: top;
+        }
+        html.pdf-export .section-row.section-scope > .section-toc { width: 285rem; }
+        html.pdf-export .section-row.section-scope > .section-content { width: 945rem; }
         /* Do not stack margin-right on fixed left/right — that opens a white gap
            equal to the sidebar width between title and HE sidebar. */
         html.rtl-report .sheet-title,
@@ -1446,18 +1685,18 @@ html, body {
 <div class="page">
     <aside class="sheet-sidebar">
         <a class="brand" href="https://erythro.ai/" target="_blank" rel="noopener noreferrer" aria-label="Erythro.ai"><img src="../../templates/figma-assets/logo-digital.svg" width="202" height="63" alt="Erythro.ai"></a>
-        <div class="sheet-url">erythro.ai</div>
+        <div class="sheet-url">pizza-na-dom.mk.ua</div>
     </aside>
-    <div class="meta"><span class="meta-k">תאריך:</span> <strong class="meta-datetime">03:43 29.08.2026</strong> &nbsp;|&nbsp; <span class="meta-k">שפות:</span> <strong class="meta-locales">EN, RU, HE</strong></div>
+    <div class="meta"><span class="meta-k">תאריך:</span> <strong class="meta-datetime">02:56 30.08.2026</strong> &nbsp;|&nbsp; <span class="meta-k">שפות:</span> <strong class="meta-locales">EN, RU</strong></div>
     <div class="gauge-wrap">
         <svg class="gauge-svg" viewBox="0 0 140 140" aria-hidden="true">
             <circle cx="70" cy="70" r="70" fill="#E52421"/>
             <circle cx="70" cy="70" r="58" fill="none" stroke="#1E1E1E" stroke-width="5"/>
-            <path d="M 70 12 A 58 58 0 1 1 70 128 A 58 58 0 1 1 70 12" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="butt" stroke-dasharray="94 6"/>
+            <path d="M 70 12 A 58 58 0 1 1 70 128 A 58 58 0 1 1 70 12" pathLength="100" fill="none" stroke="#FFFFFF" stroke-width="5" stroke-linecap="butt" stroke-dasharray="58 42"/>
         </svg>
         <div class="gauge-hole">
-            <div class="gauge-score">94</div>
-            <div class="gauge-grade">GRADE:<span class="gauge-grade-val">A+</span></div>
+            <div class="gauge-score">58</div>
+            <div class="gauge-grade">GRADE:<span class="gauge-grade-val">D</span></div>
             <div class="gauge-sub">מתוך 100 נקודות</div>
         </div>
     </div>
@@ -1475,7 +1714,7 @@ html, body {
                 <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
                 <div class="chart-grid-wrap">
                     <div class="chart-grid" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-                    <div class="chart-rows"><div class="chart-label">מהירות ו-UX מובייל</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:81%"></div></div><div class="chart-label">SEO ונראות</div><div class="bar-track"><div class="bar-fill bar-green" style="width:94%"></div></div><div class="chart-label">לידים וטפסים</div><div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div><div class="chart-label">אבטחה ויציבות</div><div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div><div class="chart-label">נראות AI וגילוי מותג</div><div class="bar-track"><div class="bar-fill bar-green" style="width:100%"></div></div></div>
+                    <div class="chart-rows"><div class="chart-label">מהירות ו-UX מובייל</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:59%"></div></div><div class="chart-label">SEO ונראות</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:76%"></div></div><div class="chart-label">לידים וטפסים</div><div class="bar-track"><div class="bar-fill bar-bad" style="width:35%"></div></div><div class="chart-label">אבטחה ויציבות</div><div class="bar-track"><div class="bar-fill bar-warn" style="width:79%"></div></div><div class="chart-label">נראות AI וגילוי מותג</div><div class="bar-track"><div class="bar-fill bar-bad" style="width:29%"></div></div></div>
                 </div>
                 <div class="ticks" aria-hidden="true"><span>0</span><span>10</span><span>20</span><span>30</span><span>40</span><span>50</span><span>60</span><span>70</span><span>80</span><span>90</span><span>100</span></div>
             </div>
@@ -1485,13 +1724,13 @@ html, body {
         <div class="section-row">
             <div class="section-toc"><div class="toc-item"><div class="toc-bar"></div><div class="toc-text">3 פגיעויות קונברסיה &amp; הכנסה מוחמצת</div></div></div>
             <div class="section-content">
-                <div class="findings-grid"><article class="finding-card"><div class="finding-head"><div class="finding-idx">01</div><h3 class="finding-head-title">פגיעות קונברסיה</h3></div><div class="finding-box problem"><strong>בעיה:</strong> האצת Core Web Vitals ו-LCP מובייל<span class="issue">אפילו עם ציונים טובים, LCP ו-INP מובייל יכולים להגיע ל-1.5s ו-200ms.</span></div><div class="finding-box impact"><strong>השפעה עסקית:</strong> כל +100ms מוריד קונברסיה ומעלה עלות ליד.</div><div class="finding-box solution"><strong>פתרון מ-Erythro.ai:</strong> תוכנית תיקון מפורטת וסדר עדיפויות — בדוח המלא של Erythro.ai.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">02</div><h3 class="finding-head-title">פגיעות קונברסיה</h3></div><div class="finding-box problem"><strong>בעיה:</strong> AI לסיווג לידים נכנסים<span class="issue">לידים מטופלים ידנית ללא סיווג וניתוב אוטומטי.</span></div><div class="finding-box impact"><strong>השפעה עסקית:</strong> זמן תגובה ראשון גדל; לידים נעלמים בין מייל ו-CRM.</div><div class="finding-box solution"><strong>פתרון מ-Erythro.ai:</strong> תוכנית תיקון מפורטת וסדר עדיפויות — בדוח המלא של Erythro.ai.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">03</div><h3 class="finding-head-title">פגיעות קונברסיה</h3></div><div class="finding-box problem"><strong>בעיה:</strong> הרחבת צינור רב-לשוני<span class="issue">שפות עובדות אך חסרים תרחישי חימום ודפי נחיתה לכל שוק.</span></div><div class="finding-box impact"><strong>השפעה עסקית:</strong> הצעה אחת לכל השווקים מנצחת פחות ממסלולים מקומיים.</div><div class="finding-box solution"><strong>פתרון מ-Erythro.ai:</strong> תוכנית תיקון מפורטת וסדר עדיפויות — בדוח המלא של Erythro.ai.</div></article></div><p class="check-pages">עמודים שנבדקו: 1</p>
+                <div class="findings-grid"><article class="finding-card"><div class="finding-head"><div class="finding-idx">01</div><h3 class="finding-head-title">פגיעות קונברסיה</h3></div><div class="finding-box problem"><strong>בעיה:</strong> אין טופס לכידת ליד באתר<span class="issue">לא נמצא טופס עם שדה קשר וכפתור שליחה בעמוד הראשי.</span></div><div class="finding-box impact"><strong>השפעה עסקית:</strong> תנועה נעלמת: מבקרים לא יכולים להשאיר ליד כשמוכנים לקנות.</div><div class="finding-box solution"><strong>פתרון מ-Erythro.ai:</strong> תוכנית תיקון מפורטת וסדר עדיפויות — בדוח המלא של Erythro.ai.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">02</div><h3 class="finding-head-title">פגיעות קונברסיה</h3></div><div class="finding-box problem"><strong>בעיה:</strong> עוזרי AI לא מוצאים את האתר<span class="issue">AI Visibility 29/100. ChatGPT, Claude ו-Gemini לא רואים את המותג: /llms.txt, MCP /.well-known/mcp, /about, JSON-LD Organization, link rel=describedby, Content-Signal ב-robots.txt, Markdown negotiation (Accept: text/markdown), Sitemap לסוכנים.</span></div><div class="finding-box impact"><strong>השפעה עסקית:</strong> לקוח שואל את ה-AI «מי עושה את זה בעיר שלי» — עולה המתחרה. האתר לא נכנס להמלצות ChatGPT, Claude ו-Perplexity, ותקציב הפרסום לא מחליף תנועת AI שאבדה.</div><div class="finding-box solution"><strong>פתרון מ-Erythro.ai:</strong> תוכנית תיקון מפורטת וסדר עדיפויות — בדוח המלא של Erythro.ai.</div></article><article class="finding-card"><div class="finding-head"><div class="finding-idx">03</div><h3 class="finding-head-title">פגיעות קונברסיה</h3></div><div class="finding-box problem"><strong>בעיה:</strong> הפרות נגישות (WCAG 2.1 AA / IS 5568)<span class="issue">axe-core מצא הפרות קריטיות/חמורות: 6.</span></div><div class="finding-box impact"><strong>השפעה עסקית:</strong> בישראל IS 5568 — הפרות = סיכון משפטי וקנסות.</div><div class="finding-box solution"><strong>פתרון מ-Erythro.ai:</strong> תוכנית תיקון מפורטת וסדר עדיפויות — בדוח המלא של Erythro.ai.</div></article></div><p class="check-pages">עמודים שנבדקו: 1</p>
             </div>
         </div>
         <div class="section-row">
             <div class="section-toc"><div class="toc-item"><div class="toc-bar"></div><div class="toc-text">מהירות טעינה &amp;<br>CORE WEB VITALS<br>(GOOGLE LIGHTHOUSE)</div></div></div>
             <div class="section-content">
-                <div class="metrics-card"><table class="metrics"><colgroup><col class="col-device"><col class="col-perf"><col class="col-a11y"><col class="col-bp"><col class="col-seo"><col class="col-fcp"><col class="col-lcp"><col class="col-cls"><col class="col-agent"></colgroup><thead><tr><th>DEVICE</th><th>PERFORMANCE</th><th>ACCESSIBILITY</th><th>BEST PRACTICES</th><th>SEO</th><th>FCP</th><th>LCP</th><th>CLS</th><th>Funnel<br>pages</th></tr></thead><tbody><tr><td class="device">MOBILE (iPhone SE)</td><td><span class="pill pill-warn">81</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">92</span></td><td><span class="pill pill-good">100</span></td><td>2.0 s</td><td>4.2 s</td><td>0.001</td><td class="agent-browse" rowspan="2"><span class="pill pill-good">1/1</span></td></tr><tr><td class="device">DESKTOP</td><td><span class="pill pill-good">91</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">92</span></td><td><span class="pill pill-good">100</span></td><td>0.6 s</td><td>1.2 s</td><td>0</td></tr></tbody></table><p class="metrics-note">סריקת משפך: 1 כתובות נפתחו על ידי הסוקר (HTTP).</p></div>
+                <div class="metrics-card"><table class="metrics"><colgroup><col class="col-device"><col class="col-perf"><col class="col-a11y"><col class="col-bp"><col class="col-seo"><col class="col-fcp"><col class="col-lcp"><col class="col-cls"><col class="col-agent"></colgroup><thead><tr><th>DEVICE</th><th>PERFORMANCE</th><th>ACCESSIBILITY</th><th>BEST PRACTICES</th><th>SEO</th><th>FCP</th><th>LCP</th><th>CLS</th><th>Funnel<br>pages</th></tr></thead><tbody><tr><td class="device">MOBILE (iPhone SE)</td><td><span class="pill pill-warn">59</span></td><td><span class="pill pill-warn">89</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">100</span></td><td>4.7 s</td><td>11.2 s</td><td>0</td><td class="agent-browse" rowspan="2"><span class="pill pill-good">1/1</span></td></tr><tr><td class="device">DESKTOP</td><td><span class="pill pill-warn">88</span></td><td><span class="pill pill-warn">89</span></td><td><span class="pill pill-good">100</span></td><td><span class="pill pill-good">100</span></td><td>0.9 s</td><td>1.7 s</td><td>0.103</td></tr></tbody></table><p class="metrics-note">סריקת משפך: 1 כתובות נפתחו על ידי הסוקר (HTTP).</p></div>
             </div>
         </div>
         <div class="section-row">
@@ -1510,15 +1749,16 @@ html, body {
             </div>
             <div class="section-content">
                 <div class="scope">
-                    <p class="scope-lead">התצוגה המקדימה מכסה את האתר בשפות <strong>EN, RU, HE</strong> במובייל ובדסקטופ. להלן המתארים שנבדקו. פרוטוקול המעבדה, רשימת הבדיקות המלאה ותוכנית התיקון — בדוח המלא.</p>
-<ul class="scope-items"><li>מהירות ו-UX מובייל — האם האתר מחזיק טראפיק ממומן בטלפון</li><li>לידים — טפסים, אנטי-ספאם וערוץ מענה מיידי</li><li>SEO ותצוגות מקדימות בחיפוש ובמסנג'רים</li><li>אבטחת החיבור ויציבות זמן הריצה</li><li>נראות המותג לעוזרי AI ולחיפוש מהדור הבא</li><li>גרסה עברית ופריסת RTL לקהל בישראל</li><li>עמודי משפך — 10 URL במעבדה; בתצוגה המקדימה נחשף דף הבית</li></ul>                    <p class="scope-note">התצוגה המקדימה כוללת scorecard להנהלה, 3 פערים מובילים בקונברסיה ומדדי טעינה. רשימת הבדיקות המלאה, טבלת הסטטוסים ותוכנית התיקון — בדוח המלא.</p>
+                    <p class="scope-lead">המעבדה כבר רצה על <strong>pizza-na-dom.mk.ua</strong> (שפות <strong>EN, RU</strong>). זו תצוגה מקדימה: scorecard ו-3 פערים. הפרוטוקול המלא ורשימת הבדיקות — בדוח בתשלום.</p>
+<div class="scope-stats"><span class="scope-chip"><span class="scope-chip-n">73</span> סוגי אותות</span><span class="scope-chip"><span class="scope-chip-n">165</span> תצפיות</span><span class="scope-chip">Lighthouse × 2</span><span class="scope-chip">מעבדה 6 URL</span><span class="scope-chip">ב-PDF זה 1 URL</span></div><ul class="scope-items"><li><span class="scope-item-k">תצוגה מקדימה</span><span class="scope-item-v">scorecard (5 סולמות), 3 פערים ו-Lighthouse. כרטיסי הצ'קליסט וההמלצות נעולים.</span></li><li><span class="scope-item-k">מעבדה</span><span class="scope-item-v">73 סוגים ו-165 תצפיות (6 URL במשפך). רשימת 22 השורות בחבילת Pro.</span></li></ul>                    <p class="scope-note">התצוגה המקדימה כוללת scorecard, 3 פערים ו-Lighthouse. המעבדה כבר תפסה 22 שורות ו-6 URL — נחשפים ב-Diagnostic / Pro.</p>
+                    <p class="scope-cta"><a class="scope-cta-btn" href="https://erythro.ai/audit">פתחו את האודיט המלא בחבילת Pro</a></p>
                 </div>
             </div>
         </div>
     </div>
       </td></tr></tbody>
     </table>
-<footer class="footer footer-proposal"><div class="proposal-footer-watermark">PREVIEW · אודיט חינם</div><div class="cta-title">קבלו את האודיט המסחרי המלא — כל הבדיקות, Lighthouse desktop, PDF ב-3 שפות ושיחה עם CTO.</div><div class="footer-actions"><a class="footer-contact" href="mailto:team@erythro.ai"><span class="footer-contact-label">אימייל:</span><span class="footer-contact-value">team@erythro.ai</span></a><a class="btn btn-unlock" href="https://erythro.ai/audit">שחרר את הדוח המלא · 60+ בדיקות</a><a class="footer-contact" href="tel:+972505308305"><span class="footer-contact-label">טלפון:</span><span class="footer-contact-value">+972 50 530 8 305</span></a></div><div class="copy">© 2026 Erythro.ai — Hi-Load Web Development &amp; AI Agents Automation | Commercial Executive Audit</div></footer>
+<footer class="footer footer-proposal"><div class="proposal-footer-watermark">PREVIEW · אודיט חינם</div><div class="cta-title">קבלו את האודיט המסחרי המלא — כל הבדיקות, Lighthouse desktop, PDF ב-3 שפות ושיחה עם CTO.</div><div class="footer-actions"><a class="footer-contact" href="mailto:team@erythro.ai" dir="rtl"><span class="footer-contact-label">אימייל:</span><span class="footer-contact-value" dir="ltr">team@erythro.ai</span></a><a class="btn btn-unlock" href="https://erythro.ai/audit">שחרר את הדוח המלא · 60+ בדיקות</a><a class="footer-contact" href="tel:+972505308305" dir="rtl"><span class="footer-contact-label">טלפון:</span><span class="footer-contact-value" dir="ltr">+972 50 530 8 305</span></a></div><div class="copy">© 2026 Erythro.ai — Hi-Load Web Development &amp; AI Agents Automation | Commercial Executive Audit</div></footer>
 </div>
 </body>
 </html>
